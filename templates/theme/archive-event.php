@@ -1,0 +1,15 @@
+<?php
+/**
+ * Classic theme wrapper for the events archive and event taxonomies.
+ * Override: your-theme/bearius-calendar/theme/archive-event.php
+ *
+ * @package BeariusCalendar
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+get_header();
+
+echo '<main id="primary" class="bcal-main">' . bcal_render_archive() . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Full archive markup from the plugin templates, which escape every value.
+
+get_footer();
