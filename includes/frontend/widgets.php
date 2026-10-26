@@ -91,7 +91,7 @@ function bcal_render_event_part( $part, $post_id = 0 ) {
 	if ( ! $post_id && is_singular( BCAL_PT ) ) {
 		$post_id = (int) get_queried_object_id();
 	}
-	if ( ! $post_id || BCAL_PT !== get_post_type( $post_id ) ) {
+	if ( ! $post_id || ! bcal_can_view_event( $post_id ) ) {
 		return '';
 	}
 

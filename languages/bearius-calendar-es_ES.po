@@ -1,0 +1,2167 @@
+# es_ES translation of Bearius Calendar.
+# This file is distributed under the same license as the Bearius Calendar plugin (GPL-2.0-or-later).
+msgid ""
+msgstr ""
+"Project-Id-Version: bearius-calendar 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bearius-calendar/\n"
+"POT-Creation-Date: 2026-10-15 16:00+0000\n"
+"PO-Revision-Date: 2026-10-15 18:00+0000\n"
+"Last-Translator: Bearius\n"
+"Language: es\n"
+"Language-Team: Bearius\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "\"Add to calendar\" button"
+msgstr "Botón «Añadir al calendario»"
+
+msgid "\"Automatic\" matches by name and aliases, or adds the category when allowed above."
+msgstr "«Automático» asigna por nombre y alias, o añade la categoría si se permite arriba."
+
+msgid "\"Get directions\" link"
+msgstr "Enlace «Cómo llegar»"
+
+msgid "\"Share\" button"
+msgstr "Botón «Compartir»"
+
+msgid "\"Theme\" makes the calendar transparent and uses the theme text colour."
+msgstr "«Tema» hace el calendario transparente y usa el color de texto del tema."
+
+msgid "%1$s (%2$s)"
+msgstr "%1$s (%2$s)"
+
+msgid "%1$s terms, %2$s posts"
+msgstr "términos: %1$s, entradas: %2$s"
+
+msgid "%1$s, %2$s"
+msgstr "%1$s, %2$s"
+
+msgid "%1$s, on day %2$d"
+msgstr "%1$s, el día %2$d"
+
+#, python-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] "%d evento"
+msgstr[1] "%d eventos"
+
+#, python-format
+msgid "%d event was already converted earlier."
+msgid_plural "%d events were already converted earlier."
+msgstr[0] "%d evento ya se convirtió antes."
+msgstr[1] "%d eventos ya se convirtieron antes."
+
+#, python-format
+msgid "%d event was converted from The Events Calendar."
+msgid_plural "%d events were converted from The Events Calendar."
+msgstr[0] "%d evento se convirtió desde The Events Calendar."
+msgstr[1] "%d eventos se convirtieron desde The Events Calendar."
+
+#, python-format
+msgid "%d note"
+msgid_plural "%d notes"
+msgstr[0] "%d nota"
+msgstr[1] "%d notas"
+
+#, python-format
+msgid "%d repeat rule is not supported: its dates will be saved as a list of dates."
+msgid_plural "%d repeat rules are not supported: their dates will be saved as lists of dates."
+msgstr[0] "%d regla de repetición no es compatible: sus fechas se guardarán como lista de fechas."
+msgstr[1] "%d reglas de repetición no son compatibles: sus fechas se guardarán como listas de fechas."
+
+#, python-format
+msgid "%d time"
+msgid_plural "%d times"
+msgstr[0] "%d vez"
+msgstr[1] "%d veces"
+
+#, python-format
+msgid "%s (custom fields)"
+msgstr "%s (campos personalizados)"
+
+msgid "(choose a colour)"
+msgstr "(elige un color)"
+
+msgid "(no title)"
+msgstr "(sin título)"
+
+msgid "(none)"
+msgstr "(ninguno)"
+
+msgid "(not used)"
+msgstr "(sin usar)"
+
+#, python-format
+msgid "+ %d additional dates"
+msgstr "+ %d fechas más"
+
+#, python-format
+msgid "+%d more"
+msgstr "+%d más"
+
+msgid ".ics file, up to 20 MB."
+msgstr "Archivo .ics, hasta 20 MB."
+
+msgid "0 shows \"Free entry\"."
+msgstr "0 muestra «Entrada libre»."
+
+msgctxt "ordinal of a weekday in a month"
+msgid "1st"
+msgstr "1.º"
+
+msgctxt "ordinal of a weekday in a month"
+msgid "2nd"
+msgstr "2.º"
+
+msgctxt "ordinal of a weekday in a month"
+msgid "3rd"
+msgstr "3.º"
+
+msgctxt "ordinal of a weekday in a month"
+msgid "4th"
+msgstr "4.º"
+
+msgid "A \"Source: domain\" link under the dates."
+msgstr "Un enlace «Fuente: dominio» bajo las fechas."
+
+msgid "A calendar file or address, imported once. Running the same calendar again updates events instead of adding them twice."
+msgstr "Un archivo o dirección de calendario, importado una vez. Importar de nuevo el mismo calendario actualiza los eventos en lugar de duplicarlos."
+
+msgid "A fast, good-looking events calendar for sites with many events. Recurring events, .ics feeds, The Events Calendar import and Event schema."
+msgstr "Un calendario de eventos rápido y atractivo para sitios con muchos eventos. Eventos recurrentes, feeds .ics, importación desde The Events Calendar y schema Event."
+
+msgid "A map field with an address and coordinates, such as the ACF Google Map field."
+msgstr "Un campo de mapa con dirección y coordenadas, como el campo Google Map de ACF."
+
+msgid "A plain link. Nothing is loaded from a map provider until a visitor clicks it."
+msgstr "Un enlace simple. No se carga nada del proveedor de mapas hasta que alguien hace clic."
+
+msgid "A short note for visitors that ticket links may earn you a commission."
+msgstr "Una breve nota para los visitantes de que los enlaces de entradas pueden generarte una comisión."
+
+msgid "A small link that helps others find the plugin. It is marked nofollow, so it passes no ranking signals. If several Bearius plugins have this switched on, the link still appears only once."
+msgstr "Un pequeño enlace que ayuda a otros a encontrar el plugin. Lleva nofollow, así que no transmite señales de posicionamiento. Aunque varios plugins de Bearius lo tengan activado, aparece solo una vez."
+
+msgid "Accent"
+msgstr "Acento"
+
+msgid "Accent from"
+msgstr "Acento de"
+
+msgid "Accent used as text"
+msgstr "Acento como texto"
+
+msgid "Active"
+msgstr "Activa"
+
+#, python-format
+msgid "Add \"%s\""
+msgstr "Añadir «%s»"
+
+msgid "Add date"
+msgstr "Añadir fecha"
+
+msgid "Add event"
+msgstr "Añadir evento"
+
+msgid "Add new"
+msgstr "Añadir nuevo"
+
+msgid "Add new event"
+msgstr "Añadir nuevo evento"
+
+msgid "Add organizer"
+msgstr "Añadir organizador"
+
+msgid "Add subscription"
+msgstr "Añadir suscripción"
+
+msgid "Add them"
+msgstr "Añadirlas"
+
+msgid "Add to calendar"
+msgstr "Añadir al calendario"
+
+msgid "Add venue"
+msgstr "Añadir lugar"
+
+msgid "Additional date"
+msgstr "Fecha adicional"
+
+msgid "Additional dates"
+msgstr "Fechas adicionales"
+
+msgid "Address"
+msgstr "Dirección"
+
+msgid "Addresses"
+msgstr "Direcciones"
+
+msgid "Adds \"Source: domain\" to each downloaded image."
+msgstr "Añade «Fuente: dominio» a cada imagen descargada."
+
+msgid "Adjusted for readability"
+msgstr "Ajustado para que se lea bien"
+
+msgid "Advanced"
+msgstr "Avanzado"
+
+msgid "Affiliate notice"
+msgstr "Aviso de afiliación"
+
+msgid "After"
+msgstr "Después de"
+
+msgid "Aliases"
+msgstr "Alias"
+
+msgid "All"
+msgstr "Todos"
+
+msgid "All cities"
+msgstr "Todas las ciudades"
+
+msgid "All dates"
+msgstr "Todas las fechas"
+
+msgid "All day"
+msgstr "Todo el día"
+
+msgid "All events"
+msgstr "Todos los eventos"
+
+msgid "All import options"
+msgstr "Todas las opciones de importación"
+
+msgid "All posts"
+msgstr "Todas las entradas"
+
+msgid "All upcoming"
+msgstr "Todos los próximos"
+
+msgid "All-day event"
+msgstr "Evento de todo el día"
+
+msgid "All-day event (1 or 0)"
+msgstr "Evento de todo el día (1 o 0)"
+
+msgid "Already converted"
+msgstr "Ya convertidos"
+
+msgid "Already in the list, selected it."
+msgstr "Ya está en la lista, seleccionado."
+
+msgid "Also delete the events imported from it"
+msgstr "Eliminar también los eventos importados desde él"
+
+msgid "Also online"
+msgstr "También en línea"
+
+msgid "Amber"
+msgstr "Ámbar"
+
+msgid "Appearance"
+msgstr "Apariencia"
+
+msgid "Apple Maps (iPhone, iPad)"
+msgstr "Apple Maps (iPhone, iPad)"
+
+msgid "Approve"
+msgstr "Aprobar"
+
+msgid "Approve this import? It can no longer be undone afterwards."
+msgstr "¿Aprobar esta importación? Después ya no se podrá deshacer."
+
+msgid "Approved"
+msgstr "Aprobado"
+
+msgid "Archive and event addresses."
+msgstr "Direcciones del archivo y de los eventos."
+
+msgid "Archive title"
+msgstr "Título del archivo"
+
+msgid "Automatic"
+msgstr "Automático"
+
+msgid "Background"
+msgstr "Fondo"
+
+msgid "Bearius"
+msgstr "Bearius"
+
+msgid "Bearius Calendar"
+msgstr "Bearius Calendar"
+
+msgid "Bearius link"
+msgstr "Enlace a Bearius"
+
+msgid "Below the description"
+msgstr "Bajo la descripción"
+
+msgid "Both"
+msgstr "Ambos"
+
+msgid "Button label"
+msgstr "Texto del botón"
+
+msgid "Buttons for changing the view above the calendar."
+msgstr "Botones para cambiar de vista encima del calendario."
+
+msgid "Buttons, day numbers and active filters."
+msgstr "Botones, números de día y filtros activos."
+
+msgid "Buy from another seller"
+msgstr "Comprar en otro sitio"
+
+msgid "Buy tickets"
+msgstr "Comprar entradas"
+
+msgid "Caching"
+msgstr "Caché"
+
+msgid "Calendar"
+msgstr "Calendario"
+
+msgid "Calendar address"
+msgstr "Dirección del calendario"
+
+msgid "Calendar feed for apps"
+msgstr "Feed de calendario para apps"
+
+msgid "Calendar files (.ics)"
+msgstr "Archivos de calendario (.ics)"
+
+msgid "Calendar settings"
+msgstr "Ajustes del calendario"
+
+msgid "Calendar style"
+msgstr "Estilo del calendario"
+
+msgid "Calendar view"
+msgstr "Vista del calendario"
+
+msgid "Calendars checked on a schedule: new events are added and changed ones updated. Fields you edit by hand are never overwritten."
+msgstr "Calendarios revisados periódicamente: se añaden los eventos nuevos y se actualizan los modificados. Los campos que editas a mano nunca se sobrescriben."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "Cancelled event not added"
+msgstr "Evento cancelado no añadido"
+
+msgid "Canonical to the original"
+msgstr "Canonical al original"
+
+msgid "Caption with the source"
+msgstr "Pie de foto con la fuente"
+
+msgid "Categories"
+msgstr "Categorías"
+
+msgid "Categories (comma separated)"
+msgstr "Categorías (separadas por comas)"
+
+msgid "Categories added"
+msgstr "Categorías añadidas"
+
+msgid "Categories matched to existing ones"
+msgstr "Categorías asignadas a las existentes"
+
+msgid "Categories of this calendar"
+msgstr "Categorías de este calendario"
+
+msgid "Categories that do not exist yet"
+msgstr "Categorías que aún no existen"
+
+msgid "Category"
+msgstr "Categoría"
+
+msgid "Category chips plus city and period menus."
+msgstr "Chips de categoría y menús de ciudad y periodo."
+
+msgid "Category slugs (comma separated)"
+msgstr "Slugs de categoría (separados por comas)"
+
+msgid "Change the mapping"
+msgstr "Cambiar la asignación"
+
+msgid "Changes apply to the whole site."
+msgstr "Los cambios se aplican a todo el sitio."
+
+msgid "Check"
+msgstr "Comprobar"
+
+msgid "Check availability"
+msgstr "Comprobar disponibilidad"
+
+msgid "Check now"
+msgstr "Comprobar ahora"
+
+#, python-format
+msgid "Checked %s ago"
+msgstr "Comprobado hace %s"
+
+msgid "Checked: no new or changed events."
+msgstr "Comprobado: no hay eventos nuevos ni modificados."
+
+msgid "Checks every colour against its background and darkens or lightens text that would be hard to read (WCAG AA). Your fill colours stay as they are."
+msgstr "Comprueba cada color con su fondo y oscurece o aclara el texto difícil de leer (WCAG AA). Tus colores de relleno no cambian."
+
+msgid "Choose image"
+msgstr "Elegir imagen"
+
+msgid "Choose the custom field for each calendar field. Examples next to each field come from the newest posts, dates as the calendar will read them."
+msgstr "Elige el campo personalizado para cada campo del calendario. Los ejemplos junto a cada campo vienen de las entradas más recientes, y las fechas se muestran tal como las leerá el calendario."
+
+msgid "Choose the field with the start date."
+msgstr "Elige el campo con la fecha de inicio."
+
+msgid "Choose the fields"
+msgstr "Elegir los campos"
+
+msgid "Choosing a preset fills all colours below. Adjust any of them afterwards."
+msgstr "Elegir un ajuste preestablecido rellena todos los colores de abajo. Después puedes ajustar cualquiera."
+
+msgid "Cities"
+msgstr "Ciudades"
+
+msgid "Cities added"
+msgstr "Ciudades añadidas"
+
+msgid "Cities matched to existing ones"
+msgstr "Ciudades asignadas a las existentes"
+
+msgid "Cities, venues and categories"
+msgstr "Ciudades, lugares y categorías"
+
+msgid "City"
+msgstr "Ciudad"
+
+msgid "City slug"
+msgstr "Slug de la ciudad"
+
+msgid "Classic"
+msgstr "Clásico"
+
+msgid "Clean up when deleting the plugin"
+msgstr "Limpiar al eliminar el plugin"
+
+msgid "Clear filters"
+msgstr "Quitar filtros"
+
+msgid "Cobalt"
+msgstr "Cobalto"
+
+msgid "Colour"
+msgstr "Color"
+
+msgid "Colour mode"
+msgstr "Modo de color"
+
+msgid "Colour preset"
+msgstr "Ajuste de color"
+
+msgid "Coloured tile without an image"
+msgstr "Mosaico de color sin imagen"
+
+msgid "Colours"
+msgstr "Colores"
+
+msgid "Comma or new line separated. Empty imports everything."
+msgstr "Separados por comas o saltos de línea. Vacío importa todo."
+
+msgid "Computers"
+msgstr "Ordenadores"
+
+msgid "Concerts"
+msgstr "Conciertos"
+
+msgid "Confirm that you have the right to publish these images, or turn off image downloads."
+msgstr "Confirma que tienes derecho a publicar estas imágenes o desactiva la descarga de imágenes."
+
+#, python-format
+msgid "Convert %s event"
+msgid_plural "Convert %s events"
+msgstr[0] "Convertir %s evento"
+msgstr[1] "Convertir %s eventos"
+
+#, python-format
+msgid "Convert: %s"
+msgstr "Convertir: %s"
+
+msgid "Coordinates (optional)"
+msgstr "Coordenadas (opcional)"
+
+msgid "Copied"
+msgstr "Copiado"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Corner radius"
+msgstr "Radio de las esquinas"
+
+msgid "Currency"
+msgstr "Moneda"
+
+msgid "Currency code"
+msgstr "Código de moneda"
+
+msgid "Custom"
+msgstr "Personalizado"
+
+msgid "Custom rule"
+msgstr "Regla personalizada"
+
+msgid "Daily"
+msgstr "Diariamente"
+
+msgid "Daily image limit reached, the rest waits for tomorrow"
+msgstr "Límite diario de imágenes alcanzado, el resto espera a mañana"
+
+msgid "Dark"
+msgstr "Oscuro"
+
+msgid "Dark mode"
+msgstr "Modo oscuro"
+
+msgid "Data output"
+msgstr "Salida de datos"
+
+msgid "Date and time"
+msgstr "Fecha y hora"
+
+msgid "Date index"
+msgstr "Índice de fechas"
+
+msgid "Date or date and time. Required."
+msgstr "Fecha o fecha y hora. Obligatorio."
+
+msgid "Date to skip"
+msgstr "Fecha que se omite"
+
+msgid "Date, venue with its address, city, price, currency and both ticket links are mapped. Cities keep their names and addresses. Events without a date stay as they are."
+msgstr "Están asignados la fecha, el lugar con su dirección, la ciudad, el precio, la moneda y los dos enlaces de entradas. Las ciudades conservan sus nombres y direcciones. Los eventos sin fecha se quedan como están."
+
+msgid "Dates and places in the RSS feed"
+msgstr "Fechas y lugares en el feed RSS"
+
+msgid "Dates in the index"
+msgstr "Fechas en el índice"
+
+#, python-format
+msgid "Day %d of the month"
+msgstr "Día %d del mes"
+
+msgid "Default category"
+msgstr "Categoría predeterminada"
+
+msgid "Default city"
+msgstr "Ciudad predeterminada"
+
+msgid "Default currency"
+msgstr "Moneda predeterminada"
+
+msgid "Default duration"
+msgstr "Duración predeterminada"
+
+msgid "Default from settings"
+msgstr "Predeterminado de los ajustes"
+
+msgid "Default text"
+msgstr "Texto predeterminado"
+
+msgid "Default view"
+msgstr "Vista predeterminada"
+
+msgid "Default view on phones"
+msgstr "Vista predeterminada en móviles"
+
+msgid "Default view on tablets"
+msgstr "Vista predeterminada en tabletas"
+
+msgid "Defaults for new and imported events."
+msgstr "Valores predeterminados para eventos nuevos e importados."
+
+msgid "Deleting events"
+msgstr "Eliminando eventos"
+
+#, python-format
+msgid "Deleting events of %s"
+msgstr "Eliminando eventos de %s"
+
+msgid "Details"
+msgstr "Detalles"
+
+msgid "Details filled from event pages"
+msgstr "Detalles completados desde las páginas de eventos"
+
+msgid "Directions"
+msgstr "Cómo llegar"
+
+msgid "Directions link"
+msgstr "Enlace «Cómo llegar»"
+
+msgid "Directions open in"
+msgstr "Las indicaciones se abren en"
+
+msgid "Displays a single event."
+msgstr "Muestra un solo evento."
+
+msgid "Displays events filtered by this term."
+msgstr "Muestra eventos filtrados por este término."
+
+msgid "Displays the events calendar."
+msgstr "Muestra el calendario de eventos."
+
+msgid "Do not index"
+msgstr "No indexar"
+
+msgid "Does not repeat"
+msgstr "No se repite"
+
+msgid "Done."
+msgstr "Hecho."
+
+msgid "Done. The index is up to date."
+msgstr "Hecho. El índice está al día."
+
+msgid "Download for single events and a feed for calendar apps."
+msgstr "Descarga para eventos individuales y un feed para apps de calendario."
+
+msgid "Download images"
+msgstr "Descargar imágenes"
+
+msgid "Downloading the calendar"
+msgstr "Descargando el calendario"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "Edit details"
+msgstr "Editar detalles"
+
+msgid "Edit event"
+msgstr "Editar evento"
+
+msgid "End date"
+msgstr "Fecha de fin"
+
+msgid "End date and time"
+msgstr "Fecha y hora de fin"
+
+msgid "End time"
+msgstr "Hora de fin"
+
+msgid "Ends"
+msgstr "Termina"
+
+#, python-format
+msgid "Ends automatically %s after the start"
+msgstr "Termina automáticamente %s después del inicio"
+
+msgid "Ends automatically at %1$s (%2$s)"
+msgstr "Termina automáticamente a las %1$s (%2$s)"
+
+msgid "Enter a calendar address or choose a file."
+msgstr "Introduce una dirección de calendario o elige un archivo."
+
+msgid "Enter a name."
+msgstr "Introduce un nombre."
+
+msgid "Enter a valid calendar address (https:// or webcal://)."
+msgstr "Introduce una dirección de calendario válida (https:// o webcal://)."
+
+msgid "Evening jazz concert"
+msgstr "Concierto de jazz por la tarde"
+
+msgid "Event"
+msgstr "Evento"
+
+msgid "Event category"
+msgstr "Categoría de eventos"
+
+msgid "Event city"
+msgstr "Ciudad de eventos"
+
+msgid "Event date"
+msgstr "Fecha del evento"
+
+msgid "Event details"
+msgstr "Detalles del evento"
+
+msgid "Event details part"
+msgstr "Parte de los detalles del evento"
+
+msgid "Event disappears from the source"
+msgstr "El evento desaparece de la fuente"
+
+msgid "Event image"
+msgstr "Imagen del evento"
+
+msgid "Event images"
+msgstr "Imágenes de eventos"
+
+msgid "Event information"
+msgstr "Información del evento"
+
+msgid "Event page"
+msgstr "Página del evento"
+
+msgid "Event page could not be read"
+msgstr "No se pudo leer la página del evento"
+
+msgid "Event pages read"
+msgstr "Páginas de eventos leídas"
+
+msgid "Event structured data"
+msgstr "Datos estructurados de eventos"
+
+msgid "Event website becomes the ticket link"
+msgstr "La web del evento pasa a ser el enlace de entradas"
+
+msgid "Event without a date, skipped"
+msgstr "Evento sin fecha, omitido"
+
+msgid "Event:"
+msgstr "Evento:"
+
+#, python-format
+msgid "Event: %s"
+msgstr "Evento: %s"
+
+msgid "Events"
+msgstr "Eventos"
+
+msgid "Events added"
+msgstr "Eventos añadidos"
+
+msgid "Events archive"
+msgstr "Archivo de eventos"
+
+msgid "Events are converted in place: addresses, images, comments and SEO data stay. The original data is not changed, so the conversion can be undone."
+msgstr "Los eventos se convierten en el mismo sitio: se conservan direcciones, imágenes, comentarios y datos SEO. Los datos originales no cambian, así que la conversión se puede deshacer."
+
+msgid "Events at this venue without a city get this one."
+msgstr "Los eventos de este lugar sin ciudad reciben esta."
+
+msgid "Events calendar"
+msgstr "Calendario de eventos"
+
+msgid "Events converted"
+msgstr "Eventos convertidos"
+
+#, python-format
+msgid "Events from %s"
+msgstr "Eventos de %s"
+
+msgid "Events get calendar addresses. Old addresses of the converted posts redirect to them."
+msgstr "Los eventos reciben direcciones del calendario. Las direcciones antiguas de las entradas convertidas redirigen a ellas."
+
+msgid "Events in the index"
+msgstr "Eventos en el índice"
+
+msgid "Events kept as posts with custom fields (ACF, Meta Box, Pods, JetEngine and others) are converted in place: addresses, images, comments and SEO data stay. You choose which field holds the date, the venue or the ticket link. The original fields are not changed, so the conversion can be undone."
+msgstr "Los eventos guardados como entradas con campos personalizados (ACF, Meta Box, Pods, JetEngine y otros) se convierten en el mismo sitio: se conservan direcciones, imágenes, comentarios y datos SEO. Tú eliges qué campo contiene la fecha, el lugar o el enlace de entradas. Los campos originales no cambian, así que la conversión se puede deshacer."
+
+msgid "Events no longer in the source"
+msgstr "Eventos que ya no están en la fuente"
+
+msgid "Events per page"
+msgstr "Eventos por página"
+
+msgid "Events per page (0 = settings)"
+msgstr "Eventos por página (0 = ajustes)"
+
+msgid "Events removed from the source"
+msgstr "Eventos eliminados de la fuente"
+
+msgid "Events skipped"
+msgstr "Eventos omitidos"
+
+msgid "Events updated"
+msgstr "Eventos actualizados"
+
+msgid "Events with a date"
+msgstr "Eventos con fecha"
+
+msgid "Events without changes"
+msgstr "Eventos sin cambios"
+
+msgid "Every"
+msgstr "Cada"
+
+#, python-format
+msgid "Every %s"
+msgstr "Cada %s"
+
+msgid "Every 6 hours"
+msgstr "Cada 6 horas"
+
+msgid "Every hour"
+msgstr "Cada hora"
+
+msgid "Existing categories are matched by name and aliases first."
+msgstr "Las categorías existentes se asignan primero por nombre y alias."
+
+msgid "Failed"
+msgstr "Error"
+
+msgid "Fallback image"
+msgstr "Imagen de reserva"
+
+msgid "Featured"
+msgstr "Destacado"
+
+msgid "Featured (1 or 0)"
+msgstr "Destacado (1 o 0)"
+
+msgid "Featured event"
+msgstr "Evento destacado"
+
+msgid "Featured events"
+msgstr "Eventos destacados"
+
+msgid "Featured events only"
+msgstr "Solo eventos destacados"
+
+msgid "Fields"
+msgstr "Campos"
+
+msgid "Fields kept because they were edited by hand"
+msgstr "Campos conservados porque se editaron a mano"
+
+msgid "File"
+msgstr "Archivo"
+
+msgid "File from my computer"
+msgstr "Archivo de mi ordenador"
+
+msgid "Fill in details from event pages"
+msgstr "Completar detalles desde las páginas de eventos"
+
+msgid "Filled by imports to recognise the event on the next run."
+msgstr "Lo rellenan las importaciones para reconocer el evento en la siguiente pasada."
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "Finished, can be undone"
+msgstr "Terminado, se puede deshacer"
+
+msgid "Follows the theme when its palette changes. The accent below is the fallback."
+msgstr "Sigue al tema cuando cambia su paleta. El acento de abajo es la alternativa."
+
+msgid "For events copied from other websites, pointing to the original avoids duplicate content."
+msgstr "En eventos copiados de otras webs, apuntar al original evita contenido duplicado."
+
+msgid "For events without a category in the source."
+msgstr "Para eventos sin categoría en la fuente."
+
+msgid "For events without a category."
+msgstr "Para eventos sin categoría."
+
+msgid "For events without their own image. Used only in data for Google (Event structured data) and in previews when a link is shared, never on the calendar pages."
+msgstr "Para eventos sin imagen propia. Solo se usa en los datos para Google (datos estructurados de eventos) y en las vistas previas al compartir un enlace, nunca en las páginas del calendario."
+
+msgid "For example \"Concert (123)\" becomes \"Concert\". The address stays the same."
+msgstr "Por ejemplo, «Concierto (123)» pasa a ser «Concierto». La dirección no cambia."
+
+msgid "Forest"
+msgstr "Bosque"
+
+msgid "Free entry"
+msgstr "Entrada libre"
+
+msgid "From The Events Calendar"
+msgstr "Desde The Events Calendar"
+
+msgid "From custom fields"
+msgstr "Desde campos personalizados"
+
+msgid "General"
+msgstr "General"
+
+msgid "Get directions"
+msgstr "Cómo llegar"
+
+msgid "Google Maps"
+msgstr "Google Maps"
+
+msgid "Graphite"
+msgstr "Grafito"
+
+msgid "Hide the notice on events without a ticket link."
+msgstr "Ocultar el aviso en eventos sin enlace de entradas."
+
+msgid "Highlighted in lists and shown by the \"featured\" filter."
+msgstr "Resaltado en las listas y mostrado por el filtro «destacados»."
+
+msgid "I confirm that I have the right to publish images from this source (my own material, a licence or the permission of the owner)."
+msgstr "Confirmo que tengo derecho a publicar imágenes de esta fuente (material propio, una licencia o el permiso del titular)."
+
+msgid "ISO code, e.g. PLN or EUR."
+msgstr "Código ISO, p. ej. EUR o PLN."
+
+msgid "Ignore"
+msgstr "Ignorar"
+
+msgid "Ignore this category"
+msgstr "Ignorar esta categoría"
+
+msgid "Image"
+msgstr "Imagen"
+
+msgid "Image skipped: address not allowed (for example a local network)"
+msgstr "Imagen omitida: dirección no permitida (por ejemplo, una red local)"
+
+msgid "Image skipped: could not be downloaded"
+msgstr "Imagen omitida: no se pudo descargar"
+
+msgid "Image skipped: could not be processed safely"
+msgstr "Imagen omitida: no se pudo procesar de forma segura"
+
+msgid "Image skipped: dimensions too large"
+msgstr "Imagen omitida: dimensiones demasiado grandes"
+
+msgid "Image skipped: file too large"
+msgstr "Imagen omitida: archivo demasiado grande"
+
+msgid "Image skipped: format not allowed (SVG and others)"
+msgstr "Imagen omitida: formato no permitido (SVG y otros)"
+
+msgid "Image skipped: the file is not an image"
+msgstr "Imagen omitida: el archivo no es una imagen"
+
+msgid "Images already in your media library are always reused, without downloading."
+msgstr "Las imágenes que ya están en tu biblioteca de medios se reutilizan siempre, sin descargarlas."
+
+msgid "Images and details from event pages"
+msgstr "Imágenes y detalles de las páginas de eventos"
+
+msgid "Images downloaded"
+msgstr "Imágenes descargadas"
+
+msgid "Images found in the media library"
+msgstr "Imágenes encontradas en la biblioteca de medios"
+
+msgid "Images from imports"
+msgstr "Imágenes de importaciones"
+
+msgid "Images per feed per day"
+msgstr "Imágenes por feed y día"
+
+msgid "Images rejected"
+msgstr "Imágenes rechazadas"
+
+msgid "Import"
+msgstr "Importar"
+
+msgid "Import an .ics calendar"
+msgstr "Importar un calendario .ics"
+
+msgid "Import options"
+msgstr "Opciones de importación"
+
+msgid "Import past events too"
+msgstr "Importar también eventos pasados"
+
+msgid "Import started. It runs in the background, you can leave this page."
+msgstr "Importación iniciada. Se ejecuta en segundo plano, puedes salir de esta página."
+
+msgid "Importing"
+msgstr "Importando"
+
+msgid "Imports"
+msgstr "Importaciones"
+
+msgid "Imports run in the background in small batches. Until you approve an import, everything it added or changed can be undone."
+msgstr "Las importaciones se ejecutan en segundo plano en pequeños lotes. Hasta que apruebes una importación, todo lo que añadió o cambió se puede deshacer."
+
+msgid "Index normally"
+msgstr "Indexar normalmente"
+
+msgid "JSON-LD for search engines. Turn off if another plugin already outputs Event markup."
+msgstr "JSON-LD para buscadores. Desactívalo si otro plugin ya genera el marcado Event."
+
+msgid "Join online"
+msgstr "Unirse en línea"
+
+msgid "Keep"
+msgstr "Conservar"
+
+msgid "Keep events edited after the import"
+msgstr "Conservar los eventos editados tras la importación"
+
+msgid "Keep images inside descriptions"
+msgstr "Conservar las imágenes de las descripciones"
+
+msgid "Keep lists out of page cache"
+msgstr "Mantener las listas fuera de la caché de páginas"
+
+msgid "Keep text readable"
+msgstr "Mantener el texto legible"
+
+msgid "Keep the addresses of The Events Calendar"
+msgstr "Conservar las direcciones de The Events Calendar"
+
+msgid "Keep the current addresses"
+msgstr "Conservar las direcciones actuales"
+
+msgid "Language"
+msgstr "Idioma"
+
+msgid "Language of my profile"
+msgstr "Idioma de mi perfil"
+
+msgid "Language of the plugin screens"
+msgstr "Idioma de las pantallas del plugin"
+
+msgid "Languages come from Polylang or WPML when active. You can also add a language code by hand."
+msgstr "Los idiomas vienen de Polylang o WPML si están activos. También puedes añadir un código de idioma a mano."
+
+msgid "Larger files are skipped and listed in the import summary."
+msgstr "Los archivos más grandes se omiten y aparecen en el resumen de la importación."
+
+msgid "Largest image to download"
+msgstr "Imagen más grande que se descarga"
+
+msgid "Last check failed"
+msgstr "La última comprobación falló"
+
+msgid "Last date"
+msgstr "Última fecha"
+
+msgid "Later dates are added automatically as time passes."
+msgstr "Las fechas posteriores se añaden automáticamente con el tiempo."
+
+msgid "Latitude"
+msgstr "Latitud"
+
+msgid "Layout"
+msgstr "Diseño"
+
+msgid "Leave empty for \"Events calendar\"."
+msgstr "Déjalo vacío para «Calendario de eventos»."
+
+msgid "Leave empty to use the calendar settings."
+msgstr "Déjalo vacío para usar los ajustes del calendario."
+
+msgid "Leave empty to use the same base as the archive."
+msgstr "Déjalo vacío para usar la misma base que el archivo."
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Light mode"
+msgstr "Modo claro"
+
+msgid "Limits for downloading images. Images already in your library are always reused."
+msgstr "Límites para descargar imágenes. Las imágenes que ya están en tu biblioteca se reutilizan siempre."
+
+msgid "Lines"
+msgstr "Líneas"
+
+msgid "Link"
+msgstr "Enlace"
+
+msgid "Link copied"
+msgstr "Enlace copiado"
+
+msgid "Link to all events"
+msgstr "Enlace a todos los eventos"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Lists"
+msgstr "Listas"
+
+msgid "Lists and the month view read from a compact date table instead of post meta. It updates itself when events change. Rebuild it after a database import or if something looks out of date."
+msgstr "Las listas y la vista mensual leen de una tabla compacta de fechas en lugar de los metadatos de las entradas. Se actualiza sola cuando cambian los eventos. Reconstrúyela tras importar la base de datos o si algo parece desactualizado."
+
+msgid "Lists stay current. Turn off if your cache is cleared often anyway."
+msgstr "Las listas se mantienen al día. Desactívalo si tu caché se vacía a menudo de todos modos."
+
+msgid "Longitude"
+msgstr "Longitud"
+
+msgid "Low contrast"
+msgstr "Contraste bajo"
+
+msgid "Main Hall"
+msgstr "Sala principal"
+
+msgid "Makes directions links exact. Copy them from any map app."
+msgstr "Hace exactos los enlaces de cómo llegar. Cópialas de cualquier app de mapas."
+
+msgid "Map field"
+msgstr "Campo de mapa"
+
+msgid "Mark as cancelled"
+msgstr "Marcar como cancelado"
+
+msgid "Marks this category in the calendar views. Subcategories without their own colour use this one."
+msgstr "Marca esta categoría en las vistas del calendario. Las subcategorías sin color propio usan este."
+
+msgid "Month"
+msgstr "Mes"
+
+msgid "Monthly"
+msgstr "Mensualmente"
+
+msgid "More events at the same venue"
+msgstr "Más eventos en el mismo lugar"
+
+msgid "More events at this venue"
+msgstr "Más eventos en este lugar"
+
+msgid "More options"
+msgstr "Más opciones"
+
+msgid "Move to drafts"
+msgstr "Pasar a borradores"
+
+msgid "Moved online"
+msgstr "Trasladado a línea"
+
+msgid "My colour"
+msgstr "Mi color"
+
+msgid "Name"
+msgstr "Nombre"
+
+msgid "Never"
+msgstr "Nunca"
+
+msgid "New event"
+msgstr "Nuevo evento"
+
+msgid "New events"
+msgstr "Eventos nuevos"
+
+msgid "New language code"
+msgstr "Código de idioma nuevo"
+
+msgid "New organizer"
+msgstr "Nuevo organizador"
+
+msgid "New subscription"
+msgstr "Nueva suscripción"
+
+msgid "New venue"
+msgstr "Nuevo lugar"
+
+msgid "Next"
+msgstr "Siguiente"
+
+msgid "Next 30 days"
+msgstr "Próximos 30 días"
+
+msgid "Next 7 days"
+msgstr "Próximos 7 días"
+
+msgid "Next month"
+msgstr "Mes siguiente"
+
+msgid "Next to the ticket button"
+msgstr "Junto al botón de entradas"
+
+msgid "No colour"
+msgstr "Sin color"
+
+msgid "No data from The Events Calendar was found on this site."
+msgstr "No se encontraron datos de The Events Calendar en este sitio."
+
+msgid "No data from The Events Calendar was found."
+msgstr "No se encontraron datos de The Events Calendar."
+
+msgid "No date"
+msgstr "Sin fecha"
+
+msgid "No events found"
+msgstr "No se encontraron eventos"
+
+msgid "No events found."
+msgstr "No se encontraron eventos."
+
+msgid "No events in trash"
+msgstr "No hay eventos en la papelera"
+
+msgid "No posts have a value in the chosen start date field."
+msgstr "Ninguna entrada tiene un valor en el campo de fecha de inicio elegido."
+
+msgid "No posts that could be converted were found on this site."
+msgstr "No se encontraron en este sitio entradas que se puedan convertir."
+
+msgid "No subscriptions yet."
+msgstr "Aún no hay suscripciones."
+
+msgid "No upcoming events."
+msgstr "No hay próximos eventos."
+
+msgid "No values in the newest posts"
+msgstr "Sin valores en las entradas más recientes"
+
+msgid "Not checked yet"
+msgstr "Aún no comprobado"
+
+msgid "Nothing found"
+msgstr "No se encontró nada"
+
+msgid "Number of dates"
+msgstr "Número de fechas"
+
+msgid "Number of events"
+msgstr "Número de eventos"
+
+msgid "Off"
+msgstr "Desactivado"
+
+msgid "Off: images loaded from other servers are removed from descriptions. They can track your visitors."
+msgstr "Desactivado: las imágenes cargadas desde otros servidores se eliminan de las descripciones. Pueden rastrear a tus visitantes."
+
+msgid "Older recurring series store every date as a separate post. Their dates are added to the main event; the separate posts are left untouched."
+msgstr "Las series recurrentes antiguas guardan cada fecha como entrada aparte. Sus fechas se añaden al evento principal; las entradas sueltas no se tocan."
+
+msgid "Older recurring series: dates taken from the series"
+msgstr "Series recurrentes antiguas: fechas tomadas de la serie"
+
+msgid "On"
+msgstr "Activado"
+
+msgid "On computers and wide screens."
+msgstr "En ordenadores y pantallas anchas."
+
+msgid "On days"
+msgstr "Los días"
+
+msgid "Once a day"
+msgstr "Una vez al día"
+
+msgid "Once a week"
+msgstr "Una vez a la semana"
+
+msgid "One host per line, e.g. a CDN or offload bucket. Images from these hosts are matched to files already in the library instead of being downloaded again."
+msgstr "Un host por línea, p. ej. una CDN o un bucket de descarga. Las imágenes de estos hosts se asignan a archivos que ya están en la biblioteca en lugar de descargarse de nuevo."
+
+msgid "Online"
+msgstr "En línea"
+
+msgid "Online event URL"
+msgstr "URL del evento en línea"
+
+msgid "Online event link"
+msgstr "Enlace del evento en línea"
+
+msgid "Only core image sizes for events"
+msgstr "Solo tamaños de imagen básicos para eventos"
+
+msgid "Only events from today on"
+msgstr "Solo eventos a partir de hoy"
+
+msgid "Only events with these words"
+msgstr "Solo eventos con estas palabras"
+
+msgid "Only for you, e.g. \"Culture centre\"."
+msgstr "Solo para ti, p. ej. «Centro cultural»."
+
+msgid "Only future events within the dates the source still covers are affected."
+msgstr "Solo afecta a eventos futuros dentro de las fechas que la fuente aún cubre."
+
+msgid "Only posts in"
+msgstr "Solo entradas de"
+
+msgid "Only the admin screens of this plugin. Visitors always see the site language."
+msgstr "Solo las pantallas de administración de este plugin. Los visitantes siempre ven el idioma del sitio."
+
+msgid "Only when the time is kept in a separate field."
+msgstr "Solo si la hora está en un campo aparte."
+
+msgid "Only with a ticket link"
+msgstr "Solo con enlace de entradas"
+
+msgid "OpenStreetMap"
+msgstr "OpenStreetMap"
+
+msgid "Optional. Makes directions links exact. Copy it from any map app."
+msgstr "Opcional. Hace exactos los enlaces de cómo llegar. Cópialo de cualquier app de mapas."
+
+msgid "Optional. Off unless you switch it on."
+msgstr "Opcional. Desactivado hasta que lo actives."
+
+msgid "Options"
+msgstr "Opciones"
+
+msgid "Organizer"
+msgstr "Organizador"
+
+msgid "Organizer:"
+msgstr "Organizador:"
+
+msgid "Organizers"
+msgstr "Organizadores"
+
+msgid "Organizers added"
+msgstr "Organizadores añadidos"
+
+msgid "Organizers matched to existing ones"
+msgstr "Organizadores asignados a los existentes"
+
+msgid "Other addresses of your media library"
+msgstr "Otras direcciones de tu biblioteca de medios"
+
+msgid "Other names used in import files, one per line or comma separated. Imports matching an alias are assigned to this term instead of creating a duplicate."
+msgstr "Otros nombres usados en archivos de importación, uno por línea o separados por comas. Las importaciones que coinciden con un alias se asignan a este término en lugar de crear un duplicado."
+
+msgid "Page"
+msgstr "Página"
+
+msgid "Page %1$d of %2$d"
+msgstr "Página %1$d de %2$d"
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "Past"
+msgstr "Pasados"
+
+msgid "Past event, skipped"
+msgstr "Evento pasado, omitido"
+
+msgid "Past events stay as they are."
+msgstr "Los eventos pasados se quedan como están."
+
+msgid "Paste the calendar address (.ics or webcal). The first import starts when you save."
+msgstr "Pega la dirección del calendario (.ics o webcal). La primera importación empieza al guardar."
+
+msgid "Pause"
+msgstr "Pausar"
+
+msgid "Paused"
+msgstr "En pausa"
+
+msgid "Paused subscriptions are not checked."
+msgstr "Las suscripciones en pausa no se comprueban."
+
+msgid "Pending review"
+msgstr "Pendiente de revisión"
+
+msgid "Period"
+msgstr "Periodo"
+
+msgid "Phones"
+msgstr "Móviles"
+
+#, python-format
+msgid "Pick %s"
+msgstr "Elegir %s"
+
+msgid "Place"
+msgstr "Lugar"
+
+msgid "Placement"
+msgstr "Ubicación"
+
+msgid "Position"
+msgstr "Posición"
+
+msgid "Postal code"
+msgstr "Código postal"
+
+msgid "Postponed"
+msgstr "Aplazado"
+
+msgid "Posts to convert"
+msgstr "Entradas que convertir"
+
+msgid "Posts without a date in the start field were left as they are"
+msgstr "Las entradas sin fecha en el campo de inicio se dejaron como estaban"
+
+#, python-format
+msgid "Powered by %s"
+msgstr "Funciona con %s"
+
+msgid "Preview"
+msgstr "Vista previa"
+
+msgid "Preview mode"
+msgstr "Modo de vista previa"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Previous month"
+msgstr "Mes anterior"
+
+msgid "Price"
+msgstr "Precio"
+
+msgid "Price (number or text)"
+msgstr "Precio (número o texto)"
+
+msgid "Price from"
+msgstr "Precio desde"
+
+msgid "Private event, skipped"
+msgstr "Evento privado, omitido"
+
+msgid "Processed %1$d of %2$d events"
+msgstr "Procesados %1$d de %2$d eventos"
+
+msgid "Protects the server and the source site from bulk downloads."
+msgstr "Protege el servidor y la web de origen de las descargas masivas."
+
+msgid "Publish"
+msgstr "Publicar"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgid "Quick choice"
+msgstr "Elección rápida"
+
+msgid "Raspberry"
+msgstr "Frambuesa"
+
+msgid "Read more"
+msgstr "Leer más"
+
+msgid "Readability"
+msgstr "Legibilidad"
+
+msgid "Reading the calendar"
+msgstr "Leyendo el calendario"
+
+msgid "Reads the event page linked in the calendar: image, price, ticket link, address, organizer and status. Only empty fields are filled."
+msgstr "Lee la página del evento enlazada en el calendario: imagen, precio, enlace de entradas, dirección, organizador y estado. Solo se rellenan los campos vacíos."
+
+msgid "Ready mapping"
+msgstr "Asignación lista"
+
+msgid "Rebuild index"
+msgstr "Reconstruir el índice"
+
+msgid "Rebuilding…"
+msgstr "Reconstruyendo…"
+
+msgid "Recurring or series dates"
+msgstr "Fechas recurrentes o de serie"
+
+msgid "Regular posts can be converted too, for example the posts of an \"Events\" category."
+msgstr "También se pueden convertir entradas normales, por ejemplo las de una categoría «Eventos»."
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Remove date"
+msgstr "Quitar fecha"
+
+msgid "Remove subscription"
+msgstr "Eliminar suscripción"
+
+msgid "Remove the number at the end of titles"
+msgstr "Quitar el número al final de los títulos"
+
+msgid "Remove this subscription?"
+msgstr "¿Eliminar esta suscripción?"
+
+msgid "Removes settings and the date index. Events themselves are never deleted."
+msgstr "Elimina los ajustes y el índice de fechas. Los eventos en sí nunca se eliminan."
+
+msgid "Repeat"
+msgstr "Repetición"
+
+msgid "Repeat events this far ahead"
+msgstr "Repetir eventos con esta antelación"
+
+msgid "Repeat rule not supported, only the first date imported"
+msgstr "Regla de repetición no compatible, solo se importó la primera fecha"
+
+msgid "Repeat rule turned into a list of dates"
+msgstr "Regla de repetición convertida en lista de fechas"
+
+msgid "Repeats"
+msgstr "Se repite"
+
+msgid "Repeats by a rule from another calendar"
+msgstr "Se repite según una regla de otro calendario"
+
+msgid "Repeats on"
+msgstr "Se repite el"
+
+msgid "Replace with simple options"
+msgstr "Sustituir por opciones sencillas"
+
+msgid "Resume"
+msgstr "Reanudar"
+
+msgid "Rights confirmed by %1$s on %2$s for %3$s."
+msgstr "Derechos confirmados por %1$s el %2$s para %3$s."
+
+msgid "Same as above"
+msgstr "Igual que arriba"
+
+msgid "Same as on computers"
+msgstr "Igual que en ordenadores"
+
+msgid "Same as on tablets"
+msgstr "Igual que en tabletas"
+
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+msgid "Save subscription"
+msgstr "Guardar suscripción"
+
+msgid "Saving…"
+msgstr "Guardando…"
+
+msgid "Scheduled"
+msgstr "Programado"
+
+msgid "Screens from 641 to 1024 px."
+msgstr "Pantallas de 641 a 1024 px."
+
+msgid "Screens up to 640 px. A view picked by the visitor always wins."
+msgstr "Pantallas de hasta 640 px. La vista que elige el visitante siempre tiene prioridad."
+
+msgid "Search cities"
+msgstr "Buscar ciudades"
+
+msgid "Search engines"
+msgstr "Buscadores"
+
+msgid "Search events"
+msgstr "Buscar eventos"
+
+msgid "Search organizers"
+msgstr "Buscar organizadores"
+
+msgid "Search venues or add a new one"
+msgstr "Buscar lugares o añadir uno nuevo"
+
+msgid "Searching…"
+msgstr "Buscando…"
+
+msgid "Second seller"
+msgstr "Segundo vendedor"
+
+msgid "Second ticket URL"
+msgstr "Segunda URL de entradas"
+
+msgid "Second ticket button label"
+msgstr "Texto del segundo botón de entradas"
+
+msgid "Second ticket link"
+msgstr "Segundo enlace de entradas"
+
+msgid "Secondary text"
+msgstr "Texto secundario"
+
+msgid "Set end time"
+msgstr "Fijar hora de fin"
+
+msgid "Sets the calendar URL bases so event links stay the same. Pages of venues, organizers, categories and calendar views redirect to their new addresses."
+msgstr "Ajusta las bases de URL del calendario para que los enlaces de eventos no cambien. Las páginas de lugares, organizadores, categorías y vistas del calendario redirigen a sus nuevas direcciones."
+
+msgid "Sets the calendar URL bases so links to events and cities stay the same."
+msgstr "Ajusta las bases de URL del calendario para que los enlaces a eventos y ciudades no cambien."
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Settings sections"
+msgstr "Secciones de ajustes"
+
+msgid "Shape and images"
+msgstr "Forma e imágenes"
+
+msgid "Share"
+msgstr "Compartir"
+
+msgid "Show"
+msgstr "Mostrar"
+
+#, python-format
+msgid "Show %d more date"
+msgid_plural "Show %d more dates"
+msgstr[0] "Mostrar %d fecha más"
+msgstr[1] "Mostrar %d fechas más"
+
+msgid "Show a \"Powered by Bearius\" link in the footer"
+msgstr "Mostrar un enlace «Funciona con Bearius» en el pie"
+
+msgid "Show all dates"
+msgstr "Mostrar todas las fechas"
+
+msgid "Show filters"
+msgstr "Mostrar filtros"
+
+msgid "Show place"
+msgstr "Mostrar lugar"
+
+msgid "Show the source on the event page"
+msgstr "Mostrar la fuente en la página del evento"
+
+msgid "Show time"
+msgstr "Mostrar hora"
+
+msgid "Show view switcher"
+msgstr "Mostrar selector de vista"
+
+msgid "Shows the archive title and the calendar, filtered by the current category, city, venue or organizer."
+msgstr "Muestra el título del archivo y el calendario, filtrado por la categoría, ciudad, lugar u organizador actual."
+
+msgid "Shows the category on an accent tile when an event has no image."
+msgstr "Muestra la categoría en un mosaico de acento cuando un evento no tiene imagen."
+
+msgid "Shows the current event with the layout chosen in the calendar settings."
+msgstr "Muestra el evento actual con el diseño elegido en los ajustes del calendario."
+
+msgid "Shows this part of the current event. Use it in the event template or in a query loop of events."
+msgstr "Muestra esta parte del evento actual. Úsalo en la plantilla del evento o en un bucle de consulta de eventos."
+
+msgid "Single date"
+msgstr "Fecha única"
+
+msgid "Single dates outside the rule, for example an extra show. The time of the start is used."
+msgstr "Fechas sueltas fuera de la regla, por ejemplo una función extra. Se usa la hora de inicio."
+
+msgid "Single event"
+msgstr "Evento individual"
+
+msgid "Skip dates"
+msgstr "Omitir fechas"
+
+msgid "Skip events with these words"
+msgstr "Omitir eventos con estas palabras"
+
+msgid "Skip them"
+msgstr "Omitirlas"
+
+msgid "Skip this date"
+msgstr "Omitir esta fecha"
+
+msgid "Skipped by the keyword filter"
+msgstr "Omitido por el filtro de palabras"
+
+msgid "Skips extra sizes from the theme and other plugins for images uploaded to events. Saves disk space on large imports."
+msgstr "Omite los tamaños extra del tema y de otros plugins para las imágenes de eventos. Ahorra espacio en disco en importaciones grandes."
+
+msgid "Sold out"
+msgstr "Agotado"
+
+msgid "Something went wrong. Try again."
+msgstr "Algo salió mal. Inténtalo de nuevo."
+
+msgid "Source"
+msgstr "Fuente"
+
+msgid "Source ID"
+msgstr "ID de origen"
+
+msgid "Source ID (for duplicate checks)"
+msgstr "ID de origen (para detectar duplicados)"
+
+msgid "Source:"
+msgstr "Fuente:"
+
+#, python-format
+msgid "Source: %s"
+msgstr "Fuente: %s"
+
+msgid "Start date"
+msgstr "Fecha de inicio"
+
+msgid "Start date and time"
+msgstr "Fecha y hora de inicio"
+
+msgid "Start the conversion"
+msgstr "Iniciar la conversión"
+
+msgid "Start the conversion? It runs in the background and can be undone afterwards."
+msgstr "¿Iniciar la conversión? Se ejecuta en segundo plano y se puede deshacer después."
+
+msgid "Start time"
+msgstr "Hora de inicio"
+
+msgid "Starts"
+msgstr "Empieza"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Status (scheduled, cancelled, postponed, soldout, moved_online)"
+msgstr "Estado (scheduled, cancelled, postponed, soldout, moved_online)"
+
+msgid "Sticky ticket bar on phones"
+msgstr "Barra de entradas fija en móviles"
+
+msgid "Stop"
+msgstr "Detener"
+
+msgid "Stop this import? What was imported so far stays and can be undone."
+msgstr "¿Detener esta importación? Lo importado hasta ahora se queda y se puede deshacer."
+
+msgid "Stopped"
+msgstr "Detenida"
+
+msgid "Stream or meeting link"
+msgstr "Enlace de emisión o reunión"
+
+msgid "Street address"
+msgstr "Dirección"
+
+msgid "Subscription removed."
+msgstr "Suscripción eliminada."
+
+msgid "Subscription saved."
+msgstr "Suscripción guardada."
+
+msgid "Subscription saved. The first import has started."
+msgstr "Suscripción guardada. La primera importación ha empezado."
+
+msgid "Subscription settings"
+msgstr "Ajustes de la suscripción"
+
+msgid "Subscriptions"
+msgstr "Suscripciones"
+
+msgid "Tablets"
+msgstr "Tabletas"
+
+msgid "Tags stay in the database but are not shown for events"
+msgstr "Las etiquetas se quedan en la base de datos, pero no se muestran en los eventos"
+
+msgid "Tags stay in the database but are not shown for events."
+msgstr "Las etiquetas se quedan en la base de datos, pero no se muestran en los eventos."
+
+msgid "Take over the affiliate notice"
+msgstr "Recuperar el aviso de afiliación"
+
+msgid "Take over the default event image"
+msgstr "Recuperar la imagen predeterminada de los eventos"
+
+msgid "Taxonomies"
+msgstr "Taxonomías"
+
+msgid "Teal"
+msgstr "Verde azulado"
+
+msgid "Templates can be overridden by copying files from the plugin \"templates\" folder to \"your-theme/bearius-calendar/\". Colours can be changed from a theme through the --bcal-* CSS custom properties."
+msgstr "Las plantillas se pueden sobrescribir copiando archivos de la carpeta «templates» del plugin a «tu-tema/bearius-calendar/». Los colores se pueden cambiar desde un tema con las propiedades CSS --bcal-*."
+
+msgid "Terms are copied with their names, addresses and parents, or matched to existing ones by name and aliases."
+msgstr "Los términos se copian con sus nombres, direcciones y superiores, o se asignan a los existentes por nombre y alias."
+
+msgid "Text"
+msgstr "Texto"
+
+msgid "Text for the new language"
+msgstr "Texto para el nuevo idioma"
+
+msgid "Text on buttons"
+msgstr "Texto de los botones"
+
+msgid "Text per language"
+msgstr "Texto por idioma"
+
+msgid "The Events Calendar"
+msgstr "The Events Calendar"
+
+msgid "The Events Calendar has one \"Event website\" field; it is usually the ticket or registration page."
+msgstr "The Events Calendar tiene un campo «Web del evento»; suele ser la página de entradas o inscripción."
+
+msgid "The Events Calendar is active. Deactivate it after the conversion so both plugins do not use the same addresses."
+msgstr "The Events Calendar está activo. Desactívalo tras la conversión para que ambos plugins no usen las mismas direcciones."
+
+msgid "The Events Calendar is still active. Deactivate it so both plugins do not use the same addresses."
+msgstr "The Events Calendar sigue activo. Desactívalo para que ambos plugins no usen las mismas direcciones."
+
+msgid "The archive works automatically. To place the calendar elsewhere use the \"Events calendar\" block or a shortcode (works in any page builder)."
+msgstr "El archivo funciona automáticamente. Para colocar el calendario en otro sitio, usa el bloque «Calendario de eventos» o un shortcode (funciona en cualquier maquetador)."
+
+msgid "The calendar could not be downloaded"
+msgstr "No se pudo descargar el calendario"
+
+msgid "The calendar has more events than one import handles; the rest was skipped"
+msgstr "El calendario tiene más eventos de los que admite una importación; el resto se omitió"
+
+msgid "The calendar has not changed since the last check."
+msgstr "El calendario no ha cambiado desde la última comprobación."
+
+msgid "The fallback image is not in the media library; choose it in the settings"
+msgstr "La imagen de reserva no está en la biblioteca de medios; elígela en los ajustes"
+
+msgid "The file could not be used. Choose an .ics calendar file up to 20 MB."
+msgstr "No se pudo usar el archivo. Elige un archivo de calendario .ics de hasta 20 MB."
+
+msgid "The file is not a valid calendar"
+msgstr "El archivo no es un calendario válido"
+
+msgid "The notice text from the theme settings, when the calendar has no notice yet."
+msgstr "El texto del aviso de los ajustes del tema, si el calendario aún no tiene aviso."
+
+#, python-format
+msgid "The source suggests: %s"
+msgstr "La fuente sugiere: %s"
+
+msgid "The uploads folder is not writable."
+msgstr "La carpeta de subidas no tiene permisos de escritura."
+
+msgid "Theatre"
+msgstr "Teatro"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Theme colour"
+msgstr "Color del tema"
+
+msgid "Theme palette"
+msgstr "Paleta del tema"
+
+msgid "These posts have no custom fields."
+msgstr "Estas entradas no tienen campos personalizados."
+
+msgid "These posts were not found."
+msgstr "No se encontraron estas entradas."
+
+msgid "This address is not allowed (for example a local network)."
+msgstr "Esta dirección no está permitida (por ejemplo, una red local)."
+
+msgid "This event has already taken place."
+msgstr "Este evento ya ha tenido lugar."
+
+msgid "This event repeats by a rule from another calendar. It is kept exactly as saved:"
+msgstr "Este evento se repite según una regla de otro calendario. Se conserva exactamente como se guardó:"
+
+msgid "This subscription does not exist."
+msgstr "Esta suscripción no existe."
+
+msgid "This subscription is already being imported."
+msgstr "Esta suscripción ya se está importando."
+
+msgid "This weekend"
+msgstr "Este fin de semana"
+
+msgid "Ticket URL"
+msgstr "URL de entradas"
+
+msgid "Ticket buttons"
+msgstr "Botones de entradas"
+
+msgid "Ticket link"
+msgstr "Enlace de entradas"
+
+msgid "Ticket link skipped: not a web address"
+msgstr "Enlace de entradas omitido: no es una dirección web"
+
+msgid "Tickets"
+msgstr "Entradas"
+
+msgid "Tiles"
+msgstr "Mosaico"
+
+msgid "Title"
+msgstr "Título"
+
+msgid "Titles without the number at the end"
+msgstr "Títulos sin el número al final"
+
+msgid "To download images, confirm that you have the right to publish them."
+msgstr "Para descargar imágenes, confirma que tienes derecho a publicarlas."
+
+msgid "Today"
+msgstr "Hoy"
+
+msgid "Too many redirects."
+msgstr "Demasiadas redirecciones."
+
+msgid "Tools"
+msgstr "Herramientas"
+
+msgid "Twice a day"
+msgstr "Dos veces al día"
+
+msgid "URL bases for events and their archives."
+msgstr "Bases de URL para eventos y sus archivos."
+
+msgid "Undo"
+msgstr "Deshacer"
+
+msgid "Undo this import? Everything it added is removed and converted events go back to where they came from."
+msgstr "¿Deshacer esta importación? Todo lo que añadió se elimina y los eventos convertidos vuelven a su origen."
+
+msgid "Undoing"
+msgstr "Deshaciendo"
+
+msgid "Undone"
+msgstr "Deshecho"
+
+msgid "Undone: %1$d events restored or removed, %2$d kept because they were edited."
+msgstr "Deshecho: %1$d eventos restaurados o eliminados, %2$d conservados porque se editaron."
+
+msgid "Uninstall"
+msgstr "Desinstalación"
+
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
+
+msgid "Upcoming"
+msgstr "Próximos"
+
+msgid "Upcoming dates"
+msgstr "Próximas fechas"
+
+msgid "Upcoming events"
+msgstr "Próximos eventos"
+
+msgid "Updating end times after a change of the default duration: %1$d of %2$d events. This runs in the background."
+msgstr "Actualizando las horas de fin tras cambiar la duración predeterminada: %1$d de %2$d eventos. Se ejecuta en segundo plano."
+
+msgid "Updating the date index"
+msgstr "Actualizando el índice de fechas"
+
+msgid "Use the default duration"
+msgstr "Usar la duración predeterminada"
+
+msgid "Use this image"
+msgstr "Usar esta imagen"
+
+msgid "Used for search engines and link previews of events without an image."
+msgstr "Se usa para buscadores y vistas previas de enlaces de eventos sin imagen."
+
+msgid "Used only for events without a featured image. Images are taken from the media library, nothing is downloaded."
+msgstr "Solo para eventos sin imagen destacada. Las imágenes se toman de la biblioteca de medios, no se descarga nada."
+
+msgid "Used when an event has no end time of its own. An end time set on the event always wins. Changing this updates existing events in the background."
+msgstr "Se usa cuando un evento no tiene hora de fin propia. La hora de fin del evento siempre tiene prioridad. Cambiarlo actualiza los eventos existentes en segundo plano."
+
+msgid "Used when there is no text for the current language. Leave empty to show nothing."
+msgstr "Se usa cuando no hay texto para el idioma actual. Déjalo vacío para no mostrar nada."
+
+msgid "Uses the featured image and only sizes that already exist for each file."
+msgstr "Usa la imagen destacada y solo los tamaños que ya existen para cada archivo."
+
+msgid "Using the calendar"
+msgstr "Usar el calendario"
+
+msgid "Values such as \"cancelled\", \"postponed\" or \"sold out\" are recognised."
+msgstr "Se reconocen valores como «cancelado», «aplazado» o «agotado»."
+
+msgid "Venue"
+msgstr "Lugar"
+
+msgid "Venue and address"
+msgstr "Lugar y dirección"
+
+msgid "Venue latitude"
+msgstr "Latitud del lugar"
+
+msgid "Venue longitude"
+msgstr "Longitud del lugar"
+
+msgid "Venue name"
+msgstr "Nombre del lugar"
+
+msgid "Venue postal code"
+msgstr "Código postal del lugar"
+
+msgid "Venue recognised from the location text"
+msgstr "Lugar reconocido a partir del texto de ubicación"
+
+msgid "Venue street address"
+msgstr "Dirección del lugar"
+
+msgid "Venues"
+msgstr "Lugares"
+
+msgid "Venues added"
+msgstr "Lugares añadidos"
+
+msgid "Venues are matched by name and aliases. \"Online\" marks an online event."
+msgstr "Los lugares se asignan por nombre y alias. «Online» marca un evento en línea."
+
+msgid "Venues matched to existing ones"
+msgstr "Lugares asignados a los existentes"
+
+msgid "View"
+msgstr "Vista"
+
+msgid "View event"
+msgstr "Ver evento"
+
+msgid "View on computers"
+msgstr "Vista en ordenadores"
+
+msgid "View on phones"
+msgstr "Vista en móviles"
+
+msgid "View on tablets"
+msgstr "Vista en tabletas"
+
+msgid "View switcher"
+msgstr "Selector de vista"
+
+msgid "Views per device"
+msgstr "Vistas por dispositivo"
+
+msgid "Views visitors can switch to"
+msgstr "Vistas a las que pueden cambiar los visitantes"
+
+msgid "Waiting"
+msgstr "En espera"
+
+msgid "Website"
+msgstr "Sitio web"
+
+msgid "Weekly"
+msgstr "Semanalmente"
+
+msgid "What visitors see on the calendar pages."
+msgstr "Lo que ven los visitantes en las páginas del calendario."
+
+msgid "When"
+msgstr "Cuándo"
+
+msgid "When the city cannot be recognised from the location."
+msgstr "Cuando la ciudad no se puede reconocer a partir de la ubicación."
+
+msgid "Whole event page"
+msgstr "Página completa del evento"
+
+msgid "With Apple Maps, other devices get Google Maps."
+msgstr "Con Apple Maps, los demás dispositivos abren Google Maps."
+
+msgid "With a ticket link"
+msgstr "Con enlace de entradas"
+
+msgid "With an image"
+msgstr "Con imagen"
+
+msgid "Without this field, events without a time are all-day events."
+msgstr "Sin este campo, los eventos sin hora duran todo el día."
+
+msgid "Yearly"
+msgstr "Anualmente"
+
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+msgid "You have unsaved changes. Leave anyway?"
+msgstr "Tienes cambios sin guardar. ¿Salir de todos modos?"
+
+msgid "You may also like"
+msgstr "También te puede interesar"
+
+msgid "Your name, the date and the source address are saved with the confirmation. The plugin cannot check the rights itself."
+msgstr "Tu nombre, la fecha y la dirección de origen se guardan con la confirmación. El plugin no puede comprobar los derechos por sí mismo."
+
+msgid "day"
+msgid_plural "days"
+msgstr[0] "día"
+msgstr[1] "días"
+
+msgid "e.g. de"
+msgstr "p. ej. de"
+
+msgid "file"
+msgstr "archivo"
+
+msgid "from %1$s %2$s"
+msgstr "desde %1$s %2$s"
+
+msgctxt "hours, short"
+msgid "h"
+msgstr "h"
+
+msgctxt "minutes, short"
+msgid "min"
+msgstr "min"
+
+msgid "month"
+msgid_plural "months"
+msgstr[0] "mes"
+msgstr[1] "meses"
+
+msgid "months"
+msgstr "meses"
+
+msgid "not recognised"
+msgstr "no reconocido"
+
+#, python-format
+msgid "on the %s Friday"
+msgstr "el %s viernes"
+
+#, python-format
+msgid "on the %s Monday"
+msgstr "el %s lunes"
+
+#, python-format
+msgid "on the %s Saturday"
+msgstr "el %s sábado"
+
+#, python-format
+msgid "on the %s Sunday"
+msgstr "el %s domingo"
+
+#, python-format
+msgid "on the %s Thursday"
+msgstr "el %s jueves"
+
+#, python-format
+msgid "on the %s Tuesday"
+msgstr "el %s martes"
+
+#, python-format
+msgid "on the %s Wednesday"
+msgstr "el %s miércoles"
+
+msgid "on the last Friday"
+msgstr "el último viernes"
+
+msgid "on the last Monday"
+msgstr "el último lunes"
+
+msgid "on the last Saturday"
+msgstr "el último sábado"
+
+msgid "on the last Sunday"
+msgstr "el último domingo"
+
+msgid "on the last Thursday"
+msgstr "el último jueves"
+
+msgid "on the last Tuesday"
+msgstr "el último martes"
+
+msgid "on the last Wednesday"
+msgstr "el último miércoles"
+
+msgid "times"
+msgstr "veces"
+
+#, python-format
+msgid "until %s"
+msgstr "hasta %s"
+
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] "semana"
+msgstr[1] "semanas"
+
+msgid "year"
+msgid_plural "years"
+msgstr[0] "año"
+msgstr[1] "años"
+

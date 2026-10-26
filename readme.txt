@@ -4,7 +4,7 @@ Tags: events, event calendar, calendar, recurring events, ics
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -48,6 +48,7 @@ Bearius Calendar is an events calendar for sites that publish a lot of events: c
 
 * **From The Events Calendar:** events are converted in place, keeping the same ID, address, content, image, comments and SEO data, together with venues, organizers, categories, repeat rules and URL bases. Old addresses redirect. The original data is not changed, so the conversion can be undone.
 * **.ics calendars** from a file or an address, imported once or as a subscription checked from every hour to once a week. Add as many subscriptions as you need.
+* **From custom fields (ACF and others):** events kept as posts with custom fields (ACF, Meta Box, Pods, JetEngine or plain post meta), also regular posts of an events category, are converted in place. Choose which field holds the date, time, venue, address, price or ticket link, with examples from your newest posts and dates shown as the calendar reads them. Taxonomies become categories, cities, venues or organizers. Addresses can stay the same, and old ones redirect.
 * Every import runs in the background in small batches, safe on modest hosting, with progress, pause, a summary and Undo.
 * Venues, cities, organizers and categories are matched by name and aliases, so "MTP Hall" and "Hall, MTP" end up as one venue.
 * Fields you edit by hand are never overwritten by later imports.
@@ -72,7 +73,7 @@ Bearius Calendar is an events calendar for sites that publish a lot of events: c
 
 = Languages =
 
-The plugin is ready for translation on translate.wordpress.org. The plugin screens follow the language of your profile, and once translations are installed you can choose a different language for them in the settings. Visitors always see the language of the site.
+Translations into Polish, German, Spanish and French come with the plugin, and translations from translate.wordpress.org are used too: they come first, the bundled files fill in anything missing. The plugin screens follow the language of your profile, and you can choose a different language for them in the settings. Visitors always see the language of the site.
 
 = Privacy =
 
@@ -80,7 +81,7 @@ The plugin does not track visitors, sets no cookies and never contacts a server 
 
 = Trademarks =
 
-The Events Calendar, WP All Import, Elementor, Yoast SEO, Rank Math, Polylang, WPML, Google Maps and Apple Maps are trademarks of their respective owners. Bearius Calendar is not affiliated with or endorsed by them; the names only describe compatibility and import features.
+The Events Calendar, Advanced Custom Fields (ACF), Meta Box, Pods, JetEngine, WP All Import, Elementor, Yoast SEO, Rank Math, Polylang, WPML, Google Maps and Apple Maps are trademarks of their respective owners. Bearius Calendar is not affiliated with or endorsed by them; the names only describe compatibility and import features.
 
 == External services ==
 
@@ -125,6 +126,10 @@ Yes. Choose the default views per device in Settings > General, or per block, wi
 
 Open Bearius Calendar > Settings > Import. The plugin shows what it found and converts events, venues, organizers and categories in the background. Events keep their IDs and addresses, old URL bases redirect, and the original data is not changed, so you can undo the conversion.
 
+= My events are posts with ACF fields. Can I move them? =
+
+Yes. Open Bearius Calendar > Settings > Import and use "From custom fields". Pick the post type (or regular posts and a category), then choose the field for the start date and any other details you have. The plugin suggests a mapping and shows examples from your posts. Events are converted in place, keep their IDs, content and SEO data, and the conversion can be undone. Your original fields stay untouched.
+
 = Can I import from Google Calendar, Outlook or another site? =
 
 Yes, from any calendar that offers an .ics address. In Google Calendar it is the "Secret address in iCal format" in the calendar settings. Add it as a subscription and new and changed events arrive on their own.
@@ -157,7 +162,33 @@ Your events always stay. Settings and the date index stay too, unless you switch
 
 Only if you turn it on. The "Powered by Bearius" link is off by default.
 
+== Screenshots ==
+
+1. Calendar views: a list grouped by day, a month grid and tiles, with category filters.
+2. The event page: date, venue, directions, tickets, Add to calendar and Share in one side panel.
+3. Recurring events: one event with a repeat rule, skipped dates and extra dates.
+4. Appearance: colour presets, light and dark mode and a contrast check of every colour.
+5. Import from custom fields (ACF and others), with examples from your posts.
+6. Imports and subscriptions with progress, a summary and Undo.
+
 == Changelog ==
+
+= 1.1.0 =
+* New: import from custom fields (ACF, Meta Box, Pods, JetEngine and others) with field mapping, examples from your posts, URL bases kept and Undo.
+* New: regular posts can be converted too, with redirects from their old addresses.
+* New: ready mapping for the Flavor Core theme, converted with one click.
+* New: translations into Polish, German, Spanish and French included.
+* Security: addresses of imported calendars, event pages and images are checked on every redirect; local, private, link-local and reserved networks are refused.
+* Security: password protected events no longer show their text in lists, structured data or calendar files.
+* Security: titles, names and addresses taken from calendars and event pages can no longer carry HTML hidden in encoded characters.
+* Security: IPv6 addresses that point to a local network are refused, and imports connect to exactly the address that was checked.
+* Security: the event shortcodes and blocks show drafts, private and scheduled events only to users who can read them.
+* Security: only administrators can change the source ID that imports use to recognise events.
+* Improved: the calendar feed for apps is cached for 15 minutes and refreshed as soon as events change.
+* Improved: the folder for import work files gets a random name.
+* Improved: import summaries count each venue, organizer and category once.
+* Improved: when several imports are undone, the newest goes first.
+* Improved: lists show at most 200 events per page.
 
 = 1.0.0 =
 * First public release.

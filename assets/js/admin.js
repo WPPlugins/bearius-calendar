@@ -1469,6 +1469,61 @@
 			}
 		} );
 
+		// Custom fields mapping: examples of the chosen field, dates as read.
+		$$( '[data-bcal-fieldmap]', root ).forEach( function ( form ) {
+			var data = {};
+			try {
+				data = JSON.parse( form.getAttribute( 'data-bcal-fieldmap' ) ) || {};
+			} catch ( e ) {
+				data = {};
+			}
+			var fields = data.fields || {};
+			var text = data.i18n || {};
+			var chip = function ( out, label, title, state ) {
+				var el = document.createElement( 'span' );
+				el.className = 'bcal-fieldmap__chip' + ( state ? ' is-' + state : '' );
+				el.textContent = label;
+				if ( title ) {
+					el.title = title;
+				}
+				out.appendChild( el );
+			};
+			$$( '.bcal-fieldmap__row', form ).forEach( function ( row ) {
+				var select = $( 'select', row );
+				var out = $( '[data-bcal-sample]', row );
+				var kind = row.getAttribute( 'data-kind' );
+				if ( ! select || ! out ) {
+					return;
+				}
+				var render = function () {
+					out.textContent = '';
+					row.classList.toggle( 'is-set', !! select.value );
+					if ( ! select.value ) {
+						return;
+					}
+					var field = fields[ select.value ];
+					if ( ! field || ! field.s || ! field.s.length ) {
+						chip( out, text.empty || '', '', 'muted' );
+						return;
+					}
+					field.s.forEach( function ( sample, i ) {
+						var value = sample;
+						var bad = false;
+						if ( 'date' === kind ) {
+							value = ( field.d && field.d[ i ] ) || '';
+							bad = ! value;
+						} else if ( 'time' === kind ) {
+							value = ( field.t && field.t[ i ] ) || '';
+							bad = ! value;
+						}
+						chip( out, bad ? sample + ' · ' + ( text.invalid || '' ) : value, sample, bad ? 'bad' : '' );
+					} );
+				};
+				select.addEventListener( 'change', render );
+				render();
+			} );
+		} );
+
 		if ( ! $( '[data-bcal-import-active]', root ) ) {
 			return;
 		}

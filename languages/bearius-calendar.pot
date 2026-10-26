@@ -1,0 +1,3104 @@
+# Copyright (C) 2026 Bearius
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Bearius Calendar 1.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bearius-calendar/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-15T16:24:14+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: bearius-calendar\n"
+
+#. Plugin Name of the plugin
+#: bearius-calendar.php
+#: includes/integrations/elementor.php:28
+msgid "Bearius Calendar"
+msgstr ""
+
+#. Description of the plugin
+#: bearius-calendar.php
+msgid "A fast, good-looking events calendar for sites with many events. Recurring events, .ics feeds, The Events Calendar import and Event schema."
+msgstr ""
+
+#. Author of the plugin
+#: bearius-calendar.php
+msgid "Bearius"
+msgstr ""
+
+#: includes/admin/admin.php:112
+msgid "day"
+msgid_plural "days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/admin.php:113
+msgid "week"
+msgid_plural "weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/admin.php:114
+msgid "month"
+msgid_plural "months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/admin.php:115
+msgid "year"
+msgid_plural "years"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of repetitions
+#: includes/admin/admin.php:117
+#, php-format
+msgid "%d time"
+msgid_plural "%d times"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of events
+#: includes/admin/admin.php:119
+#: templates/views/month.php:51
+#, php-format
+msgid "%d event"
+msgid_plural "%d events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/admin.php:122
+msgid "Rebuilding…"
+msgstr ""
+
+#. translators: 1: processed events, 2: total events
+#: includes/admin/admin.php:124
+#, php-format
+msgid "Processed %1$d of %2$d events"
+msgstr ""
+
+#: includes/admin/admin.php:125
+msgid "Done. The index is up to date."
+msgstr ""
+
+#: includes/admin/admin.php:126
+#: includes/import/source-ics.php:1136
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#: includes/admin/admin.php:127
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/admin/admin.php:128
+msgid "You have unsaved changes. Leave anyway?"
+msgstr ""
+
+#: includes/admin/admin.php:129
+msgid "Copied"
+msgstr ""
+
+#: includes/admin/admin.php:130
+msgid "Adjusted for readability"
+msgstr ""
+
+#: includes/admin/admin.php:131
+msgid "Low contrast"
+msgstr ""
+
+#: includes/admin/admin.php:132
+#: includes/admin/settings.php:97
+#: includes/admin/settings.php:113
+#: includes/admin/settings.php:175
+msgid "Text"
+msgstr ""
+
+#: includes/admin/admin.php:133
+#: includes/admin/settings.php:98
+#: includes/admin/settings.php:114
+msgid "Secondary text"
+msgstr ""
+
+#: includes/admin/admin.php:134
+msgid "Accent used as text"
+msgstr ""
+
+#: includes/admin/admin.php:135
+msgid "Text on buttons"
+msgstr ""
+
+#. translators: 1: time, 2: duration such as "45 min"
+#: includes/admin/admin.php:137
+#, php-format
+msgid "Ends automatically at %1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: duration such as "45 min"
+#: includes/admin/admin.php:139
+#: includes/admin/meta-box.php:202
+#, php-format
+msgid "Ends automatically %s after the start"
+msgstr ""
+
+#: includes/admin/admin.php:140
+#: includes/admin/meta-box.php:40
+#: includes/admin/settings.php:74
+msgctxt "minutes, short"
+msgid "min"
+msgstr ""
+
+#: includes/admin/admin.php:141
+#: includes/admin/meta-box.php:37
+msgctxt "hours, short"
+msgid "h"
+msgstr ""
+
+#. translators: %s: interval such as "week" or "2 weeks"
+#: includes/admin/admin.php:143
+#, php-format
+msgid "Every %s"
+msgstr ""
+
+#. translators: 1: "Every week", 2: list of weekdays
+#: includes/admin/admin.php:145
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: 1: "Every month", 2: day of the month
+#: includes/admin/admin.php:147
+#, php-format
+msgid "%1$s, on day %2$d"
+msgstr ""
+
+#. translators: %s: date
+#: includes/admin/admin.php:149
+#, php-format
+msgid "until %s"
+msgstr ""
+
+#: includes/admin/admin.php:150
+msgid "Single date"
+msgstr ""
+
+#: includes/admin/admin.php:151
+#: includes/admin/meta-box.php:314
+msgid "Remove date"
+msgstr ""
+
+#: includes/admin/admin.php:152
+msgid "Searching…"
+msgstr ""
+
+#: includes/admin/admin.php:153
+msgid "Nothing found"
+msgstr ""
+
+#. translators: %s: typed name
+#: includes/admin/admin.php:155
+#, php-format
+msgid "Add \"%s\""
+msgstr ""
+
+#: includes/admin/admin.php:156
+msgid "Add new"
+msgstr ""
+
+#: includes/admin/admin.php:157
+msgid "Saving…"
+msgstr ""
+
+#: includes/admin/admin.php:158
+#: includes/admin/pickers.php:165
+msgid "Enter a name."
+msgstr ""
+
+#: includes/admin/admin.php:159
+msgid "Already in the list, selected it."
+msgstr ""
+
+#. translators: %d: day of the month
+#: includes/admin/admin.php:161
+#: includes/admin/meta-box.php:101
+#, php-format
+msgid "Day %d of the month"
+msgstr ""
+
+#. translators: 1: "Every month", 2: "on the 3rd Thursday" or a date
+#: includes/admin/admin.php:163
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#. translators: %d: number of additional dates
+#: includes/admin/admin.php:165
+#, php-format
+msgid "+ %d additional dates"
+msgstr ""
+
+#: includes/admin/admin.php:166
+msgid "Repeats by a rule from another calendar"
+msgstr ""
+
+#: includes/admin/admin.php:167
+msgid "Confirm that you have the right to publish these images, or turn off image downloads."
+msgstr ""
+
+#: includes/admin/admin.php:168
+msgid "Enter a calendar address or choose a file."
+msgstr ""
+
+#: includes/admin/columns.php:20
+msgid "Event date"
+msgstr ""
+
+#: includes/admin/columns.php:21
+#: includes/admin/meta-box.php:344
+msgid "Place"
+msgstr ""
+
+#: includes/admin/columns.php:24
+#: includes/admin/meta-box.php:413
+#: includes/import/source-fields.php:70
+msgid "Status"
+msgstr ""
+
+#: includes/admin/columns.php:25
+msgid "Published"
+msgstr ""
+
+#: includes/admin/columns.php:37
+msgid "No date"
+msgstr ""
+
+#: includes/admin/columns.php:42
+#: includes/import/source-fields.php:56
+#: templates/views/list.php:44
+#: templates/views/list.php:49
+msgid "All day"
+msgstr ""
+
+#: includes/admin/columns.php:51
+msgid "Repeats"
+msgstr ""
+
+#: includes/admin/columns.php:54
+#: includes/import/source-fields.php:71
+msgid "Featured"
+msgstr ""
+
+#: includes/admin/columns.php:65
+#: includes/functions.php:667
+msgid "Online"
+msgstr ""
+
+#: includes/admin/columns.php:103
+#: includes/frontend/render.php:473
+#: includes/integrations/elementor-widgets.php:346
+msgid "Show"
+msgstr ""
+
+#: includes/admin/columns.php:107
+msgid "All dates"
+msgstr ""
+
+#: includes/admin/columns.php:108
+msgid "Upcoming"
+msgstr ""
+
+#: includes/admin/columns.php:109
+msgid "Past"
+msgstr ""
+
+#: includes/admin/import.php:100
+msgid "Publish"
+msgstr ""
+
+#: includes/admin/import.php:101
+msgid "Pending review"
+msgstr ""
+
+#: includes/admin/import.php:102
+msgid "Draft"
+msgstr ""
+
+#: includes/admin/import.php:104
+msgid "New events"
+msgstr ""
+
+#: includes/admin/import.php:111
+msgid "Keep"
+msgstr ""
+
+#: includes/admin/import.php:112
+msgid "Move to drafts"
+msgstr ""
+
+#: includes/admin/import.php:113
+msgid "Mark as cancelled"
+msgstr ""
+
+#: includes/admin/import.php:115
+msgid "Event disappears from the source"
+msgstr ""
+
+#: includes/admin/import.php:116
+msgid "Only future events within the dates the source still covers are affected."
+msgstr ""
+
+#: includes/admin/import.php:120
+#: includes/admin/import.php:624
+msgid "Default category"
+msgstr ""
+
+#: includes/admin/import.php:120
+msgid "For events without a category in the source."
+msgstr ""
+
+#: includes/admin/import.php:121
+#: includes/admin/import.php:125
+#: includes/admin/import.php:625
+#: includes/admin/term-fields.php:114
+msgid "(none)"
+msgstr ""
+
+#: includes/admin/import.php:124
+msgid "Default city"
+msgstr ""
+
+#: includes/admin/import.php:124
+msgid "When the city cannot be recognised from the location."
+msgstr ""
+
+#: includes/admin/import.php:132
+msgid "Add them"
+msgstr ""
+
+#: includes/admin/import.php:133
+msgid "Skip them"
+msgstr ""
+
+#: includes/admin/import.php:135
+msgid "Categories that do not exist yet"
+msgstr ""
+
+#: includes/admin/import.php:136
+msgid "Existing categories are matched by name and aliases first."
+msgstr ""
+
+#: includes/admin/import.php:144
+msgid "Download images"
+msgstr ""
+
+#: includes/admin/import.php:144
+msgid "Images already in your media library are always reused, without downloading."
+msgstr ""
+
+#. translators: 1: user name, 2: date, 3: website address
+#: includes/admin/import.php:154
+#, php-format
+msgid "Rights confirmed by %1$s on %2$s for %3$s."
+msgstr ""
+
+#: includes/admin/import.php:161
+msgid "I confirm that I have the right to publish images from this source (my own material, a licence or the permission of the owner)."
+msgstr ""
+
+#: includes/admin/import.php:162
+msgid "Your name, the date and the source address are saved with the confirmation. The plugin cannot check the rights itself."
+msgstr ""
+
+#: includes/admin/import.php:166
+msgid "Caption with the source"
+msgstr ""
+
+#: includes/admin/import.php:166
+msgid "Adds \"Source: domain\" to each downloaded image."
+msgstr ""
+
+#: includes/admin/import.php:167
+msgid "Fill in details from event pages"
+msgstr ""
+
+#: includes/admin/import.php:167
+msgid "Reads the event page linked in the calendar: image, price, ticket link, address, organizer and status. Only empty fields are filled."
+msgstr ""
+
+#: includes/admin/import.php:168
+msgid "Keep images inside descriptions"
+msgstr ""
+
+#: includes/admin/import.php:168
+msgid "Off: images loaded from other servers are removed from descriptions. They can track your visitors."
+msgstr ""
+
+#: includes/admin/import.php:177
+msgid "Index normally"
+msgstr ""
+
+#: includes/admin/import.php:178
+msgid "Canonical to the original"
+msgstr ""
+
+#: includes/admin/import.php:179
+msgid "Do not index"
+msgstr ""
+
+#: includes/admin/import.php:181
+msgid "Search engines"
+msgstr ""
+
+#: includes/admin/import.php:182
+msgid "For events copied from other websites, pointing to the original avoids duplicate content."
+msgstr ""
+
+#: includes/admin/import.php:184
+msgid "Show the source on the event page"
+msgstr ""
+
+#: includes/admin/import.php:184
+msgid "A \"Source: domain\" link under the dates."
+msgstr ""
+
+#: includes/admin/import.php:185
+msgid "Import past events too"
+msgstr ""
+
+#: includes/admin/import.php:187
+msgid "Only events with these words"
+msgstr ""
+
+#: includes/admin/import.php:187
+msgid "Comma or new line separated. Empty imports everything."
+msgstr ""
+
+#: includes/admin/import.php:188
+msgid "Skip events with these words"
+msgstr ""
+
+#: includes/admin/import.php:236
+msgid "Import started. It runs in the background, you can leave this page."
+msgstr ""
+
+#: includes/admin/import.php:237
+msgid "No data from The Events Calendar was found."
+msgstr ""
+
+#: includes/admin/import.php:238
+msgid "The file could not be used. Choose an .ics calendar file up to 20 MB."
+msgstr ""
+
+#: includes/admin/import.php:239
+msgid "Enter a valid calendar address (https:// or webcal://)."
+msgstr ""
+
+#: includes/admin/import.php:240
+msgid "To download images, confirm that you have the right to publish them."
+msgstr ""
+
+#: includes/admin/import.php:241
+msgid "Subscription saved."
+msgstr ""
+
+#: includes/admin/import.php:242
+msgid "Subscription saved. The first import has started."
+msgstr ""
+
+#: includes/admin/import.php:243
+msgid "Subscription removed."
+msgstr ""
+
+#: includes/admin/import.php:244
+msgid "This subscription is already being imported."
+msgstr ""
+
+#: includes/admin/import.php:245
+msgid "Done."
+msgstr ""
+
+#: includes/admin/import.php:246
+#: includes/admin/import.php:514
+msgid "These posts were not found."
+msgstr ""
+
+#: includes/admin/import.php:247
+msgid "Choose the field with the start date."
+msgstr ""
+
+#: includes/admin/import.php:248
+msgid "No posts have a value in the chosen start date field."
+msgstr ""
+
+#: includes/admin/import.php:312
+msgid "From The Events Calendar"
+msgstr ""
+
+#: includes/admin/import.php:312
+msgid "Events are converted in place: addresses, images, comments and SEO data stay. The original data is not changed, so the conversion can be undone."
+msgstr ""
+
+#. translators: %d: number of events
+#: includes/admin/import.php:317
+#, php-format
+msgid "%d event was converted from The Events Calendar."
+msgid_plural "%d events were converted from The Events Calendar."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of events
+#: includes/admin/import.php:317
+msgid "No data from The Events Calendar was found on this site."
+msgstr ""
+
+#: includes/admin/import.php:323
+#: includes/admin/settings.php:54
+#: includes/admin/settings.php:83
+#: includes/import/class-import.php:1095
+#: includes/post-types.php:20
+msgid "Events"
+msgstr ""
+
+#: includes/admin/import.php:324
+msgid "Recurring or series dates"
+msgstr ""
+
+#: includes/admin/import.php:325
+#: includes/admin/import.php:466
+msgid "With an image"
+msgstr ""
+
+#: includes/admin/import.php:326
+#: includes/admin/import.php:467
+#: includes/import/class-import.php:1092
+#: includes/import/source-fields.php:85
+#: includes/post-types.php:65
+msgid "Venues"
+msgstr ""
+
+#: includes/admin/import.php:327
+#: includes/import/class-import.php:1093
+#: includes/import/source-fields.php:86
+#: includes/post-types.php:73
+msgid "Organizers"
+msgstr ""
+
+#: includes/admin/import.php:328
+#: includes/frontend/render.php:414
+#: includes/import/class-import.php:1094
+#: includes/import/source-fields.php:83
+#: includes/post-types.php:50
+msgid "Categories"
+msgstr ""
+
+#: includes/admin/import.php:338
+msgid "The Events Calendar is active. Deactivate it after the conversion so both plugins do not use the same addresses."
+msgstr ""
+
+#. translators: %d: number of events
+#: includes/admin/import.php:342
+#, php-format
+msgid "%d repeat rule is not supported: its dates will be saved as a list of dates."
+msgid_plural "%d repeat rules are not supported: their dates will be saved as lists of dates."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/import.php:345
+msgid "Older recurring series store every date as a separate post. Their dates are added to the main event; the separate posts are left untouched."
+msgstr ""
+
+#: includes/admin/import.php:348
+msgid "Tags stay in the database but are not shown for events."
+msgstr ""
+
+#. translators: %d: number of events
+#: includes/admin/import.php:352
+#, php-format
+msgid "%d event was already converted earlier."
+msgid_plural "%d events were already converted earlier."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/import.php:359
+#: includes/admin/import.php:455
+#: includes/admin/import.php:570
+msgid "Start the conversion? It runs in the background and can be undone afterwards."
+msgstr ""
+
+#: includes/admin/import.php:363
+msgid "Keep the addresses of The Events Calendar"
+msgstr ""
+
+#: includes/admin/import.php:363
+msgid "Sets the calendar URL bases so event links stay the same. Pages of venues, organizers, categories and calendar views redirect to their new addresses."
+msgstr ""
+
+#: includes/admin/import.php:364
+#: includes/admin/import.php:384
+#: includes/admin/settings.php:85
+#: includes/import/class-import.php:1098
+msgid "Addresses"
+msgstr ""
+
+#: includes/admin/import.php:366
+#: includes/admin/import.php:386
+#: includes/admin/tools.php:65
+#: includes/integrations/elementor-widgets.php:176
+#: assets/js/blocks.js:60
+msgid "Calendar"
+msgstr ""
+
+#: includes/admin/import.php:367
+#: includes/admin/import.php:387
+#: includes/admin/settings.php:55
+#: includes/admin/tools.php:67
+#: includes/frontend/templates.php:109
+msgid "Single event"
+msgstr ""
+
+#: includes/admin/import.php:369
+msgid "Event website becomes the ticket link"
+msgstr ""
+
+#: includes/admin/import.php:369
+msgid "The Events Calendar has one \"Event website\" field; it is usually the ticket or registration page."
+msgstr ""
+
+#. translators: %s: number of events
+#: includes/admin/import.php:371
+#: includes/admin/import.php:491
+#, php-format
+msgid "Convert %s event"
+msgid_plural "Convert %s events"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/import.php:383
+msgid "Keep the current addresses"
+msgstr ""
+
+#: includes/admin/import.php:383
+msgid "Sets the calendar URL bases so links to events and cities stay the same."
+msgstr ""
+
+#: includes/admin/import.php:389
+#: includes/admin/import.php:468
+#: includes/import/source-fields.php:84
+#: includes/post-types.php:57
+msgid "Cities"
+msgstr ""
+
+#: includes/admin/import.php:418
+msgid "From custom fields"
+msgstr ""
+
+#: includes/admin/import.php:418
+msgid "Events kept as posts with custom fields (ACF, Meta Box, Pods, JetEngine and others) are converted in place: addresses, images, comments and SEO data stay. You choose which field holds the date, the venue or the ticket link. The original fields are not changed, so the conversion can be undone."
+msgstr ""
+
+#: includes/admin/import.php:426
+msgid "No posts that could be converted were found on this site."
+msgstr ""
+
+#: includes/admin/import.php:430
+msgid "Posts to convert"
+msgstr ""
+
+#: includes/admin/import.php:430
+msgid "Regular posts can be converted too, for example the posts of an \"Events\" category."
+msgstr ""
+
+#: includes/admin/import.php:435
+msgid "Choose the fields"
+msgstr ""
+
+#. translators: %s: theme or plugin name
+#: includes/admin/import.php:461
+#, php-format
+msgid "Events from %s"
+msgstr ""
+
+#: includes/admin/import.php:462
+msgid "Ready mapping"
+msgstr ""
+
+#: includes/admin/import.php:464
+msgid "Events with a date"
+msgstr ""
+
+#: includes/admin/import.php:465
+msgid "With a ticket link"
+msgstr ""
+
+#: includes/admin/import.php:469
+msgid "Already converted"
+msgstr ""
+
+#: includes/admin/import.php:476
+msgid "Date, venue with its address, city, price, currency and both ticket links are mapped. Cities keep their names and addresses. Events without a date stay as they are."
+msgstr ""
+
+#: includes/admin/import.php:481
+#: includes/admin/import.php:627
+msgid "Remove the number at the end of titles"
+msgstr ""
+
+#: includes/admin/import.php:481
+#: includes/admin/import.php:627
+msgid "For example \"Concert (123)\" becomes \"Concert\". The address stays the same."
+msgstr ""
+
+#: includes/admin/import.php:483
+#: includes/admin/import.php:629
+msgid "Take over the affiliate notice"
+msgstr ""
+
+#: includes/admin/import.php:483
+#: includes/admin/import.php:629
+msgid "The notice text from the theme settings, when the calendar has no notice yet."
+msgstr ""
+
+#: includes/admin/import.php:486
+#: includes/admin/import.php:632
+msgid "Take over the default event image"
+msgstr ""
+
+#: includes/admin/import.php:486
+#: includes/admin/import.php:632
+msgid "Used for search engines and link previews of events without an image."
+msgstr ""
+
+#: includes/admin/import.php:499
+msgid "Change the mapping"
+msgstr ""
+
+#: includes/admin/import.php:510
+#: includes/admin/import.php:745
+msgid "All import options"
+msgstr ""
+
+#: includes/admin/import.php:554
+msgid "not recognised"
+msgstr ""
+
+#: includes/admin/import.php:555
+msgid "No values in the newest posts"
+msgstr ""
+
+#. translators: %s: post type name
+#: includes/admin/import.php:561
+#, php-format
+msgid "Convert: %s"
+msgstr ""
+
+#: includes/admin/import.php:562
+msgid "Choose the custom field for each calendar field. Examples next to each field come from the newest posts, dates as the calendar will read them."
+msgstr ""
+
+#: includes/admin/import.php:566
+msgid "These posts have no custom fields."
+msgstr ""
+
+#: includes/admin/import.php:575
+msgid "Fields"
+msgstr ""
+
+#: includes/admin/import.php:580
+msgid "(not used)"
+msgstr ""
+
+#: includes/admin/import.php:591
+msgid "Ignore"
+msgstr ""
+
+#: includes/admin/import.php:592
+msgid "Taxonomies"
+msgstr ""
+
+#: includes/admin/import.php:592
+msgid "Terms are copied with their names, addresses and parents, or matched to existing ones by name and aliases."
+msgstr ""
+
+#. translators: 1: number of terms, 2: number of posts
+#: includes/admin/import.php:596
+#, php-format
+msgid "%1$s terms, %2$s posts"
+msgstr ""
+
+#: includes/admin/import.php:609
+msgid "Only posts in"
+msgstr ""
+
+#: includes/admin/import.php:609
+msgid "All posts"
+msgstr ""
+
+#: includes/admin/import.php:623
+msgid "Only events from today on"
+msgstr ""
+
+#: includes/admin/import.php:623
+msgid "Past events stay as they are."
+msgstr ""
+
+#: includes/admin/import.php:624
+msgid "For events without a category."
+msgstr ""
+
+#: includes/admin/import.php:641
+msgid "Events get calendar addresses. Old addresses of the converted posts redirect to them."
+msgstr ""
+
+#: includes/admin/import.php:645
+msgid "Start the conversion"
+msgstr ""
+
+#: includes/admin/import.php:654
+msgid "Import an .ics calendar"
+msgstr ""
+
+#: includes/admin/import.php:654
+msgid "A calendar file or address, imported once. Running the same calendar again updates events instead of adding them twice."
+msgstr ""
+
+#: includes/admin/import.php:665
+#: includes/admin/import.php:755
+msgid "Calendar address"
+msgstr ""
+
+#: includes/admin/import.php:666
+msgid "File from my computer"
+msgstr ""
+
+#: includes/admin/import.php:668
+msgid "Source"
+msgstr ""
+
+#: includes/admin/import.php:670
+msgid "Address"
+msgstr ""
+
+#: includes/admin/import.php:671
+msgid "File"
+msgstr ""
+
+#: includes/admin/import.php:671
+msgid ".ics file, up to 20 MB."
+msgstr ""
+
+#: includes/admin/import.php:674
+msgid "Import options"
+msgstr ""
+
+#: includes/admin/import.php:678
+#: includes/admin/settings.php:180
+msgid "Import"
+msgstr ""
+
+#: includes/admin/import.php:690
+msgid "Subscriptions"
+msgstr ""
+
+#: includes/admin/import.php:690
+msgid "Calendars checked on a schedule: new events are added and changed ones updated. Fields you edit by hand are never overwritten."
+msgstr ""
+
+#: includes/admin/import.php:694
+msgid "No subscriptions yet."
+msgstr ""
+
+#: includes/admin/import.php:708
+#: includes/import/class-import.php:1072
+msgid "Paused"
+msgstr ""
+
+#: includes/admin/import.php:710
+msgid "Last check failed"
+msgstr ""
+
+#. translators: %s: time ago such as "5 minutes"
+#: includes/admin/import.php:713
+#, php-format
+msgid "Checked %s ago"
+msgstr ""
+
+#: includes/admin/import.php:715
+msgid "Not checked yet"
+msgstr ""
+
+#: includes/admin/import.php:722
+msgid "Check now"
+msgstr ""
+
+#: includes/admin/import.php:723
+#: includes/admin/settings.php:258
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/import.php:728
+msgid "Add subscription"
+msgstr ""
+
+#: includes/admin/import.php:741
+msgid "This subscription does not exist."
+msgstr ""
+
+#: includes/admin/import.php:747
+msgid "New subscription"
+msgstr ""
+
+#: includes/admin/import.php:747
+msgid "Subscription settings"
+msgstr ""
+
+#: includes/admin/import.php:747
+msgid "Paste the calendar address (.ics or webcal). The first import starts when you save."
+msgstr ""
+
+#: includes/admin/import.php:754
+#: includes/admin/meta-box.php:478
+#: includes/admin/meta-box.php:506
+msgid "Name"
+msgstr ""
+
+#: includes/admin/import.php:754
+msgid "Only for you, e.g. \"Culture centre\"."
+msgstr ""
+
+#: includes/admin/import.php:756
+msgid "Check"
+msgstr ""
+
+#. translators: %s: interval as written by the source, such as PT6H
+#: includes/admin/import.php:759
+#, php-format
+msgid "The source suggests: %s"
+msgstr ""
+
+#: includes/admin/import.php:766
+msgid "Active"
+msgstr ""
+
+#: includes/admin/import.php:766
+msgid "Paused subscriptions are not checked."
+msgstr ""
+
+#: includes/admin/import.php:783
+msgid "Categories of this calendar"
+msgstr ""
+
+#: includes/admin/import.php:783
+msgid "\"Automatic\" matches by name and aliases, or adds the category when allowed above."
+msgstr ""
+
+#: includes/admin/import.php:788
+#: includes/admin/settings.php:105
+msgid "Automatic"
+msgstr ""
+
+#: includes/admin/import.php:789
+msgid "Ignore this category"
+msgstr ""
+
+#: includes/admin/import.php:800
+msgid "Save subscription"
+msgstr ""
+
+#: includes/admin/import.php:804
+msgid "Remove this subscription?"
+msgstr ""
+
+#: includes/admin/import.php:807
+msgid "Also delete the events imported from it"
+msgstr ""
+
+#: includes/admin/import.php:808
+msgid "Remove subscription"
+msgstr ""
+
+#: includes/admin/import.php:838
+msgid "Imports"
+msgstr ""
+
+#: includes/admin/import.php:838
+msgid "Imports run in the background in small batches. Until you approve an import, everything it added or changed can be undone."
+msgstr ""
+
+#: includes/admin/import.php:858
+msgid "The calendar has not changed since the last check."
+msgstr ""
+
+#: includes/admin/import.php:860
+msgid "Checked: no new or changed events."
+msgstr ""
+
+#. translators: 1: number of removed items, 2: number of kept items
+#: includes/admin/import.php:867
+#, php-format
+msgid "Undone: %1$d events restored or removed, %2$d kept because they were edited."
+msgstr ""
+
+#. translators: %d: number of notes
+#: includes/admin/import.php:886
+#, php-format
+msgid "%d note"
+msgid_plural "%d notes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/import.php:900
+msgid "Pause"
+msgstr ""
+
+#: includes/admin/import.php:903
+msgid "Resume"
+msgstr ""
+
+#: includes/admin/import.php:907
+msgid "Stop"
+msgstr ""
+
+#: includes/admin/import.php:907
+msgid "Stop this import? What was imported so far stays and can be undone."
+msgstr ""
+
+#: includes/admin/import.php:910
+msgid "Undo"
+msgstr ""
+
+#: includes/admin/import.php:910
+msgid "Undo this import? Everything it added is removed and converted events go back to where they came from."
+msgstr ""
+
+#: includes/admin/import.php:911
+msgid "Approve"
+msgstr ""
+
+#: includes/admin/import.php:911
+msgid "Approve this import? It can no longer be undone afterwards."
+msgstr ""
+
+#: includes/admin/import.php:920
+msgid "Keep events edited after the import"
+msgstr ""
+
+#: includes/admin/import.php:944
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/admin/import.php:1013
+msgid "The Events Calendar"
+msgstr ""
+
+#: includes/admin/import.php:1061
+msgid "file"
+msgstr ""
+
+#. translators: %s: subscription name
+#: includes/admin/import.php:1169
+#, php-format
+msgid "Deleting events of %s"
+msgstr ""
+
+#. translators: %s: post type name
+#: includes/admin/import.php:1274
+#, php-format
+msgid "%s (custom fields)"
+msgstr ""
+
+#: includes/admin/meta-box.php:13
+#: includes/frontend/blocks.php:173
+#: assets/js/blocks.js:150
+#: assets/js/blocks.js:154
+msgid "Event details"
+msgstr ""
+
+#. translators: %s: ordinal such as "3rd"
+#: includes/admin/meta-box.php:55
+#, php-format
+msgid "on the %s Monday"
+msgstr ""
+
+#. translators: %s: ordinal such as "3rd"
+#: includes/admin/meta-box.php:57
+#, php-format
+msgid "on the %s Tuesday"
+msgstr ""
+
+#. translators: %s: ordinal such as "3rd"
+#: includes/admin/meta-box.php:59
+#, php-format
+msgid "on the %s Wednesday"
+msgstr ""
+
+#. translators: %s: ordinal such as "3rd"
+#: includes/admin/meta-box.php:61
+#, php-format
+msgid "on the %s Thursday"
+msgstr ""
+
+#. translators: %s: ordinal such as "3rd"
+#: includes/admin/meta-box.php:63
+#, php-format
+msgid "on the %s Friday"
+msgstr ""
+
+#. translators: %s: ordinal such as "3rd"
+#: includes/admin/meta-box.php:65
+#, php-format
+msgid "on the %s Saturday"
+msgstr ""
+
+#. translators: %s: ordinal such as "3rd"
+#: includes/admin/meta-box.php:67
+#, php-format
+msgid "on the %s Sunday"
+msgstr ""
+
+#: includes/admin/meta-box.php:70
+msgid "on the last Monday"
+msgstr ""
+
+#: includes/admin/meta-box.php:71
+msgid "on the last Tuesday"
+msgstr ""
+
+#: includes/admin/meta-box.php:72
+msgid "on the last Wednesday"
+msgstr ""
+
+#: includes/admin/meta-box.php:73
+msgid "on the last Thursday"
+msgstr ""
+
+#: includes/admin/meta-box.php:74
+msgid "on the last Friday"
+msgstr ""
+
+#: includes/admin/meta-box.php:75
+msgid "on the last Saturday"
+msgstr ""
+
+#: includes/admin/meta-box.php:76
+msgid "on the last Sunday"
+msgstr ""
+
+#: includes/admin/meta-box.php:79
+msgctxt "ordinal of a weekday in a month"
+msgid "1st"
+msgstr ""
+
+#: includes/admin/meta-box.php:80
+msgctxt "ordinal of a weekday in a month"
+msgid "2nd"
+msgstr ""
+
+#: includes/admin/meta-box.php:81
+msgctxt "ordinal of a weekday in a month"
+msgid "3rd"
+msgstr ""
+
+#: includes/admin/meta-box.php:82
+msgctxt "ordinal of a weekday in a month"
+msgid "4th"
+msgstr ""
+
+#: includes/admin/meta-box.php:170
+msgid "When"
+msgstr ""
+
+#: includes/admin/meta-box.php:181
+msgid "Starts"
+msgstr ""
+
+#: includes/admin/meta-box.php:183
+#: includes/import/source-fields.php:52
+msgid "Start date"
+msgstr ""
+
+#: includes/admin/meta-box.php:184
+#: includes/import/source-fields.php:53
+msgid "Start time"
+msgstr ""
+
+#: includes/admin/meta-box.php:189
+#: includes/admin/meta-box.php:296
+msgid "Ends"
+msgstr ""
+
+#: includes/admin/meta-box.php:191
+#: includes/import/source-fields.php:54
+msgid "End date"
+msgstr ""
+
+#: includes/admin/meta-box.php:192
+#: includes/import/source-fields.php:55
+msgid "End time"
+msgstr ""
+
+#: includes/admin/meta-box.php:194
+msgid "Use the default duration"
+msgstr ""
+
+#: includes/admin/meta-box.php:205
+msgid "Set end time"
+msgstr ""
+
+#: includes/admin/meta-box.php:214
+msgid "All-day event"
+msgstr ""
+
+#: includes/admin/meta-box.php:221
+msgid "Repeat"
+msgstr ""
+
+#: includes/admin/meta-box.php:225
+msgid "Does not repeat"
+msgstr ""
+
+#: includes/admin/meta-box.php:226
+msgid "Daily"
+msgstr ""
+
+#: includes/admin/meta-box.php:227
+msgid "Weekly"
+msgstr ""
+
+#: includes/admin/meta-box.php:228
+msgid "Monthly"
+msgstr ""
+
+#: includes/admin/meta-box.php:229
+msgid "Yearly"
+msgstr ""
+
+#: includes/admin/meta-box.php:232
+msgid "Custom rule"
+msgstr ""
+
+#: includes/admin/meta-box.php:249
+msgid "This event repeats by a rule from another calendar. It is kept exactly as saved:"
+msgstr ""
+
+#: includes/admin/meta-box.php:251
+msgid "Replace with simple options"
+msgstr ""
+
+#: includes/admin/meta-box.php:261
+msgid "Every"
+msgstr ""
+
+#: includes/admin/meta-box.php:268
+msgid "Repeats on"
+msgstr ""
+
+#: includes/admin/meta-box.php:276
+msgid "On days"
+msgstr ""
+
+#: includes/admin/meta-box.php:298
+msgid "Never"
+msgstr ""
+
+#: includes/admin/meta-box.php:299
+msgid "On"
+msgstr ""
+
+#: includes/admin/meta-box.php:300
+msgid "Last date"
+msgstr ""
+
+#: includes/admin/meta-box.php:302
+msgid "After"
+msgstr ""
+
+#: includes/admin/meta-box.php:303
+msgid "Number of dates"
+msgstr ""
+
+#: includes/admin/meta-box.php:304
+msgid "times"
+msgstr ""
+
+#: includes/admin/meta-box.php:310
+msgid "Skip dates"
+msgstr ""
+
+#: includes/admin/meta-box.php:318
+msgid "Date to skip"
+msgstr ""
+
+#: includes/admin/meta-box.php:319
+msgid "Skip this date"
+msgstr ""
+
+#: includes/admin/meta-box.php:327
+msgid "Additional dates"
+msgstr ""
+
+#: includes/admin/meta-box.php:328
+msgid "Single dates outside the rule, for example an extra show. The time of the start is used."
+msgstr ""
+
+#: includes/admin/meta-box.php:332
+msgid "Additional date"
+msgstr ""
+
+#: includes/admin/meta-box.php:333
+msgid "Add date"
+msgstr ""
+
+#: includes/admin/meta-box.php:353
+#: includes/admin/settings.php:58
+#: includes/frontend/templates.php:129
+#: includes/post-types.php:66
+msgid "Venue"
+msgstr ""
+
+#: includes/admin/meta-box.php:354
+msgid "Search venues or add a new one"
+msgstr ""
+
+#: includes/admin/meta-box.php:366
+#: includes/admin/meta-box.php:482
+#: includes/admin/settings.php:57
+#: includes/admin/term-fields.php:39
+#: includes/frontend/render.php:453
+#: includes/import/source-fields.php:60
+#: includes/integrations/wpallimport.php:43
+#: includes/post-types.php:58
+msgid "City"
+msgstr ""
+
+#: includes/admin/meta-box.php:367
+msgid "Search cities"
+msgstr ""
+
+#: includes/admin/meta-box.php:375
+#: includes/admin/settings.php:59
+#: includes/frontend/templates.php:130
+#: includes/import/source-fields.php:68
+#: includes/integrations/wpallimport.php:45
+#: includes/post-types.php:74
+msgid "Organizer"
+msgstr ""
+
+#: includes/admin/meta-box.php:376
+msgid "Search organizers"
+msgstr ""
+
+#: includes/admin/meta-box.php:386
+msgid "Also online"
+msgstr ""
+
+#: includes/admin/meta-box.php:389
+msgid "Stream or meeting link"
+msgstr ""
+
+#: includes/admin/meta-box.php:397
+#: includes/frontend/widgets.php:138
+#: templates/single/classic.php:99
+#: templates/single/parts/sticky.php:19
+msgid "Tickets"
+msgstr ""
+
+#: includes/admin/meta-box.php:400
+#: includes/import/source-fields.php:66
+msgid "Ticket link"
+msgstr ""
+
+#: includes/admin/meta-box.php:405
+msgid "Price from"
+msgstr ""
+
+#: includes/admin/meta-box.php:408
+#: includes/import/source-fields.php:65
+msgid "Currency"
+msgstr ""
+
+#: includes/admin/meta-box.php:410
+msgid "0 shows \"Free entry\"."
+msgstr ""
+
+#: includes/admin/meta-box.php:422
+msgid "Second seller"
+msgstr ""
+
+#: includes/admin/meta-box.php:425
+msgid "Link"
+msgstr ""
+
+#: includes/admin/meta-box.php:429
+msgid "Button label"
+msgstr ""
+
+#: includes/admin/meta-box.php:430
+#: includes/frontend/render.php:845
+msgid "Buy from another seller"
+msgstr ""
+
+#: includes/admin/meta-box.php:438
+msgid "Options"
+msgstr ""
+
+#: includes/admin/meta-box.php:443
+msgid "Featured event"
+msgstr ""
+
+#: includes/admin/meta-box.php:444
+msgid "Highlighted in lists and shown by the \"featured\" filter."
+msgstr ""
+
+#: includes/admin/meta-box.php:448
+msgid "Source ID"
+msgstr ""
+
+#: includes/admin/meta-box.php:450
+msgid "Filled by imports to recognise the event on the next run."
+msgstr ""
+
+#: includes/admin/meta-box.php:477
+msgid "New venue"
+msgstr ""
+
+#: includes/admin/meta-box.php:479
+#: includes/admin/term-fields.php:27
+#: includes/import/source-fields.php:58
+msgid "Street address"
+msgstr ""
+
+#: includes/admin/meta-box.php:481
+#: includes/admin/term-fields.php:33
+#: includes/import/source-fields.php:59
+msgid "Postal code"
+msgstr ""
+
+#: includes/admin/meta-box.php:490
+msgid "Coordinates (optional)"
+msgstr ""
+
+#: includes/admin/meta-box.php:492
+#: includes/admin/term-fields.php:45
+#: includes/import/source-fields.php:62
+msgid "Latitude"
+msgstr ""
+
+#: includes/admin/meta-box.php:493
+#: includes/admin/term-fields.php:51
+#: includes/import/source-fields.php:63
+msgid "Longitude"
+msgstr ""
+
+#: includes/admin/meta-box.php:495
+msgid "Makes directions links exact. Copy them from any map app."
+msgstr ""
+
+#: includes/admin/meta-box.php:499
+#: includes/admin/meta-box.php:510
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin/meta-box.php:500
+msgid "Add venue"
+msgstr ""
+
+#: includes/admin/meta-box.php:505
+msgid "New organizer"
+msgstr ""
+
+#: includes/admin/meta-box.php:507
+#: includes/admin/term-fields.php:60
+msgid "Website"
+msgstr ""
+
+#: includes/admin/meta-box.php:511
+msgid "Add organizer"
+msgstr ""
+
+#: includes/admin/pickers.php:284
+msgid "Edit details"
+msgstr ""
+
+#: includes/admin/pickers.php:285
+#: includes/admin/settings.php:549
+msgid "Remove"
+msgstr ""
+
+#: includes/admin/settings.php:33
+msgid "Custom"
+msgstr ""
+
+#: includes/admin/settings.php:35
+msgid "(choose a colour)"
+msgstr ""
+
+#: includes/admin/settings.php:39
+msgid "My colour"
+msgstr ""
+
+#: includes/admin/settings.php:41
+msgid "Theme palette"
+msgstr ""
+
+#: includes/admin/settings.php:46
+#: includes/integrations/elementor-widgets.php:192
+msgid "Same as on computers"
+msgstr ""
+
+#: includes/admin/settings.php:51
+msgid "General"
+msgstr ""
+
+#: includes/admin/settings.php:53
+msgid "Language of the plugin screens"
+msgstr ""
+
+#: includes/admin/settings.php:53
+msgid "Only the admin screens of this plugin. Visitors always see the site language."
+msgstr ""
+
+#: includes/admin/settings.php:54
+msgid "Archive and event addresses."
+msgstr ""
+
+#: includes/admin/settings.php:55
+msgid "Leave empty to use the same base as the archive."
+msgstr ""
+
+#: includes/admin/settings.php:56
+#: includes/post-types.php:51
+msgid "Category"
+msgstr ""
+
+#: includes/admin/settings.php:60
+msgid "Archive title"
+msgstr ""
+
+#: includes/admin/settings.php:60
+msgid "Leave empty for \"Events calendar\"."
+msgstr ""
+
+#: includes/admin/settings.php:61
+msgid "Events per page"
+msgstr ""
+
+#: includes/admin/settings.php:62
+msgid "Default view"
+msgstr ""
+
+#: includes/admin/settings.php:62
+msgid "On computers and wide screens."
+msgstr ""
+
+#: includes/admin/settings.php:63
+msgid "Default view on tablets"
+msgstr ""
+
+#: includes/admin/settings.php:63
+msgid "Screens from 641 to 1024 px."
+msgstr ""
+
+#: includes/admin/settings.php:64
+msgid "Default view on phones"
+msgstr ""
+
+#: includes/admin/settings.php:64
+msgid "Screens up to 640 px. A view picked by the visitor always wins."
+msgstr ""
+
+#: includes/admin/settings.php:64
+#: includes/integrations/elementor-widgets.php:201
+msgid "Same as on tablets"
+msgstr ""
+
+#: includes/admin/settings.php:65
+msgid "Views visitors can switch to"
+msgstr ""
+
+#: includes/admin/settings.php:66
+msgid "View switcher"
+msgstr ""
+
+#: includes/admin/settings.php:66
+msgid "Buttons for changing the view above the calendar."
+msgstr ""
+
+#: includes/admin/settings.php:67
+msgid "Filters"
+msgstr ""
+
+#: includes/admin/settings.php:67
+msgid "Category chips plus city and period menus."
+msgstr ""
+
+#: includes/admin/settings.php:70
+msgid "Default duration"
+msgstr ""
+
+#: includes/admin/settings.php:71
+msgid "Used when an event has no end time of its own. An end time set on the event always wins. Changing this updates existing events in the background."
+msgstr ""
+
+#: includes/admin/settings.php:77
+msgid "Default currency"
+msgstr ""
+
+#: includes/admin/settings.php:77
+msgid "ISO code, e.g. PLN or EUR."
+msgstr ""
+
+#: includes/admin/settings.php:78
+msgid "Repeat events this far ahead"
+msgstr ""
+
+#: includes/admin/settings.php:78
+msgid "Later dates are added automatically as time passes."
+msgstr ""
+
+#: includes/admin/settings.php:78
+msgid "months"
+msgstr ""
+
+#: includes/admin/settings.php:79
+msgid "Keep lists out of page cache"
+msgstr ""
+
+#: includes/admin/settings.php:79
+msgid "Lists stay current. Turn off if your cache is cleared often anyway."
+msgstr ""
+
+#: includes/admin/settings.php:82
+msgid "Language"
+msgstr ""
+
+#: includes/admin/settings.php:83
+msgid "Defaults for new and imported events."
+msgstr ""
+
+#: includes/admin/settings.php:84
+msgid "Lists"
+msgstr ""
+
+#: includes/admin/settings.php:84
+msgid "What visitors see on the calendar pages."
+msgstr ""
+
+#: includes/admin/settings.php:85
+msgid "URL bases for events and their archives."
+msgstr ""
+
+#: includes/admin/settings.php:86
+msgid "Caching"
+msgstr ""
+
+#: includes/admin/settings.php:90
+msgid "Appearance"
+msgstr ""
+
+#: includes/admin/settings.php:92
+msgid "Colour preset"
+msgstr ""
+
+#: includes/admin/settings.php:92
+msgid "Choosing a preset fills all colours below. Adjust any of them afterwards."
+msgstr ""
+
+#: includes/admin/settings.php:93
+msgid "Accent from"
+msgstr ""
+
+#: includes/admin/settings.php:94
+msgid "Theme colour"
+msgstr ""
+
+#: includes/admin/settings.php:94
+msgid "Follows the theme when its palette changes. The accent below is the fallback."
+msgstr ""
+
+#: includes/admin/settings.php:95
+#: includes/admin/settings.php:111
+#: includes/integrations/elementor-widgets.php:74
+msgid "Accent"
+msgstr ""
+
+#: includes/admin/settings.php:95
+msgid "Buttons, day numbers and active filters."
+msgstr ""
+
+#: includes/admin/settings.php:96
+#: includes/admin/settings.php:112
+msgid "Background"
+msgstr ""
+
+#: includes/admin/settings.php:99
+#: includes/admin/settings.php:115
+msgid "Lines"
+msgstr ""
+
+#: includes/admin/settings.php:102
+msgid "Colour mode"
+msgstr ""
+
+#: includes/admin/settings.php:103
+msgid "\"Theme\" makes the calendar transparent and uses the theme text colour."
+msgstr ""
+
+#: includes/admin/settings.php:106
+#: includes/admin/settings.php:714
+msgid "Light"
+msgstr ""
+
+#: includes/admin/settings.php:107
+#: includes/admin/settings.php:715
+msgid "Dark"
+msgstr ""
+
+#: includes/admin/settings.php:108
+msgid "Theme"
+msgstr ""
+
+#: includes/admin/settings.php:116
+msgid "Keep text readable"
+msgstr ""
+
+#: includes/admin/settings.php:116
+msgid "Checks every colour against its background and darkens or lightens text that would be hard to read (WCAG AA). Your fill colours stay as they are."
+msgstr ""
+
+#: includes/admin/settings.php:117
+#: includes/integrations/elementor-widgets.php:85
+msgid "Corner radius"
+msgstr ""
+
+#: includes/admin/settings.php:118
+msgid "Event images"
+msgstr ""
+
+#: includes/admin/settings.php:118
+msgid "Uses the featured image and only sizes that already exist for each file."
+msgstr ""
+
+#: includes/admin/settings.php:119
+msgid "Coloured tile without an image"
+msgstr ""
+
+#: includes/admin/settings.php:119
+msgid "Shows the category on an accent tile when an event has no image."
+msgstr ""
+
+#: includes/admin/settings.php:120
+#: includes/admin/settings.php:548
+msgid "Fallback image"
+msgstr ""
+
+#: includes/admin/settings.php:120
+msgid "For events without their own image. Used only in data for Google (Event structured data) and in previews when a link is shared, never on the calendar pages."
+msgstr ""
+
+#: includes/admin/settings.php:121
+msgid "Only core image sizes for events"
+msgstr ""
+
+#: includes/admin/settings.php:121
+msgid "Skips extra sizes from the theme and other plugins for images uploaded to events. Saves disk space on large imports."
+msgstr ""
+
+#: includes/admin/settings.php:124
+msgid "Colours"
+msgstr ""
+
+#: includes/admin/settings.php:125
+msgid "Light mode"
+msgstr ""
+
+#: includes/admin/settings.php:126
+msgid "Dark mode"
+msgstr ""
+
+#: includes/admin/settings.php:127
+msgid "Readability"
+msgstr ""
+
+#: includes/admin/settings.php:128
+msgid "Shape and images"
+msgstr ""
+
+#: includes/admin/settings.php:132
+msgid "Event page"
+msgstr ""
+
+#: includes/admin/settings.php:134
+msgid "Layout"
+msgstr ""
+
+#: includes/admin/settings.php:135
+msgid "More events at the same venue"
+msgstr ""
+
+#: includes/admin/settings.php:136
+msgid "\"Add to calendar\" button"
+msgstr ""
+
+#: includes/admin/settings.php:137
+msgid "\"Share\" button"
+msgstr ""
+
+#: includes/admin/settings.php:138
+msgid "Sticky ticket bar on phones"
+msgstr ""
+
+#: includes/admin/settings.php:139
+msgid "\"Get directions\" link"
+msgstr ""
+
+#: includes/admin/settings.php:139
+msgid "A plain link. Nothing is loaded from a map provider until a visitor clicks it."
+msgstr ""
+
+#: includes/admin/settings.php:142
+msgid "Directions open in"
+msgstr ""
+
+#: includes/admin/settings.php:143
+msgid "With Apple Maps, other devices get Google Maps."
+msgstr ""
+
+#: includes/admin/settings.php:145
+msgid "Google Maps"
+msgstr ""
+
+#: includes/admin/settings.php:146
+msgid "Apple Maps (iPhone, iPad)"
+msgstr ""
+
+#: includes/admin/settings.php:147
+msgid "OpenStreetMap"
+msgstr ""
+
+#: includes/admin/settings.php:153
+msgid "Page"
+msgstr ""
+
+#: includes/admin/settings.php:154
+msgid "Directions"
+msgstr ""
+
+#: includes/admin/settings.php:158
+msgid "Affiliate notice"
+msgstr ""
+
+#: includes/admin/settings.php:160
+msgid "Default text"
+msgstr ""
+
+#: includes/admin/settings.php:160
+msgid "Used when there is no text for the current language. Leave empty to show nothing."
+msgstr ""
+
+#: includes/admin/settings.php:161
+msgid "Text per language"
+msgstr ""
+
+#: includes/admin/settings.php:161
+msgid "Languages come from Polylang or WPML when active. You can also add a language code by hand."
+msgstr ""
+
+#: includes/admin/settings.php:164
+msgid "Position"
+msgstr ""
+
+#: includes/admin/settings.php:167
+msgid "Below the description"
+msgstr ""
+
+#: includes/admin/settings.php:168
+msgid "Next to the ticket button"
+msgstr ""
+
+#: includes/admin/settings.php:169
+msgid "Both"
+msgstr ""
+
+#: includes/admin/settings.php:172
+msgid "Only with a ticket link"
+msgstr ""
+
+#: includes/admin/settings.php:172
+msgid "Hide the notice on events without a ticket link."
+msgstr ""
+
+#: includes/admin/settings.php:175
+msgid "A short note for visitors that ticket links may earn you a commission."
+msgstr ""
+
+#: includes/admin/settings.php:176
+msgid "Placement"
+msgstr ""
+
+#: includes/admin/settings.php:183
+msgid "Largest image to download"
+msgstr ""
+
+#: includes/admin/settings.php:183
+msgid "Larger files are skipped and listed in the import summary."
+msgstr ""
+
+#: includes/admin/settings.php:184
+msgid "Images per feed per day"
+msgstr ""
+
+#: includes/admin/settings.php:184
+msgid "Protects the server and the source site from bulk downloads."
+msgstr ""
+
+#: includes/admin/settings.php:185
+msgid "Other addresses of your media library"
+msgstr ""
+
+#: includes/admin/settings.php:185
+msgid "One host per line, e.g. a CDN or offload bucket. Images from these hosts are matched to files already in the library instead of being downloaded again."
+msgstr ""
+
+#: includes/admin/settings.php:188
+msgid "Images from imports"
+msgstr ""
+
+#: includes/admin/settings.php:188
+msgid "Limits for downloading images. Images already in your library are always reused."
+msgstr ""
+
+#: includes/admin/settings.php:192
+msgid "Advanced"
+msgstr ""
+
+#: includes/admin/settings.php:194
+msgid "Event structured data"
+msgstr ""
+
+#: includes/admin/settings.php:194
+msgid "JSON-LD for search engines. Turn off if another plugin already outputs Event markup."
+msgstr ""
+
+#: includes/admin/settings.php:195
+msgid "Dates and places in the RSS feed"
+msgstr ""
+
+#: includes/admin/settings.php:196
+msgid "Calendar files (.ics)"
+msgstr ""
+
+#: includes/admin/settings.php:196
+msgid "Download for single events and a feed for calendar apps."
+msgstr ""
+
+#: includes/admin/settings.php:197
+msgid "Show a \"Powered by Bearius\" link in the footer"
+msgstr ""
+
+#: includes/admin/settings.php:197
+msgid "A small link that helps others find the plugin. It is marked nofollow, so it passes no ranking signals. If several Bearius plugins have this switched on, the link still appears only once."
+msgstr ""
+
+#: includes/admin/settings.php:198
+msgid "Clean up when deleting the plugin"
+msgstr ""
+
+#: includes/admin/settings.php:198
+msgid "Removes settings and the date index. Events themselves are never deleted."
+msgstr ""
+
+#: includes/admin/settings.php:201
+msgid "Data output"
+msgstr ""
+
+#: includes/admin/settings.php:202
+msgid "Bearius link"
+msgstr ""
+
+#: includes/admin/settings.php:202
+msgid "Optional. Off unless you switch it on."
+msgstr ""
+
+#: includes/admin/settings.php:203
+msgid "Uninstall"
+msgstr ""
+
+#: includes/admin/settings.php:243
+msgid "Language of my profile"
+msgstr ""
+
+#: includes/admin/settings.php:257
+#: includes/admin/settings.php:800
+msgid "Calendar settings"
+msgstr ""
+
+#: includes/admin/settings.php:479
+msgid "Quick choice"
+msgstr ""
+
+#: includes/admin/settings.php:481
+msgid "Off"
+msgstr ""
+
+#. translators: %s: field label
+#: includes/admin/settings.php:506
+#, php-format
+msgid "Pick %s"
+msgstr ""
+
+#: includes/admin/settings.php:548
+msgid "Use this image"
+msgstr ""
+
+#: includes/admin/settings.php:548
+msgid "Choose image"
+msgstr ""
+
+#: includes/admin/settings.php:622
+msgid "e.g. de"
+msgstr ""
+
+#: includes/admin/settings.php:623
+msgid "New language code"
+msgstr ""
+
+#: includes/admin/settings.php:624
+msgid "Text for the new language"
+msgstr ""
+
+#: includes/admin/settings.php:699
+msgid "More options"
+msgstr ""
+
+#: includes/admin/settings.php:710
+#: includes/admin/settings.php:712
+msgid "Preview"
+msgstr ""
+
+#: includes/admin/settings.php:713
+msgid "Preview mode"
+msgstr ""
+
+#: includes/admin/settings.php:722
+#: includes/functions.php:912
+msgid "List"
+msgstr ""
+
+#: includes/admin/settings.php:723
+#: includes/functions.php:916
+msgid "Month"
+msgstr ""
+
+#: includes/admin/settings.php:724
+#: includes/functions.php:920
+msgid "Tiles"
+msgstr ""
+
+#: includes/admin/settings.php:729
+#: includes/frontend/render.php:415
+msgid "All"
+msgstr ""
+
+#: includes/admin/settings.php:730
+#: includes/admin/settings.php:746
+msgid "Concerts"
+msgstr ""
+
+#: includes/admin/settings.php:731
+msgid "Theatre"
+msgstr ""
+
+#: includes/admin/settings.php:745
+msgid "Evening jazz concert"
+msgstr ""
+
+#: includes/admin/settings.php:746
+msgid "Main Hall"
+msgstr ""
+
+#: includes/admin/settings.php:750
+#: includes/frontend/render.php:841
+#: includes/functions.php:693
+#: templates/single/parts/sticky.php:26
+msgid "Buy tickets"
+msgstr ""
+
+#: includes/admin/settings.php:751
+#: includes/functions.php:693
+#: templates/views/list.php:68
+msgid "Details"
+msgstr ""
+
+#: includes/admin/settings.php:805
+msgid "Settings sections"
+msgstr ""
+
+#: includes/admin/settings.php:810
+msgid "Tools"
+msgstr ""
+
+#: includes/admin/settings.php:850
+msgid "Changes apply to the whole site."
+msgstr ""
+
+#: includes/admin/settings.php:851
+msgid "Save changes"
+msgstr ""
+
+#: includes/admin/term-fields.php:18
+msgid "Aliases"
+msgstr ""
+
+#: includes/admin/term-fields.php:20
+msgid "Other names used in import files, one per line or comma separated. Imports matching an alias are assigned to this term instead of creating a duplicate."
+msgstr ""
+
+#: includes/admin/term-fields.php:41
+msgid "Events at this venue without a city get this one."
+msgstr ""
+
+#: includes/admin/term-fields.php:47
+msgid "Optional. Makes directions links exact. Copy it from any map app."
+msgstr ""
+
+#: includes/admin/term-fields.php:70
+msgid "Colour"
+msgstr ""
+
+#: includes/admin/term-fields.php:72
+msgid "Marks this category in the calendar views. Subcategories without their own colour use this one."
+msgstr ""
+
+#: includes/admin/term-fields.php:103
+msgid "No colour"
+msgstr ""
+
+#: includes/admin/tools.php:17
+msgid "Copy"
+msgstr ""
+
+#: includes/admin/tools.php:29
+msgid "Date index"
+msgstr ""
+
+#: includes/admin/tools.php:30
+msgid "Lists and the month view read from a compact date table instead of post meta. It updates itself when events change. Rebuild it after a database import or if something looks out of date."
+msgstr ""
+
+#: includes/admin/tools.php:34
+msgid "Events in the index"
+msgstr ""
+
+#: includes/admin/tools.php:35
+msgid "Dates in the index"
+msgstr ""
+
+#: includes/admin/tools.php:36
+#: includes/frontend/render.php:766
+msgid "Upcoming dates"
+msgstr ""
+
+#. translators: 1: updated events, 2: all events to update
+#: includes/admin/tools.php:44
+#, php-format
+msgid "Updating end times after a change of the default duration: %1$d of %2$d events. This runs in the background."
+msgstr ""
+
+#: includes/admin/tools.php:50
+msgid "Rebuild index"
+msgstr ""
+
+#: includes/admin/tools.php:61
+msgid "Using the calendar"
+msgstr ""
+
+#: includes/admin/tools.php:62
+msgid "The archive works automatically. To place the calendar elsewhere use the \"Events calendar\" block or a shortcode (works in any page builder)."
+msgstr ""
+
+#: includes/admin/tools.php:72
+msgid "Calendar feed for apps"
+msgstr ""
+
+#: includes/admin/tools.php:74
+msgid "Templates can be overridden by copying files from the plugin \"templates\" folder to \"your-theme/bearius-calendar/\". Colours can be changed from a theme through the --bcal-* CSS custom properties."
+msgstr ""
+
+#: includes/frontend/blocks.php:73
+#: includes/frontend/templates.php:41
+#: includes/integrations/elementor-widgets.php:169
+#: assets/js/blocks.js:49
+msgid "Events calendar"
+msgstr ""
+
+#: includes/frontend/blocks.php:111
+#: includes/integrations/elementor-widgets.php:266
+#: includes/integrations/elementor-widgets.php:273
+#: assets/js/blocks.js:83
+#: assets/js/blocks.js:92
+msgid "Upcoming events"
+msgstr ""
+
+#: includes/frontend/blocks.php:145
+#: assets/js/blocks.js:109
+#: assets/js/blocks.js:118
+msgid "Featured events"
+msgstr ""
+
+#. translators: %s: part of an event, e.g. "Price".
+#: includes/frontend/blocks.php:189
+#, php-format
+msgid "Event: %s"
+msgstr ""
+
+#: includes/frontend/blocks.php:204
+#: includes/frontend/templates.php:120
+#: assets/js/blocks.js:160
+#: assets/js/blocks.js:163
+msgid "Events archive"
+msgstr ""
+
+#. translators: %s: link to Bearius.
+#: includes/frontend/extras.php:96
+#, php-format
+msgid "Powered by %s"
+msgstr ""
+
+#: includes/frontend/render.php:115
+msgid "All upcoming"
+msgstr ""
+
+#: includes/frontend/render.php:116
+msgid "Today"
+msgstr ""
+
+#: includes/frontend/render.php:117
+msgid "This weekend"
+msgstr ""
+
+#: includes/frontend/render.php:118
+msgid "Next 7 days"
+msgstr ""
+
+#: includes/frontend/render.php:119
+msgid "Next 30 days"
+msgstr ""
+
+#: includes/frontend/render.php:347
+msgid "Show all dates"
+msgstr ""
+
+#: includes/frontend/render.php:381
+msgid "Calendar view"
+msgstr ""
+
+#: includes/frontend/render.php:454
+msgid "All cities"
+msgstr ""
+
+#: includes/frontend/render.php:463
+msgid "Period"
+msgstr ""
+
+#: includes/frontend/render.php:493
+msgid "Pages"
+msgstr ""
+
+#: includes/frontend/render.php:495
+msgid "Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: total pages
+#: includes/frontend/render.php:498
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: includes/frontend/render.php:500
+msgid "Next"
+msgstr ""
+
+#. translators: %d: number of further dates
+#: includes/frontend/render.php:775
+#, php-format
+msgid "Show %d more date"
+msgid_plural "Show %d more dates"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/frontend/render.php:841
+msgid "Check availability"
+msgstr ""
+
+#: includes/frontend/render.php:849
+msgid "Join online"
+msgstr ""
+
+#: includes/frontend/render.php:863
+msgid "Add to calendar"
+msgstr ""
+
+#: includes/frontend/render.php:866
+msgid "Link copied"
+msgstr ""
+
+#: includes/frontend/render.php:866
+msgid "Share"
+msgstr ""
+
+#: includes/frontend/render.php:881
+msgid "Get directions"
+msgstr ""
+
+#: includes/frontend/templates.php:110
+msgid "Displays a single event."
+msgstr ""
+
+#: includes/frontend/templates.php:121
+msgid "Displays the events calendar."
+msgstr ""
+
+#: includes/frontend/templates.php:127
+msgid "Event category"
+msgstr ""
+
+#: includes/frontend/templates.php:128
+msgid "Event city"
+msgstr ""
+
+#: includes/frontend/templates.php:137
+msgid "Displays events filtered by this term."
+msgstr ""
+
+#: includes/frontend/widgets.php:74
+#: assets/js/blocks.js:129
+msgid "Date and time"
+msgstr ""
+
+#: includes/frontend/widgets.php:75
+#: assets/js/blocks.js:130
+msgid "Venue and address"
+msgstr ""
+
+#: includes/frontend/widgets.php:76
+#: assets/js/blocks.js:131
+msgid "Ticket buttons"
+msgstr ""
+
+#: includes/frontend/widgets.php:77
+#: assets/js/blocks.js:132
+msgid "Directions link"
+msgstr ""
+
+#: includes/frontend/widgets.php:78
+#: includes/import/source-fields.php:64
+#: assets/js/blocks.js:133
+msgid "Price"
+msgstr ""
+
+#: includes/functions.php:152
+msgid "Cobalt"
+msgstr ""
+
+#: includes/functions.php:165
+msgid "Raspberry"
+msgstr ""
+
+#: includes/functions.php:178
+msgid "Teal"
+msgstr ""
+
+#: includes/functions.php:191
+msgid "Amber"
+msgstr ""
+
+#: includes/functions.php:204
+msgid "Forest"
+msgstr ""
+
+#: includes/functions.php:217
+msgid "Graphite"
+msgstr ""
+
+#: includes/functions.php:562
+msgid "Scheduled"
+msgstr ""
+
+#: includes/functions.php:563
+msgid "Cancelled"
+msgstr ""
+
+#: includes/functions.php:564
+msgid "Postponed"
+msgstr ""
+
+#: includes/functions.php:565
+msgid "Sold out"
+msgstr ""
+
+#: includes/functions.php:566
+msgid "Moved online"
+msgstr ""
+
+#: includes/functions.php:619
+msgid "Free entry"
+msgstr ""
+
+#. translators: 1: price, 2: currency symbol
+#: includes/functions.php:625
+#, php-format
+msgid "from %1$s %2$s"
+msgstr ""
+
+#: includes/functions.php:937
+msgid "Classic"
+msgstr ""
+
+#: includes/import/class-import.php:616
+msgid "This address is not allowed (for example a local network)."
+msgstr ""
+
+#: includes/import/class-import.php:632
+msgid "Too many redirects."
+msgstr ""
+
+#: includes/import/class-import.php:1070
+msgid "Waiting"
+msgstr ""
+
+#: includes/import/class-import.php:1071
+msgid "Importing"
+msgstr ""
+
+#: includes/import/class-import.php:1073
+msgid "Stopped"
+msgstr ""
+
+#: includes/import/class-import.php:1074
+msgid "Failed"
+msgstr ""
+
+#: includes/import/class-import.php:1075
+msgid "Finished, can be undone"
+msgstr ""
+
+#: includes/import/class-import.php:1076
+msgid "Undoing"
+msgstr ""
+
+#: includes/import/class-import.php:1077
+msgid "Undone"
+msgstr ""
+
+#: includes/import/class-import.php:1078
+msgid "Approved"
+msgstr ""
+
+#: includes/import/class-import.php:1089
+msgid "Downloading the calendar"
+msgstr ""
+
+#: includes/import/class-import.php:1090
+msgid "Reading the calendar"
+msgstr ""
+
+#: includes/import/class-import.php:1091
+msgid "Cities, venues and categories"
+msgstr ""
+
+#: includes/import/class-import.php:1096
+msgid "Events removed from the source"
+msgstr ""
+
+#: includes/import/class-import.php:1097
+msgid "Images and details from event pages"
+msgstr ""
+
+#: includes/import/class-import.php:1099
+msgid "Updating the date index"
+msgstr ""
+
+#: includes/import/class-import.php:1100
+msgid "Deleting events"
+msgstr ""
+
+#: includes/import/class-import.php:1111
+msgid "Events converted"
+msgstr ""
+
+#: includes/import/class-import.php:1112
+msgid "Events added"
+msgstr ""
+
+#: includes/import/class-import.php:1113
+msgid "Events updated"
+msgstr ""
+
+#: includes/import/class-import.php:1114
+msgid "Events without changes"
+msgstr ""
+
+#: includes/import/class-import.php:1115
+msgid "Events skipped"
+msgstr ""
+
+#: includes/import/class-import.php:1116
+msgid "Events no longer in the source"
+msgstr ""
+
+#: includes/import/class-import.php:1117
+msgid "Venues added"
+msgstr ""
+
+#: includes/import/class-import.php:1118
+msgid "Venues matched to existing ones"
+msgstr ""
+
+#: includes/import/class-import.php:1119
+msgid "Organizers added"
+msgstr ""
+
+#: includes/import/class-import.php:1120
+msgid "Organizers matched to existing ones"
+msgstr ""
+
+#: includes/import/class-import.php:1121
+msgid "Categories added"
+msgstr ""
+
+#: includes/import/class-import.php:1122
+msgid "Categories matched to existing ones"
+msgstr ""
+
+#: includes/import/class-import.php:1123
+msgid "Cities added"
+msgstr ""
+
+#: includes/import/class-import.php:1124
+msgid "Cities matched to existing ones"
+msgstr ""
+
+#: includes/import/class-import.php:1125
+msgid "Titles without the number at the end"
+msgstr ""
+
+#: includes/import/class-import.php:1126
+msgid "Images found in the media library"
+msgstr ""
+
+#: includes/import/class-import.php:1127
+msgid "Images downloaded"
+msgstr ""
+
+#: includes/import/class-import.php:1128
+msgid "Images rejected"
+msgstr ""
+
+#: includes/import/class-import.php:1129
+msgid "Event pages read"
+msgstr ""
+
+#: includes/import/class-import.php:1130
+msgid "Details filled from event pages"
+msgstr ""
+
+#: includes/import/class-import.php:1131
+msgid "Fields kept because they were edited by hand"
+msgstr ""
+
+#: includes/import/class-import.php:1142
+msgid "Repeat rule turned into a list of dates"
+msgstr ""
+
+#: includes/import/class-import.php:1143
+msgid "Repeat rule not supported, only the first date imported"
+msgstr ""
+
+#: includes/import/class-import.php:1144
+msgid "Older recurring series: dates taken from the series"
+msgstr ""
+
+#: includes/import/class-import.php:1145
+msgid "Event without a date, skipped"
+msgstr ""
+
+#: includes/import/class-import.php:1146
+msgid "Posts without a date in the start field were left as they are"
+msgstr ""
+
+#: includes/import/class-import.php:1147
+msgid "Ticket link skipped: not a web address"
+msgstr ""
+
+#: includes/import/class-import.php:1148
+msgid "The fallback image is not in the media library; choose it in the settings"
+msgstr ""
+
+#: includes/import/class-import.php:1149
+msgid "Past event, skipped"
+msgstr ""
+
+#: includes/import/class-import.php:1150
+msgid "Private event, skipped"
+msgstr ""
+
+#: includes/import/class-import.php:1151
+msgid "Skipped by the keyword filter"
+msgstr ""
+
+#: includes/import/class-import.php:1152
+msgid "Cancelled event not added"
+msgstr ""
+
+#: includes/import/class-import.php:1153
+msgid "Venue recognised from the location text"
+msgstr ""
+
+#: includes/import/class-import.php:1154
+msgid "Image skipped: the file is not an image"
+msgstr ""
+
+#: includes/import/class-import.php:1155
+msgid "Image skipped: format not allowed (SVG and others)"
+msgstr ""
+
+#: includes/import/class-import.php:1156
+msgid "Image skipped: file too large"
+msgstr ""
+
+#: includes/import/class-import.php:1157
+msgid "Image skipped: dimensions too large"
+msgstr ""
+
+#: includes/import/class-import.php:1158
+msgid "Image skipped: could not be downloaded"
+msgstr ""
+
+#: includes/import/class-import.php:1159
+msgid "Image skipped: address not allowed (for example a local network)"
+msgstr ""
+
+#: includes/import/class-import.php:1160
+msgid "Image skipped: could not be processed safely"
+msgstr ""
+
+#: includes/import/class-import.php:1161
+msgid "Daily image limit reached, the rest waits for tomorrow"
+msgstr ""
+
+#: includes/import/class-import.php:1162
+msgid "Event page could not be read"
+msgstr ""
+
+#: includes/import/class-import.php:1163
+msgid "The calendar could not be downloaded"
+msgstr ""
+
+#: includes/import/class-import.php:1164
+msgid "The file is not a valid calendar"
+msgstr ""
+
+#: includes/import/class-import.php:1165
+msgid "The calendar has more events than one import handles; the rest was skipped"
+msgstr ""
+
+#: includes/import/class-import.php:1166
+msgid "The Events Calendar is still active. Deactivate it so both plugins do not use the same addresses."
+msgstr ""
+
+#: includes/import/class-import.php:1167
+msgid "Tags stay in the database but are not shown for events"
+msgstr ""
+
+#: includes/import/feeds.php:32
+msgid "Every hour"
+msgstr ""
+
+#: includes/import/feeds.php:33
+msgid "Every 6 hours"
+msgstr ""
+
+#: includes/import/feeds.php:34
+msgid "Twice a day"
+msgstr ""
+
+#: includes/import/feeds.php:35
+msgid "Once a day"
+msgstr ""
+
+#: includes/import/feeds.php:36
+msgid "Once a week"
+msgstr ""
+
+#. translators: %s: website address
+#: includes/import/images.php:241
+#, php-format
+msgid "Source: %s"
+msgstr ""
+
+#: includes/import/seo.php:110
+msgid "Source:"
+msgstr ""
+
+#: includes/import/source-fields.php:52
+msgid "Date or date and time. Required."
+msgstr ""
+
+#: includes/import/source-fields.php:53
+msgid "Only when the time is kept in a separate field."
+msgstr ""
+
+#: includes/import/source-fields.php:56
+msgid "Without this field, events without a time are all-day events."
+msgstr ""
+
+#: includes/import/source-fields.php:57
+#: includes/integrations/wpallimport.php:38
+msgid "Venue name"
+msgstr ""
+
+#: includes/import/source-fields.php:57
+msgid "Venues are matched by name and aliases. \"Online\" marks an online event."
+msgstr ""
+
+#: includes/import/source-fields.php:61
+msgid "Map field"
+msgstr ""
+
+#: includes/import/source-fields.php:61
+msgid "A map field with an address and coordinates, such as the ACF Google Map field."
+msgstr ""
+
+#: includes/import/source-fields.php:67
+msgid "Second ticket link"
+msgstr ""
+
+#: includes/import/source-fields.php:69
+msgid "Online event link"
+msgstr ""
+
+#: includes/import/source-fields.php:70
+msgid "Values such as \"cancelled\", \"postponed\" or \"sold out\" are recognised."
+msgstr ""
+
+#: includes/import/source-fields.php:72
+msgid "Image"
+msgstr ""
+
+#: includes/import/source-fields.php:72
+msgid "Used only for events without a featured image. Images are taken from the media library, nothing is downloaded."
+msgstr ""
+
+#: includes/import/source-ics.php:84
+msgid "The uploads folder is not writable."
+msgstr ""
+
+#: includes/import/source-ics.php:626
+msgid "(no title)"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:67
+msgid "Calendar style"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:76
+msgid "Leave empty to use the calendar settings."
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:177
+#: includes/integrations/elementor-widgets.php:274
+#: assets/js/blocks.js:61
+#: assets/js/blocks.js:93
+#: assets/js/blocks.js:119
+msgid "Title"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:181
+msgid "View on computers"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:183
+#: assets/js/blocks.js:55
+msgid "Default from settings"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:190
+msgid "View on tablets"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:199
+msgid "View on phones"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:208
+#: assets/js/blocks.js:62
+msgid "Events per page (0 = settings)"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:215
+#: includes/integrations/elementor-widgets.php:285
+#: assets/js/blocks.js:63
+#: assets/js/blocks.js:95
+msgid "Category slugs (comma separated)"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:216
+#: includes/integrations/elementor-widgets.php:286
+#: assets/js/blocks.js:64
+#: assets/js/blocks.js:96
+msgid "City slug"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:217
+#: includes/integrations/elementor-widgets.php:287
+#: assets/js/blocks.js:65
+#: assets/js/blocks.js:97
+msgid "Featured events only"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:218
+#: assets/js/blocks.js:66
+msgid "Show filters"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:219
+#: assets/js/blocks.js:67
+msgid "Show view switcher"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:278
+#: assets/js/blocks.js:94
+#: assets/js/blocks.js:121
+msgid "Number of events"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:288
+#: assets/js/blocks.js:98
+msgid "Show time"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:289
+#: assets/js/blocks.js:99
+msgid "Show place"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:290
+#: assets/js/blocks.js:100
+msgid "Link to all events"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:335
+#: includes/integrations/elementor-widgets.php:342
+msgid "Event details part"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:348
+msgid "Whole event page"
+msgstr ""
+
+#: includes/integrations/elementor-widgets.php:369
+#: assets/js/blocks.js:143
+msgid "Shows this part of the current event. Use it in the event template or in a query loop of events."
+msgstr ""
+
+#: includes/integrations/wpallimport.php:35
+msgid "Start date and time"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:36
+msgid "End date and time"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:37
+msgid "All-day event (1 or 0)"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:39
+msgid "Venue street address"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:40
+msgid "Venue postal code"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:41
+msgid "Venue latitude"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:42
+msgid "Venue longitude"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:44
+msgid "Categories (comma separated)"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:46
+msgid "Ticket URL"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:47
+msgid "Second ticket URL"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:48
+msgid "Second ticket button label"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:49
+msgid "Price (number or text)"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:50
+msgid "Currency code"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:51
+msgid "Status (scheduled, cancelled, postponed, soldout, moved_online)"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:52
+msgid "Online event URL"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:53
+msgid "Featured (1 or 0)"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:54
+msgid "Source ID (for duplicate checks)"
+msgstr ""
+
+#: includes/integrations/wpallimport.php:60
+msgid "Event image"
+msgstr ""
+
+#: includes/post-types.php:21
+msgid "Event"
+msgstr ""
+
+#: includes/post-types.php:22
+msgid "Add event"
+msgstr ""
+
+#: includes/post-types.php:23
+msgid "Add new event"
+msgstr ""
+
+#: includes/post-types.php:24
+msgid "Edit event"
+msgstr ""
+
+#: includes/post-types.php:25
+msgid "New event"
+msgstr ""
+
+#: includes/post-types.php:26
+msgid "View event"
+msgstr ""
+
+#: includes/post-types.php:27
+msgid "Search events"
+msgstr ""
+
+#: includes/post-types.php:28
+msgid "No events found"
+msgstr ""
+
+#: includes/post-types.php:29
+msgid "No events in trash"
+msgstr ""
+
+#: includes/post-types.php:30
+#: templates/views/upcoming.php:46
+msgid "All events"
+msgstr ""
+
+#: templates/single/classic.php:37
+msgid "This event has already taken place."
+msgstr ""
+
+#: templates/single/classic.php:60
+msgid "Event information"
+msgstr ""
+
+#: templates/single/classic.php:92
+msgid "Organizer:"
+msgstr ""
+
+#: templates/single/parts/related.php:18
+msgid "More events at this venue"
+msgstr ""
+
+#: templates/single/parts/related.php:18
+msgid "You may also like"
+msgstr ""
+
+#: templates/views/empty.php:17
+msgid "No events found."
+msgstr ""
+
+#: templates/views/empty.php:19
+msgid "Clear filters"
+msgstr ""
+
+#: templates/views/month.php:16
+msgid "Previous month"
+msgstr ""
+
+#: templates/views/month.php:18
+msgid "Next month"
+msgstr ""
+
+#. translators: %d: number of further events
+#: templates/views/month.php:70
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#: templates/views/tiles.php:33
+msgid "Read more"
+msgstr ""
+
+#: templates/views/upcoming.php:18
+msgid "No upcoming events."
+msgstr ""
+
+#: assets/js/blocks.js:56
+msgid "Same as above"
+msgstr ""
+
+#: assets/js/blocks.js:71
+msgid "Views per device"
+msgstr ""
+
+#: assets/js/blocks.js:72
+msgid "Computers"
+msgstr ""
+
+#: assets/js/blocks.js:73
+msgid "Tablets"
+msgstr ""
+
+#: assets/js/blocks.js:74
+msgid "Phones"
+msgstr ""
+
+#: assets/js/blocks.js:120
+msgid "View"
+msgstr ""
+
+#: assets/js/blocks.js:136
+msgid "Event:"
+msgstr ""
+
+#: assets/js/blocks.js:154
+msgid "Shows the current event with the layout chosen in the calendar settings."
+msgstr ""
+
+#: assets/js/blocks.js:163
+msgid "Shows the archive title and the calendar, filtered by the current category, city, venue or organizer."
+msgstr ""

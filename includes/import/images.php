@@ -138,7 +138,7 @@ class BCal_Import_Images {
 	 */
 	public static function download( $url, $post_id, $title, $opts = array() ) {
 		$url = esc_url_raw( trim( (string) $url ) );
-		if ( ! preg_match( '#^https?://#i', $url ) || ! wp_http_validate_url( $url ) ) {
+		if ( ! preg_match( '#^https?://#i', $url ) || ! BCal_Import::public_url( $url ) ) {
 			return new WP_Error( 'img_unsafe' );
 		}
 
@@ -152,7 +152,7 @@ class BCal_Import_Images {
 			return new WP_Error( 'img_http' );
 		}
 
-		$response = wp_safe_remote_get(
+		$response = BCal_Import::remote_get(
 			$url,
 			array(
 				'timeout'             => 20,
@@ -174,7 +174,10 @@ class BCal_Import_Images {
 			return new WP_Error( $code );
 		};
 
-		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+		if ( is_wp_error( $response ) ) {
+			return $fail( 'bcal_unsafe_url' === $response->get_error_code() ? 'img_unsafe' : 'img_http' );
+		}
+		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
 			return $fail( 'img_http' );
 		}
 		$length = (int) wp_remote_retrieve_header( $response, 'content-length' );

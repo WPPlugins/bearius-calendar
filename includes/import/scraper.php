@@ -35,7 +35,7 @@ class BCal_Import_Scraper {
 			return $cached;
 		}
 
-		$response = wp_safe_remote_get(
+		$response = BCal_Import::remote_get(
 			$url,
 			array(
 				'timeout'             => 10,

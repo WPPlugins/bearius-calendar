@@ -16,13 +16,6 @@ defined( 'ABSPATH' ) || exit;
 class BCal_Import_Writer {
 
 	/**
-	 * Terms seen in this request, so counters count each term once.
-	 *
-	 * @var array
-	 */
-	private static $seen = array();
-
-	/**
 	 * Cleans a name from a feed.
 	 *
 	 * @param string $name Name.
@@ -30,7 +23,14 @@ class BCal_Import_Writer {
 	 * @return string
 	 */
 	public static function clean_name( $name, $max = 190 ) {
-		$name = html_entity_decode( wp_strip_all_tags( (string) $name ), ENT_QUOTES, 'UTF-8' );
+		// Entities are decoded first and tags removed after, so "&lt;img&gt;"
+		// in a feed cannot turn into a real tag. A lone "<" (as in "<3") stays
+		// as text, encoded, instead of cutting off the rest of the name.
+		$name = html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' );
+		if ( false !== strpos( $name, '<' ) ) {
+			$name = wp_pre_kses_less_than( $name );
+		}
+		$name = wp_strip_all_tags( $name );
 		$name = trim( preg_replace( '/\s+/u', ' ', $name ) );
 		if ( function_exists( 'mb_substr' ) && mb_strlen( $name ) > $max ) {
 			$name = trim( mb_substr( $name, 0, $max ) );
@@ -100,18 +100,26 @@ class BCal_Import_Writer {
 	}
 
 	/**
-	 * Counts a term once per request.
+	 * Counts a term once per import, under the first counter it meets
+	 * (a venue added by the import is not counted again as matched).
 	 *
 	 * @param array  $session Session (by reference).
-	 * @param string $counter Counter key.
+	 * @param string $counter Counter key such as "venues_created".
 	 * @param int    $term_id Term ID.
 	 */
 	private static function count_once( &$session, $counter, $term_id ) {
-		$key = $counter . ':' . $term_id;
-		if ( $term_id && ! isset( self::$seen[ $key ] ) ) {
-			self::$seen[ $key ] = true;
-			BCal_Import::count( $session, $counter );
+		if ( ! $term_id ) {
+			return;
 		}
+		$group = (string) strtok( $counter, '_' );
+		if ( isset( $session['seen'][ $group ][ $term_id ] ) ) {
+			return;
+		}
+		// The list is kept for the run only; very large imports stop tracking.
+		if ( ! isset( $session['seen'][ $group ] ) || count( $session['seen'][ $group ] ) < 20000 ) {
+			$session['seen'][ $group ][ $term_id ] = 1;
+		}
+		BCal_Import::count( $session, $counter );
 	}
 
 	/**

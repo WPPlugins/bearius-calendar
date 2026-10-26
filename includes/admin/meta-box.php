@@ -446,7 +446,11 @@ function bcal_render_meta_box( $post ) {
 				</label>
 				<div class="bcal-ed__field bcal-ed__field--source">
 					<label class="bcal-ed__label" for="bcal-source"><?php esc_html_e( 'Source ID', 'bearius-calendar' ); ?></label>
-					<input type="text" id="bcal-source" name="bcal[source_id]" value="<?php echo esc_attr( $e['source_id'] ); ?>" class="bcal-input">
+					<?php if ( bcal_can_edit_source_id() ) : ?>
+						<input type="text" id="bcal-source" name="bcal[source_id]" value="<?php echo esc_attr( $e['source_id'] ); ?>" class="bcal-input">
+					<?php else : ?>
+						<input type="text" id="bcal-source" value="<?php echo esc_attr( $e['source_id'] ); ?>" class="bcal-input" readonly>
+					<?php endif; ?>
 					<span class="bcal-ed__hint"><?php esc_html_e( 'Filled by imports to recognise the event on the next run.', 'bearius-calendar' ); ?></span>
 				</div>
 			</div>
@@ -639,8 +643,11 @@ function bcal_save_meta_box( $post_id ) {
 		'online'         => '1' === $get( 'online' ) ? 1 : '',
 		'online_url'     => $url( 'online_url' ),
 		'featured'       => '1' === $get( 'featured' ) ? 1 : '',
-		'source_id'      => $get( 'source_id' ),
 	);
+	// Imports find their events by this key, so only administrators change it.
+	if ( bcal_can_edit_source_id() ) {
+		$values['source_id'] = $get( 'source_id' );
+	}
 
 	foreach ( $values as $key => $value ) {
 		if ( '' === $value || null === $value ) {

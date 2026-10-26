@@ -243,6 +243,9 @@ function bcal_import_notices() {
 		'feed_deleted' => array( 'success', __( 'Subscription removed.', 'bearius-calendar' ) ),
 		'feed_busy'    => array( 'warning', __( 'This subscription is already being imported.', 'bearius-calendar' ) ),
 		'control'      => array( 'success', __( 'Done.', 'bearius-calendar' ) ),
+		'fields_none'  => array( 'error', __( 'These posts were not found.', 'bearius-calendar' ) ),
+		'fields_start' => array( 'error', __( 'Choose the field with the start date.', 'bearius-calendar' ) ),
+		'fields_empty' => array( 'error', __( 'No posts have a value in the chosen start date field.', 'bearius-calendar' ) ),
 	);
 	if ( isset( $messages[ $code ] ) ) {
 		echo '<div class="notice notice-' . esc_attr( $messages[ $code ][0] ) . ' is-dismissible"><p>' . esc_html( $messages[ $code ][1] ) . '</p></div>';
@@ -260,6 +263,14 @@ function bcal_render_import_tab() {
 
 	echo '<div class="bcal-import" data-bcal-import>';
 
+	$cf = isset( $_GET['cf'] ) ? sanitize_key( wp_unslash( $_GET['cf'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	if ( '' !== $cf ) {
+		bcal_render_fields_mapper( $cf, isset( $_GET['preset'] ) ? sanitize_key( wp_unslash( $_GET['preset'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		bcal_render_import_history();
+		echo '</div>';
+		return;
+	}
+
 	$feed_id = isset( $_GET['feed'] ) ? sanitize_key( wp_unslash( $_GET['feed'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( '' !== $feed_id ) {
 		bcal_render_feed_editor( $feed_id );
@@ -270,6 +281,7 @@ function bcal_render_import_tab() {
 
 	bcal_render_import_history();
 	bcal_render_import_tec();
+	bcal_render_import_fields();
 	bcal_render_import_ics();
 	bcal_render_import_feeds();
 	echo '</div>';
@@ -357,6 +369,280 @@ function bcal_render_import_tec() {
 	bcal_import_switch( 'website_to_ticket', true, __( 'Event website becomes the ticket link', 'bearius-calendar' ), __( 'The Events Calendar has one "Event website" field; it is usually the ticket or registration page.', 'bearius-calendar' ) );
 	echo '</div>';
 	echo wp_kses( '<div class="bcal-formbar"><button type="submit" class="bcal-button bcal-button--primary">' . bcal_admin_icon( 'import' ) . esc_html( sprintf( /* translators: %s: number of events */ _n( 'Convert %s event', 'Convert %s events', $info['events'], 'bearius-calendar' ), number_format_i18n( $info['events'] ) ) ) . '</button></div>', bcal_kses_html() );
+	echo '</form></div></section>';
+}
+
+/**
+ * Address fields for keeping the URL bases of a converted post type.
+ *
+ * @param array $bases Source bases { archive, single, tax }.
+ * @param array $city  City base or empty string.
+ */
+function bcal_import_fields_slugs( $bases, $city ) {
+	$host = (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST );
+	bcal_import_switch( 'use_slugs', true, __( 'Keep the current addresses', 'bearius-calendar' ), __( 'Sets the calendar URL bases so links to events and cities stay the same.', 'bearius-calendar' ), 'data-bcal-slugs-toggle' );
+	echo '<div class="bcal-field" data-bcal-slugs><div class="bcal-field__label"><span class="bcal-field__name">' . esc_html__( 'Addresses', 'bearius-calendar' ) . '</span></div><div class="bcal-field__control bcal-slugpair">';
+	$archive = '' !== $bases['archive'] ? $bases['archive'] : $bases['single'];
+	echo '<label><span>' . esc_html__( 'Calendar', 'bearius-calendar' ) . '</span><span class="bcal-affix bcal-affix--slug"><span class="bcal-affix__txt">' . esc_html( $host ) . '/</span><input type="text" name="slug_archive" value="' . esc_attr( $archive ) . '" spellcheck="false"><span class="bcal-affix__txt">/</span></span></label>';
+	echo '<label><span>' . esc_html__( 'Single event', 'bearius-calendar' ) . '</span><span class="bcal-affix bcal-affix--slug"><span class="bcal-affix__txt">' . esc_html( $host ) . '/</span><input type="text" name="slug_single" value="' . esc_attr( '' !== $bases['single'] ? $bases['single'] : $archive ) . '" spellcheck="false"><span class="bcal-affix__txt">/…</span></span></label>';
+	if ( '' !== $city ) {
+		echo '<label><span>' . esc_html__( 'Cities', 'bearius-calendar' ) . '</span><span class="bcal-affix bcal-affix--slug"><span class="bcal-affix__txt">' . esc_html( $host ) . '/</span><input type="text" name="slug_city" value="' . esc_attr( $city ) . '" spellcheck="false"><span class="bcal-affix__txt">/…</span></span></label>';
+	}
+	echo '</div></div>';
+}
+
+/**
+ * City base of the taxonomy mapped to cities.
+ *
+ * @param array $bases  Source bases.
+ * @param array $taxmap Taxonomy mapping.
+ * @return string
+ */
+function bcal_import_fields_city_base( $bases, $taxmap ) {
+	foreach ( (array) $taxmap as $taxonomy => $target ) {
+		if ( 'bcal_city' === $target && ! empty( $bases['tax'][ $taxonomy ] ) ) {
+			return (string) $bases['tax'][ $taxonomy ];
+		}
+	}
+	return '';
+}
+
+/**
+ * Custom fields card: ready presets and the choice of a post type.
+ */
+function bcal_render_import_fields() {
+	$types = BCal_Import_Fields::post_types();
+	$found = BCal_Import_Fields::detect_presets();
+
+	echo '<section class="bcal-sec" id="bcal-sec-fields">';
+	bcal_import_section_head( __( 'From custom fields', 'bearius-calendar' ), __( 'Events kept as posts with custom fields (ACF, Meta Box, Pods, JetEngine and others) are converted in place: addresses, images, comments and SEO data stay. You choose which field holds the date, the venue or the ticket link. The original fields are not changed, so the conversion can be undone.', 'bearius-calendar' ), 'options' );
+	echo '<div class="bcal-sec__body">';
+
+	foreach ( $found as $key => $count ) {
+		bcal_render_import_preset( $key );
+	}
+
+	if ( ! $types ) {
+		echo '<div class="bcal-sec__panel bcal-sec__panel--pad"><p class="bcal-empty-note">' . esc_html__( 'No posts that could be converted were found on this site.', 'bearius-calendar' ) . '</p></div>';
+	} else {
+		echo '<form method="get" action="' . esc_url( admin_url( 'edit.php' ) ) . '" class="bcal-import-form">';
+		echo '<input type="hidden" name="post_type" value="' . esc_attr( BCAL_PT ) . '"><input type="hidden" name="page" value="bcal-settings"><input type="hidden" name="tab" value="import">';
+		echo '<div class="bcal-sec__panel"><div class="bcal-field"><div class="bcal-field__label"><label for="bcal-cf-type">' . esc_html__( 'Posts to convert', 'bearius-calendar' ) . '</label><p class="bcal-field__help">' . esc_html__( 'Regular posts can be converted too, for example the posts of an "Events" category.', 'bearius-calendar' ) . '</p></div><div class="bcal-field__control"><select id="bcal-cf-type" name="cf">';
+		foreach ( $types as $type => $info ) {
+			echo '<option value="' . esc_attr( $type ) . '">' . esc_html( $info['label'] . ' (' . number_format_i18n( $info['count'] ) . ')' ) . '</option>';
+		}
+		echo '</select></div></div></div>';
+		echo wp_kses( '<div class="bcal-formbar"><button type="submit" class="bcal-button' . ( $found ? '' : ' bcal-button--primary' ) . '">' . bcal_admin_icon( 'options' ) . esc_html__( 'Choose the fields', 'bearius-calendar' ) . '</button></div>', bcal_kses_html() );
+		echo '</form>';
+	}
+	echo '</div></section>';
+}
+
+/**
+ * Ready preset found on the site, converted with one click.
+ *
+ * @param string $key Preset key.
+ */
+function bcal_render_import_preset( $key ) {
+	$preset = BCal_Import_Fields::preset( $key );
+	if ( ! $preset ) {
+		return;
+	}
+	$type  = $preset['post_type'];
+	$stats = BCal_Import_Fields::stats( $type, $preset['map'], $preset['taxmap'] );
+	$bases = BCal_Import_Fields::source_bases( $type, $preset );
+
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="bcal-import-form" data-bcal-confirm="' . esc_attr__( 'Start the conversion? It runs in the background and can be undone afterwards.', 'bearius-calendar' ) . '">';
+	echo '<input type="hidden" name="action" value="bcal_import_fields"><input type="hidden" name="preset" value="' . esc_attr( $key ) . '"><input type="hidden" name="post_type" value="' . esc_attr( $type ) . '">';
+	wp_nonce_field( 'bcal_import_fields' );
+
+	echo '<div class="bcal-sec__panel">';
+	/* translators: %s: theme or plugin name */
+	$heading = sprintf( __( 'Events from %s', 'bearius-calendar' ), $preset['label'] );
+	echo wp_kses( '<div class="bcal-found">' . bcal_admin_icon( 'check' ) . '<strong>' . esc_html( $heading ) . '</strong><span class="bcal-found__badge">' . esc_html__( 'Ready mapping', 'bearius-calendar' ) . '</span></div>', bcal_kses_html() );
+	$items = array(
+		array( $stats['events'], __( 'Events with a date', 'bearius-calendar' ) ),
+		array( $stats['tickets'], __( 'With a ticket link', 'bearius-calendar' ) ),
+		array( $stats['images'], __( 'With an image', 'bearius-calendar' ) ),
+		array( $stats['venues'], __( 'Venues', 'bearius-calendar' ) ),
+		array( $stats['cities'], __( 'Cities', 'bearius-calendar' ) ),
+		array( $stats['converted'], __( 'Already converted', 'bearius-calendar' ) ),
+	);
+	echo '<div class="bcal-stats bcal-stats--six">';
+	foreach ( $items as $item ) {
+		echo '<div class="bcal-stats__item"><span class="bcal-stats__num">' . esc_html( number_format_i18n( $item[0] ) ) . '</span><span class="bcal-stats__label">' . esc_html( $item[1] ) . '</span></div>';
+	}
+	echo '</div>';
+	echo wp_kses( '<div class="bcal-callout bcal-callout--info">' . bcal_admin_icon( 'check' ) . '<p>' . esc_html__( 'Date, venue with its address, city, price, currency and both ticket links are mapped. Cities keep their names and addresses. Events without a date stay as they are.', 'bearius-calendar' ) . '</p></div>', bcal_kses_html() );
+	echo '</div>';
+
+	echo '<div class="bcal-sec__panel">';
+	bcal_import_fields_slugs( $bases, bcal_import_fields_city_base( $bases, $preset['taxmap'] ) );
+	bcal_import_switch( 'strip_suffix', ! empty( $preset['strip_suffix'] ), __( 'Remove the number at the end of titles', 'bearius-calendar' ), __( 'For example "Concert (123)" becomes "Concert". The address stays the same.', 'bearius-calendar' ) );
+	if ( '' !== $preset['notice_key'] ) {
+		bcal_import_switch( 'copy_notice', true, __( 'Take over the affiliate notice', 'bearius-calendar' ), __( 'The notice text from the theme settings, when the calendar has no notice yet.', 'bearius-calendar' ) );
+	}
+	if ( '' !== $preset['image_key'] ) {
+		bcal_import_switch( 'copy_image', true, __( 'Take over the default event image', 'bearius-calendar' ), __( 'Used for search engines and link previews of events without an image.', 'bearius-calendar' ) );
+	}
+	echo '</div>';
+
+	echo '<div class="bcal-formbar">';
+	echo wp_kses( '<button type="submit" class="bcal-button bcal-button--primary"' . ( $stats['events'] ? '' : ' disabled' ) . '>' . bcal_admin_icon( 'import' ) . esc_html( sprintf( /* translators: %s: number of events */ _n( 'Convert %s event', 'Convert %s events', $stats['events'], 'bearius-calendar' ), number_format_i18n( $stats['events'] ) ) ) . '</button>', bcal_kses_html() );
+	echo '<a class="bcal-button" href="' . esc_url(
+		bcal_import_url(
+			array(
+				'cf'     => $type,
+				'preset' => $key,
+			)
+		)
+	) . '">' . esc_html__( 'Change the mapping', 'bearius-calendar' ) . '</a>';
+	echo '</div></form>';
+}
+
+/**
+ * Mapping screen for one post type.
+ *
+ * @param string $type       Post type.
+ * @param string $preset_key Preset key or empty string.
+ */
+function bcal_render_fields_mapper( $type, $preset_key ) {
+	echo '<p class="bcal-back"><a href="' . esc_url( bcal_import_url() ) . '">← ' . esc_html__( 'All import options', 'bearius-calendar' ) . '</a></p>';
+
+	$types = BCal_Import_Fields::post_types();
+	if ( ! isset( $types[ $type ] ) ) {
+		echo '<p>' . esc_html__( 'These posts were not found.', 'bearius-calendar' ) . '</p>';
+		return;
+	}
+	$preset = BCal_Import_Fields::preset( $preset_key );
+	if ( $preset && $preset['post_type'] !== $type ) {
+		$preset = null;
+	}
+	$fields  = BCal_Import_Fields::fields( $type );
+	$taxes   = BCal_Import_Fields::taxonomies( $type );
+	$suggest = BCal_Import_Fields::suggest( $fields, $taxes );
+	$map     = $preset ? $preset['map'] : $suggest['map'];
+	$taxmap  = $preset ? array_merge( array_fill_keys( array_keys( $taxes ), '' ), array_intersect_key( $preset['taxmap'], $taxes ) ) : $suggest['taxmap'];
+	$bases   = BCal_Import_Fields::source_bases( $type, $preset );
+	$targets = BCal_Import_Fields::targets();
+
+	// Preset fields that the newest posts do not use are still offered.
+	foreach ( $map as $key ) {
+		if ( ! isset( $fields[ $key ] ) ) {
+			$fields[ $key ] = array(
+				'label'   => '',
+				'type'    => '',
+				'count'   => 0,
+				'samples' => array(),
+				'dates'   => array(),
+				'times'   => array(),
+			);
+		}
+	}
+
+	$json = array();
+	foreach ( $fields as $key => $field ) {
+		$json[ $key ] = array(
+			's' => array_values( $field['samples'] ),
+			'd' => array_values( $field['dates'] ),
+			't' => array_values( $field['times'] ),
+		);
+	}
+	$data = array(
+		'fields' => $json,
+		'i18n'   => array(
+			'invalid' => __( 'not recognised', 'bearius-calendar' ),
+			'empty'   => __( 'No values in the newest posts', 'bearius-calendar' ),
+		),
+	);
+
+	echo '<section class="bcal-sec">';
+	/* translators: %s: post type name */
+	$heading = sprintf( __( 'Convert: %s', 'bearius-calendar' ), $types[ $type ]['label'] );
+	bcal_import_section_head( $heading, __( 'Choose the custom field for each calendar field. Examples next to each field come from the newest posts, dates as the calendar will read them.', 'bearius-calendar' ), 'options' );
+	echo '<div class="bcal-sec__body">';
+
+	if ( ! $fields ) {
+		echo '<div class="bcal-sec__panel bcal-sec__panel--pad"><p class="bcal-empty-note">' . esc_html__( 'These posts have no custom fields.', 'bearius-calendar' ) . '</p></div></div></section>';
+		return;
+	}
+
+	echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="bcal-import-form" data-bcal-fieldmap="' . esc_attr( (string) wp_json_encode( $data ) ) . '" data-bcal-confirm="' . esc_attr__( 'Start the conversion? It runs in the background and can be undone afterwards.', 'bearius-calendar' ) . '">';
+	echo '<input type="hidden" name="action" value="bcal_import_fields"><input type="hidden" name="post_type" value="' . esc_attr( $type ) . '"><input type="hidden" name="preset" value="' . esc_attr( $preset ? $preset_key : '' ) . '">';
+	wp_nonce_field( 'bcal_import_fields' );
+
+	// Fields.
+	echo '<div class="bcal-sec__panel"><h3 class="bcal-panel-title">' . esc_html__( 'Fields', 'bearius-calendar' ) . '</h3><div class="bcal-fieldmap">';
+	foreach ( $targets as $target => $def ) {
+		$current = isset( $map[ $target ] ) ? (string) $map[ $target ] : '';
+		echo '<div class="bcal-fieldmap__row" data-kind="' . esc_attr( $def[1] ) . '">';
+		echo '<label class="bcal-fieldmap__target" for="bcal-map-' . esc_attr( $target ) . '"><span>' . esc_html( $def[0] ) . ( 'start' === $target ? ' <em aria-hidden="true">*</em>' : '' ) . '</span>' . ( '' !== $def[2] ? '<small>' . esc_html( $def[2] ) . '</small>' : '' ) . '</label>';
+		echo '<select id="bcal-map-' . esc_attr( $target ) . '" name="map[' . esc_attr( $target ) . ']"' . ( 'start' === $target ? ' required' : '' ) . '><option value="">' . esc_html__( '(not used)', 'bearius-calendar' ) . '</option>';
+		foreach ( $fields as $key => $field ) {
+			$label = '' !== $field['label'] ? $field['label'] . ' (' . $key . ')' : $key;
+			echo '<option value="' . esc_attr( $key ) . '"' . selected( $current, (string) $key, false ) . '>' . esc_html( $label ) . '</option>';
+		}
+		echo '</select><span class="bcal-fieldmap__sample" data-bcal-sample aria-live="polite"></span></div>';
+	}
+	echo '</div></div>';
+
+	// Taxonomies.
+	if ( $taxes ) {
+		$choices = array( '' => __( 'Ignore', 'bearius-calendar' ) ) + BCal_Import_Fields::tax_targets();
+		echo '<div class="bcal-sec__panel"><h3 class="bcal-panel-title">' . esc_html__( 'Taxonomies', 'bearius-calendar' ) . '</h3><div class="bcal-field bcal-field--stack"><div class="bcal-field__label"><p class="bcal-field__help">' . esc_html__( 'Terms are copied with their names, addresses and parents, or matched to existing ones by name and aliases.', 'bearius-calendar' ) . '</p></div><div class="bcal-field__control"><div class="bcal-catmap">';
+		foreach ( $taxes as $taxonomy => $info ) {
+			$current = isset( $taxmap[ $taxonomy ] ) ? (string) $taxmap[ $taxonomy ] : '';
+			/* translators: 1: number of terms, 2: number of posts */
+			$meta = sprintf( __( '%1$s terms, %2$s posts', 'bearius-calendar' ), number_format_i18n( $info['terms'] ), number_format_i18n( $info['posts'] ) );
+			echo '<label class="bcal-catmap__row"><span class="bcal-catmap__name">' . esc_html( $info['label'] ) . ' <small>' . esc_html( $meta ) . '</small></span><select name="taxmap[' . esc_attr( $taxonomy ) . ']">';
+			foreach ( $choices as $value => $text ) {
+				echo '<option value="' . esc_attr( $value ) . '"' . selected( $current, (string) $value, false ) . '>' . esc_html( '' === $value ? $text : '→ ' . $text ) . '</option>';
+			}
+			echo '</select></label>';
+		}
+		echo '</div></div></div></div>';
+	}
+
+	// Which posts and how.
+	echo '<div class="bcal-sec__panel">';
+	if ( $taxes ) {
+		echo '<div class="bcal-field"><div class="bcal-field__label"><label for="bcal-cf-only">' . esc_html__( 'Only posts in', 'bearius-calendar' ) . '</label></div><div class="bcal-field__control"><select id="bcal-cf-only" name="only_term"><option value="0">' . esc_html__( 'All posts', 'bearius-calendar' ) . '</option>';
+		foreach ( $taxes as $taxonomy => $info ) {
+			$terms = BCal_Import_Fields::filter_terms( $taxonomy );
+			if ( ! $terms ) {
+				continue;
+			}
+			echo '<optgroup label="' . esc_attr( $info['label'] ) . '">';
+			foreach ( $terms as $id => $name ) {
+				echo '<option value="' . (int) $id . '">' . esc_html( $name ) . '</option>';
+			}
+			echo '</optgroup>';
+		}
+		echo '</select></div></div>';
+	}
+	bcal_import_switch( 'future_only', false, __( 'Only events from today on', 'bearius-calendar' ), __( 'Past events stay as they are.', 'bearius-calendar' ) );
+	echo '<div class="bcal-field"><div class="bcal-field__label"><label for="bcal-cf-cat">' . esc_html__( 'Default category', 'bearius-calendar' ) . '</label><p class="bcal-field__help">' . esc_html__( 'For events without a category.', 'bearius-calendar' ) . '</p></div><div class="bcal-field__control">';
+	bcal_import_term_select( 'default_category', 'bcal_category', 0, __( '(none)', 'bearius-calendar' ), 'bcal-cf-cat' );
+	echo '</div></div>';
+	bcal_import_switch( 'strip_suffix', $preset && ! empty( $preset['strip_suffix'] ), __( 'Remove the number at the end of titles', 'bearius-calendar' ), __( 'For example "Concert (123)" becomes "Concert". The address stays the same.', 'bearius-calendar' ) );
+	if ( $preset && '' !== $preset['notice_key'] ) {
+		bcal_import_switch( 'copy_notice', true, __( 'Take over the affiliate notice', 'bearius-calendar' ), __( 'The notice text from the theme settings, when the calendar has no notice yet.', 'bearius-calendar' ) );
+	}
+	if ( $preset && '' !== $preset['image_key'] ) {
+		bcal_import_switch( 'copy_image', true, __( 'Take over the default event image', 'bearius-calendar' ), __( 'Used for search engines and link previews of events without an image.', 'bearius-calendar' ) );
+	}
+	echo '</div>';
+
+	// Addresses.
+	echo '<div class="bcal-sec__panel">';
+	if ( '' !== $bases['archive'] || '' !== $bases['single'] ) {
+		bcal_import_fields_slugs( $bases, bcal_import_fields_city_base( $bases, $taxmap ) );
+	} else {
+		echo wp_kses( '<div class="bcal-callout bcal-callout--info bcal-callout--flush">' . bcal_admin_icon( 'check' ) . '<p>' . esc_html__( 'Events get calendar addresses. Old addresses of the converted posts redirect to them.', 'bearius-calendar' ) . '</p></div>', bcal_kses_html() );
+	}
+	echo '</div>';
+
+	echo wp_kses( '<div class="bcal-formbar"><button type="submit" class="bcal-button bcal-button--primary">' . bcal_admin_icon( 'import' ) . esc_html__( 'Start the conversion', 'bearius-calendar' ) . '</button></div>', bcal_kses_html() );
 	echo '</form></div></section>';
 }
 
@@ -556,7 +842,7 @@ function bcal_render_import_history() {
 		$state   = BCal_Import::public_state( $session );
 		$running = in_array( $session['status'], array( 'queued', 'running', 'undoing', 'paused' ), true );
 		$active  = $active || in_array( $session['status'], array( 'queued', 'running', 'undoing' ), true );
-		$icon    = 'tec' === $session['source'] ? 'import' : ( '' !== $session['feed'] ? 'feed' : 'when' );
+		$icon    = in_array( $session['source'], array( 'tec', 'fields' ), true ) ? 'import' : ( '' !== $session['feed'] ? 'feed' : 'when' );
 
 		echo '<li class="bcal-session is-' . esc_attr( $session['status'] ) . '" data-bcal-session="' . esc_attr( $session['id'] ) . '" data-status="' . esc_attr( $session['status'] ) . '">';
 		echo wp_kses( '<div class="bcal-session__head"><span class="bcal-session__icon">' . bcal_admin_icon( $icon ) . '</span>', bcal_kses_html() );
@@ -901,5 +1187,92 @@ add_action(
 		$do = isset( $_POST['do'] ) ? sanitize_key( wp_unslash( $_POST['do'] ) ) : '';
 		BCal_Import::control( $id, $do, array( 'keep_edited' => ! empty( $_POST['keep_edited'] ) ) );
 		bcal_import_back( 'control' );
+	}
+);
+
+add_action(
+	'admin_post_bcal_import_fields',
+	function () {
+		bcal_import_guard();
+		check_admin_referer( 'bcal_import_fields' );
+
+		$type  = isset( $_POST['post_type'] ) ? sanitize_key( wp_unslash( $_POST['post_type'] ) ) : '';
+		$types = BCal_Import_Fields::post_types();
+		if ( ! isset( $types[ $type ] ) ) {
+			bcal_import_back( 'fields_none' );
+		}
+		$preset_key = isset( $_POST['preset'] ) ? sanitize_key( wp_unslash( $_POST['preset'] ) ) : '';
+		$preset     = BCal_Import_Fields::preset( $preset_key );
+		if ( ! $preset || $preset['post_type'] !== $type ) {
+			$preset     = null;
+			$preset_key = '';
+		}
+		$back = array(
+			'cf'     => $type,
+			'preset' => $preset_key,
+		);
+
+		// Fields: chosen on the mapping screen, or the preset as it is.
+		$fields  = BCal_Import_Fields::fields( $type );
+		$targets = BCal_Import_Fields::targets();
+		$allowed = array_merge( array_keys( $fields ), $preset ? array_values( $preset['map'] ) : array() );
+		$posted  = isset( $_POST['map'] ) && is_array( $_POST['map'] ) ? map_deep( wp_unslash( $_POST['map'] ), 'sanitize_text_field' ) : null;
+		$map     = array();
+		foreach ( null === $posted && $preset ? $preset['map'] : (array) $posted as $target => $key ) {
+			$target = sanitize_key( (string) $target );
+			$key    = (string) $key;
+			if ( isset( $targets[ $target ] ) && '' !== $key && in_array( $key, $allowed, true ) ) {
+				$map[ $target ] = $key;
+			}
+		}
+		if ( empty( $map['start'] ) ) {
+			bcal_import_back( 'fields_start', $back );
+		}
+
+		// Taxonomies.
+		$taxes   = BCal_Import_Fields::taxonomies( $type );
+		$posted  = isset( $_POST['taxmap'] ) && is_array( $_POST['taxmap'] ) ? map_deep( wp_unslash( $_POST['taxmap'] ), 'sanitize_key' ) : null;
+		$taxmap  = array();
+		$choices = BCal_Import_Fields::tax_targets();
+		foreach ( null === $posted && $preset ? $preset['taxmap'] : (array) $posted as $taxonomy => $target ) {
+			$taxonomy = sanitize_key( (string) $taxonomy );
+			if ( isset( $taxes[ $taxonomy ], $choices[ $target ] ) ) {
+				$taxmap[ $taxonomy ] = (string) $target;
+			}
+		}
+
+		$only = isset( $_POST['only_term'] ) ? absint( $_POST['only_term'] ) : 0;
+		if ( $only && ! isset( $taxes[ BCal_Import_Fields::term_taxonomy( $only ) ] ) ) {
+			$only = 0;
+		}
+		$category = isset( $_POST['default_category'] ) ? absint( $_POST['default_category'] ) : 0;
+		$bases    = BCal_Import_Fields::source_bases( $type, $preset );
+		$slugs    = ! empty( $_POST['use_slugs'] ) && ( '' !== $bases['archive'] || '' !== $bases['single'] );
+
+		$options = array(
+			'post_type'        => $type,
+			'preset'           => $preset_key,
+			'map'              => $map,
+			'taxmap'           => $taxmap,
+			'only_term'        => $only,
+			'future_only'      => empty( $_POST['future_only'] ) ? 0 : 1,
+			'default_category' => ( $category && term_exists( $category, 'bcal_category' ) ) ? $category : 0,
+			'strip_suffix'     => empty( $_POST['strip_suffix'] ) ? 0 : 1,
+			'use_slugs'        => $slugs ? 1 : 0,
+			'slug_archive'     => $slugs && isset( $_POST['slug_archive'] ) ? sanitize_title( wp_unslash( $_POST['slug_archive'] ) ) : '',
+			'slug_single'      => $slugs && isset( $_POST['slug_single'] ) ? sanitize_title( wp_unslash( $_POST['slug_single'] ) ) : '',
+			'slug_city'        => $slugs && isset( $_POST['slug_city'] ) ? sanitize_title( wp_unslash( $_POST['slug_city'] ) ) : '',
+			'bases'            => $bases,
+			'copy_notice'      => $preset && ! empty( $_POST['copy_notice'] ) ? 1 : 0,
+			'copy_image'       => $preset && ! empty( $_POST['copy_image'] ) ? 1 : 0,
+		);
+		if ( ! BCal_Import_Fields::count_posts( $options ) ) {
+			bcal_import_back( 'fields_empty', $back );
+		}
+
+		/* translators: %s: post type name */
+		$label = $preset ? $preset['label'] : sprintf( __( '%s (custom fields)', 'bearius-calendar' ), $types[ $type ]['label'] );
+		BCal_Import::create( 'fields', $label, $options );
+		bcal_import_back( 'started' );
 	}
 );

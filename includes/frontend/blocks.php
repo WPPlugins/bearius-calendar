@@ -55,7 +55,7 @@ function bcal_register_blocks() {
 		);
 	}
 	wp_add_inline_script( 'bcal-blocks', 'window.bcalBlocks = ' . wp_json_encode( array( 'views' => $views ) ) . ';', 'before' );
-	wp_set_script_translations( 'bcal-blocks', 'bearius-calendar' );
+	wp_set_script_translations( 'bcal-blocks', 'bearius-calendar', BCAL_DIR . 'languages' );
 
 	$common = array(
 		'api_version'   => 3,

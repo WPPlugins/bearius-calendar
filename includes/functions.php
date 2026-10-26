@@ -553,6 +553,17 @@ function bcal_first_term( $post_id, $taxonomy ) {
 }
 
 /**
+ * Whether the current user may change the source ID of events. Imports
+ * find their events by it, so a changed key could hand the updates of an
+ * imported event to another post.
+ *
+ * @return bool
+ */
+function bcal_can_edit_source_id() {
+	return current_user_can( 'manage_options' );
+}
+
+/**
  * Event status labels.
  *
  * @return array
@@ -634,7 +645,9 @@ function bcal_price_label( $price, $currency ) {
  */
 function bcal_excerpt( $post_id, $words = 22 ) {
 	$post = get_post( $post_id );
-	if ( ! $post ) {
+	// Password protected events keep their text to themselves (lists,
+	// structured data and calendar files alike).
+	if ( ! $post || '' !== $post->post_password ) {
 		return '';
 	}
 	$text = '' !== $post->post_excerpt ? $post->post_excerpt : $post->post_content;

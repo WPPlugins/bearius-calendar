@@ -122,6 +122,9 @@ function bcal_register_content_types() {
 				'show_in_rest'      => true,
 				'sanitize_callback' => $sanitize,
 				'auth_callback'     => function ( $allowed, $meta_key, $post_id ) {
+					if ( '_bcal_source_id' === $meta_key && ! bcal_can_edit_source_id() ) {
+						return false;
+					}
 					return current_user_can( 'edit_post', $post_id );
 				},
 			)

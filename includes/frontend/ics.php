@@ -7,6 +7,19 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Transient with the finished calendar feed (one file per language).
+ */
+const BCAL_ICS_FEED_CACHE = 'bcal_ics_feed';
+
+// Settings change what the feed contains.
+add_action(
+	'update_option_bcal_settings',
+	function () {
+		delete_transient( BCAL_ICS_FEED_CACHE );
+	}
+);
+
 add_filter(
 	'query_vars',
 	function ( $vars ) {
@@ -155,7 +168,7 @@ function bcal_ics_vevent( $row, $series = array(), $full = false ) {
 		$lines[] = 'LOCATION:' . bcal_ics_escape( trim( ( $card['venue'] ? $card['venue']->name . ', ' : '' ) . $address, ', ' ) );
 	}
 	$lines[] = 'DESCRIPTION:' . bcal_ics_escape( bcal_excerpt( $id, 60 ) . "\n\n" . get_permalink( $id ) );
-	if ( $full && $post && '' !== trim( $post->post_content ) && strlen( $post->post_content ) < 30000 ) {
+	if ( $full && $post && '' === $post->post_password && '' !== trim( $post->post_content ) && strlen( $post->post_content ) < 30000 ) {
 		$html    = wpautop( wp_kses_post( strip_shortcodes( $post->post_content ) ) );
 		$html    = str_replace( array( '\\', ';', ',', "\r\n", "\n", "\r" ), array( '\\\\', '\;', '\,', '\n', '\n', '' ), $html );
 		$lines[] = 'X-ALT-DESC;FMTTYPE=text/html:' . $html;
@@ -286,6 +299,14 @@ function bcal_serve_ics() {
 	$filename = 'events.ics';
 
 	if ( 'feed' === $request ) {
+		// The feed is public and not covered by page caches: the finished file
+		// is kept for a while and dropped when events change.
+		$locale = determine_locale();
+		$cached = get_transient( BCAL_ICS_FEED_CACHE );
+		if ( is_array( $cached ) && isset( $cached[ $locale ] ) && is_string( $cached[ $locale ] ) ) {
+			bcal_ics_send( $cached[ $locale ], $filename );
+		}
+
 		// Recurring events go out once, as a series; other events as they are.
 		$rows = BCal_Query::get( array( 'limit' => 300 ) );
 		$done = array();
@@ -343,16 +364,33 @@ function bcal_serve_ics() {
 
 	$lines[] = 'END:VCALENDAR';
 
-	nocache_headers();
-	header( 'Content-Type: text/calendar; charset=utf-8' );
-	header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
-	header( 'X-Robots-Tag: noindex, nofollow' );
-
 	$output = '';
 	foreach ( $lines as $line ) {
 		$output .= bcal_ics_fold( $line );
 	}
+
+	if ( 'feed' === $request ) {
+		$cached            = get_transient( BCAL_ICS_FEED_CACHE );
+		$cached            = is_array( $cached ) ? $cached : array();
+		$cached[ $locale ] = $output;
+		set_transient( BCAL_ICS_FEED_CACHE, $cached, 15 * MINUTE_IN_SECONDS );
+	}
+
+	bcal_ics_send( $output, $filename );
+}
+add_action( 'template_redirect', 'bcal_serve_ics', 1 );
+
+/**
+ * Sends a calendar file and ends the request.
+ *
+ * @param string $output   File body.
+ * @param string $filename File name.
+ */
+function bcal_ics_send( $output, $filename ) {
+	nocache_headers();
+	header( 'Content-Type: text/calendar; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename="' . $filename . '"' );
+	header( 'X-Robots-Tag: noindex, nofollow' );
 	echo $output; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Body of a text/calendar file, not HTML; every value is escaped for iCalendar when the file is built.
 	exit;
 }
-add_action( 'template_redirect', 'bcal_serve_ics', 1 );

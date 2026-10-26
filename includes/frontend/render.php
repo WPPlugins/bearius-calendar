@@ -242,7 +242,7 @@ function bcal_render_calendar( $atts = array() ) {
 		$query['to'] = ( new DateTimeImmutable( 'now', wp_timezone() ) )->modify( '+' . (int) $atts['days'] . ' days' )->format( 'Y-m-d' ) . ' 23:59:59';
 	}
 
-	$per_page = $atts['count'] ? max( 1, absint( $atts['count'] ) ) : max( 1, (int) $s['per_page'] );
+	$per_page = min( 200, $atts['count'] ? max( 1, absint( $atts['count'] ) ) : max( 1, (int) $s['per_page'] ) );
 
 	// One view for every device, unless the visitor picked one or the
 	// settings (or attributes) give tablets and phones their own default.
@@ -783,6 +783,22 @@ function bcal_dates_html( $data ) {
 }
 
 /**
+ * Whether the current visitor may see an event. Shortcodes and blocks take
+ * any event ID, so drafts, private and scheduled events are shown only to
+ * those who can read them anyway (their authors, editors).
+ *
+ * @param int $post_id Event ID.
+ * @return bool
+ */
+function bcal_can_view_event( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post || BCAL_PT !== $post->post_type ) {
+		return false;
+	}
+	return is_post_publicly_viewable( $post ) || current_user_can( 'read_post', $post->ID );
+}
+
+/**
  * Renders a single event with the chosen layout.
  *
  * @param int    $post_id Event ID.
@@ -793,7 +809,7 @@ function bcal_render_single( $post_id = 0, $layout = '' ) {
 	static $rendering = array();
 
 	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
-	if ( ! $post_id || BCAL_PT !== get_post_type( $post_id ) || isset( $rendering[ $post_id ] ) ) {
+	if ( ! $post_id || isset( $rendering[ $post_id ] ) || ! bcal_can_view_event( $post_id ) ) {
 		return '';
 	}
 	$rendering[ $post_id ] = true;
