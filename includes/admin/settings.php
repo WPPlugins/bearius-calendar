@@ -41,7 +41,8 @@ function bcal_settings_schema() {
 		$accent_sources['theme'] = __( 'Theme palette', 'bearius-calendar' );
 	}
 
-	$dark_if = array( 'color_mode', array( 'auto', 'dark' ) );
+	$light_if = array( 'color_mode', array( 'auto', 'light' ) );
+	$dark_if  = array( 'color_mode', array( 'auto', 'dark' ) );
 
 	$device_views = array_merge( array( '' => __( 'Same as on computers', 'bearius-calendar' ) ), $views );
 	$languages    = bcal_admin_language_choices();
@@ -89,18 +90,10 @@ function bcal_settings_schema() {
 		'appearance' => array(
 			'label'    => __( 'Appearance', 'bearius-calendar' ),
 			'fields'   => array(
-				'palette'           => array( 'palette', __( 'Colour preset', 'bearius-calendar' ), __( 'Choosing a preset fills all colours below. Adjust any of them afterwards.', 'bearius-calendar' ), $palettes ),
-				'accent_source'     => array( 'segmented', __( 'Accent from', 'bearius-calendar' ), '', $accent_sources ),
-				'theme_color'       => array( 'select', __( 'Theme colour', 'bearius-calendar' ), __( 'Follows the theme when its palette changes. The accent below is the fallback.', 'bearius-calendar' ), $theme_colors, 'show_if' => array( 'accent_source', array( 'theme' ) ) ),
-				'accent'            => array( 'color', __( 'Accent', 'bearius-calendar' ), __( 'Buttons, day numbers and active filters.', 'bearius-calendar' ) ),
-				'surface'           => array( 'color', __( 'Background', 'bearius-calendar' ), '' ),
-				'text'              => array( 'color', __( 'Text', 'bearius-calendar' ), '' ),
-				'muted'             => array( 'color', __( 'Secondary text', 'bearius-calendar' ), '' ),
-				'border'            => array( 'color', __( 'Lines', 'bearius-calendar' ), '' ),
 				'color_mode'        => array(
 					'segmented',
 					__( 'Colour mode', 'bearius-calendar' ),
-					__( '"Theme" makes the calendar transparent and uses the theme text colour.', 'bearius-calendar' ),
+					__( 'Automatic follows the light or dark version of the site: the theme switch, the system setting or the real page background. Light and Dark use one colour set everywhere. Theme makes the calendar transparent and uses the theme colours.', 'bearius-calendar' ),
 					array(
 						'auto'    => __( 'Automatic', 'bearius-calendar' ),
 						'light'   => __( 'Light', 'bearius-calendar' ),
@@ -108,12 +101,19 @@ function bcal_settings_schema() {
 						'inherit' => __( 'Theme', 'bearius-calendar' ),
 					),
 				),
-				'dark_accent'       => array( 'color', __( 'Accent', 'bearius-calendar' ), '', 'show_if' => $dark_if ),
+				'palette'           => array( 'palette', __( 'Colour preset', 'bearius-calendar' ), __( 'Choosing a preset fills all colours below. Adjust any of them afterwards.', 'bearius-calendar' ), $palettes ),
+				'accent_source'     => array( 'segmented', __( 'Accent from', 'bearius-calendar' ), '', $accent_sources ),
+				'theme_color'       => array( 'select', __( 'Theme colour', 'bearius-calendar' ), __( 'Follows the theme when its palette changes. The accent below is the fallback.', 'bearius-calendar' ), $theme_colors, 'show_if' => array( 'accent_source', array( 'theme' ) ) ),
+				'accent'            => array( 'color', __( 'Accent', 'bearius-calendar' ), __( 'Buttons, day numbers and active filters.', 'bearius-calendar' ) ),
+				'surface'           => array( 'color', __( 'Background', 'bearius-calendar' ), '', 'show_if' => $light_if ),
+				'text'              => array( 'color', __( 'Text', 'bearius-calendar' ), '', 'show_if' => $light_if ),
+				'muted'             => array( 'color', __( 'Secondary text', 'bearius-calendar' ), '', 'show_if' => $light_if ),
+				'border'            => array( 'color', __( 'Lines', 'bearius-calendar' ), '', 'show_if' => $light_if ),
+				'dark_accent'       => array( 'color', __( 'Accent', 'bearius-calendar' ), __( 'Ignored when the accent comes from the theme palette.', 'bearius-calendar' ), 'show_if' => $dark_if ),
 				'dark_surface'      => array( 'color', __( 'Background', 'bearius-calendar' ), '', 'show_if' => $dark_if ),
 				'dark_text'         => array( 'color', __( 'Text', 'bearius-calendar' ), '', 'show_if' => $dark_if ),
 				'dark_muted'        => array( 'color', __( 'Secondary text', 'bearius-calendar' ), '', 'show_if' => $dark_if ),
 				'dark_border'       => array( 'color', __( 'Lines', 'bearius-calendar' ), '', 'show_if' => $dark_if ),
-				'auto_contrast'     => array( 'checkbox', __( 'Keep text readable', 'bearius-calendar' ), __( 'Checks every colour against its background and darkens or lightens text that would be hard to read (WCAG AA). Your fill colours stay as they are.', 'bearius-calendar' ) ),
 				'radius'            => array( 'range', __( 'Corner radius', 'bearius-calendar' ), '', 0, 32, 'suffix' => 'px' ),
 				'show_images'       => array( 'checkbox', __( 'Event images', 'bearius-calendar' ), __( 'Uses the featured image and only sizes that already exist for each file.', 'bearius-calendar' ) ),
 				'fallback_tile'     => array( 'checkbox', __( 'Coloured tile without an image', 'bearius-calendar' ), __( 'Shows the category on an accent tile when an event has no image.', 'bearius-calendar' ) ),
@@ -121,11 +121,12 @@ function bcal_settings_schema() {
 				'limit_image_sizes' => array( 'checkbox', __( 'Only core image sizes for events', 'bearius-calendar' ), __( 'Skips extra sizes from the theme and other plugins for images uploaded to events. Saves disk space on large imports.', 'bearius-calendar' ) ),
 			),
 			'sections' => array(
-				'preset'   => array( __( 'Colours', 'bearius-calendar' ), '', array( 'palette' ) ),
-				'light'    => array( __( 'Light mode', 'bearius-calendar' ), '', array( 'accent_source', 'theme_color', 'accent', 'surface', 'text', 'muted', 'border' ) ),
-				'dark'     => array( __( 'Dark mode', 'bearius-calendar' ), '', array( 'color_mode', 'dark_accent', 'dark_surface', 'dark_text', 'dark_muted', 'dark_border' ) ),
-				'contrast' => array( __( 'Readability', 'bearius-calendar' ), '', array( 'auto_contrast' ) ),
-				'shape'    => array( __( 'Shape and images', 'bearius-calendar' ), '', array( 'radius', 'show_images', 'fallback_tile', 'fallback_image', 'limit_image_sizes' ) ),
+				'mode'   => array( __( 'Colour mode', 'bearius-calendar' ), __( 'Text outside the calendar cards, such as the event title, description and headings, always uses the theme text colour. Every colour is checked against its background and corrected when it would be hard to read (WCAG AA).', 'bearius-calendar' ), array( 'color_mode' ) ),
+				'preset' => array( __( 'Colours', 'bearius-calendar' ), '', array( 'palette' ) ),
+				'accent' => array( __( 'Accent', 'bearius-calendar' ), '', array( 'accent_source', 'theme_color', 'accent' ) ),
+				'light'  => array( __( 'Light colours', 'bearius-calendar' ), __( 'Cards, tiles, month cells and the ticket panel.', 'bearius-calendar' ), array( 'surface', 'text', 'muted', 'border' ) ),
+				'dark'   => array( __( 'Dark colours', 'bearius-calendar' ), __( 'Cards, tiles, month cells and the ticket panel in dark mode.', 'bearius-calendar' ), array( 'dark_accent', 'dark_surface', 'dark_text', 'dark_muted', 'dark_border' ) ),
+				'shape'  => array( __( 'Shape and images', 'bearius-calendar' ), '', array( 'radius', 'show_images', 'fallback_tile', 'fallback_image', 'limit_image_sizes' ) ),
 			),
 		),
 		'single'     => array(
@@ -170,10 +171,20 @@ function bcal_settings_schema() {
 					),
 				),
 				'notice_only_ticket' => array( 'checkbox', __( 'Only with a ticket link', 'bearius-calendar' ), __( 'Hide the notice on events without a ticket link.', 'bearius-calendar' ) ),
+				'notice_lists'       => array(
+					'segmented',
+					__( 'On event lists', 'bearius-calendar' ),
+					__( 'Once per list in the list and tiles views, only when the list has ticket buttons.', 'bearius-calendar' ),
+					array(
+						'top'    => __( 'Above the list', 'bearius-calendar' ),
+						'bottom' => __( 'Below the list', 'bearius-calendar' ),
+						'off'    => __( 'Hidden', 'bearius-calendar' ),
+					),
+				),
 			),
 			'sections' => array(
 				'text'  => array( __( 'Text', 'bearius-calendar' ), __( 'A short note for visitors that ticket links may earn you a commission.', 'bearius-calendar' ), array( 'notice_default', 'notice_langs' ) ),
-				'where' => array( __( 'Placement', 'bearius-calendar' ), '', array( 'notice_position', 'notice_only_ticket' ) ),
+				'where' => array( __( 'Placement', 'bearius-calendar' ), '', array( 'notice_position', 'notice_only_ticket', 'notice_lists' ) ),
 			),
 		),
 		'import'     => array(
@@ -711,12 +722,17 @@ function bcal_render_preview() {
 		<div class="bcal-preview__head">
 			<h2 class="bcal-preview__title"><?php esc_html_e( 'Preview', 'bearius-calendar' ); ?></h2>
 			<span class="bcal-mini-seg" role="group" aria-label="<?php esc_attr_e( 'Preview mode', 'bearius-calendar' ); ?>" data-bcal-preview-modes>
-				<button type="button" class="is-active" data-bcal-preview-mode="light"><?php echo wp_kses( bcal_admin_icon( 'sun' ), bcal_kses_svg() ); ?><span><?php esc_html_e( 'Light', 'bearius-calendar' ); ?></span></button>
-				<button type="button" data-bcal-preview-mode="dark"><?php echo wp_kses( bcal_admin_icon( 'moon' ), bcal_kses_svg() ); ?><span><?php esc_html_e( 'Dark', 'bearius-calendar' ); ?></span></button>
+				<button type="button" class="is-active" data-bcal-preview-mode="light" aria-pressed="true"><?php echo wp_kses( bcal_admin_icon( 'sun' ), bcal_kses_svg() ); ?><span><?php esc_html_e( 'Light page', 'bearius-calendar' ); ?></span></button>
+				<button type="button" data-bcal-preview-mode="dark" aria-pressed="false"><?php echo wp_kses( bcal_admin_icon( 'moon' ), bcal_kses_svg() ); ?><span><?php esc_html_e( 'Dark page', 'bearius-calendar' ); ?></span></button>
 			</span>
 		</div>
 		<div class="bcal-preview__stage" data-bcal-preview-stage>
 			<div class="bcal bcal-preview__root" data-bcal-preview-root>
+				<div class="bcal-preview__page">
+					<h3 class="bcal-preview__page-title"><?php esc_html_e( 'Evening jazz concert', 'bearius-calendar' ); ?></h3>
+					<p class="bcal-s__meta"><span class="bcal-meta"><?php echo wp_kses( bcal_icon( 'pin' ), bcal_kses_svg() ); ?><?php esc_html_e( 'Main Hall', 'bearius-calendar' ); ?></span><span class="bcal-meta"><?php echo wp_kses( bcal_icon( 'clock' ), bcal_kses_svg() ); ?><?php echo esc_html( wp_date( (string) get_option( 'time_format' ), strtotime( 'today 19:30' ) ) ); ?></span></p>
+					<div class="bcal-s__content"><p><?php esc_html_e( 'Text on the page uses the theme colours.', 'bearius-calendar' ); ?> <a href="#" tabindex="-1"><?php esc_html_e( 'Link in the description', 'bearius-calendar' ); ?></a></p></div>
+				</div>
 				<div class="bcal-toolbar">
 					<nav class="bcal-switcher" aria-hidden="true">
 						<a class="bcal-switcher__item is-active" href="#" tabindex="-1"><?php esc_html_e( 'List', 'bearius-calendar' ); ?></a>
@@ -829,7 +845,15 @@ function bcal_render_settings_page() {
 	}
 
 	foreach ( bcal_settings_sections( $schema[ $tab ] ) as $section_key => $section ) {
-		echo '<section class="bcal-sec" id="bcal-sec-' . esc_attr( $section_key ) . '">';
+		// A section whose rows are all hidden by their conditions starts hidden too.
+		$all_hidden = true;
+		foreach ( $section[2] as $key ) {
+			if ( ! bcal_field_hidden( $schema[ $tab ]['fields'][ $key ], $settings ) ) {
+				$all_hidden = false;
+				break;
+			}
+		}
+		echo '<section class="bcal-sec" id="bcal-sec-' . esc_attr( $section_key ) . '"' . ( $all_hidden ? ' hidden' : '' ) . '>';
 		echo '<div class="bcal-sec__intro"><h2 class="bcal-sec__title">' . esc_html( $section[0] ) . '</h2>';
 		if ( $section[1] ) {
 			echo '<p class="bcal-sec__desc">' . esc_html( $section[1] ) . '</p>';

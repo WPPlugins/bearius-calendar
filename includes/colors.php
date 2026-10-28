@@ -3,9 +3,14 @@
  * Colour math: contrast checks and readable colour tokens.
  *
  * Every colour a visitor reads is checked against the surface it sits on.
- * With automatic correction enabled, colours that are too weak are nudged
- * towards black or white (keeping their hue) until they pass WCAG AA.
- * Fill colours chosen by the user are never changed, only the text on them.
+ * Colours that are too weak are nudged towards black or white (keeping
+ * their hue) until they pass WCAG AA. Fill colours chosen by the user are
+ * never changed, only the text on them.
+ *
+ * Text outside calendar cards (event title, description, headings) uses the
+ * theme text colour. Accent text there ("page ink") is checked against a
+ * typical light or dark page here and against the real page background in
+ * calendar.js.
  *
  * @package BeariusCalendar
  */
@@ -20,6 +25,17 @@ if ( ! defined( 'BCAL_CONTRAST_TEXT' ) ) {
 }
 if ( ! defined( 'BCAL_CONTRAST_UI' ) ) {
 	define( 'BCAL_CONTRAST_UI', 1.4 );
+}
+// Accent text on the page gets a margin, real page colours vary a little.
+if ( ! defined( 'BCAL_CONTRAST_PAGE' ) ) {
+	define( 'BCAL_CONTRAST_PAGE', 5.0 );
+}
+// Typical page backgrounds used before the real one is measured.
+if ( ! defined( 'BCAL_PAGE_LIGHT' ) ) {
+	define( 'BCAL_PAGE_LIGHT', '#FFFFFF' );
+}
+if ( ! defined( 'BCAL_PAGE_DARK' ) ) {
+	define( 'BCAL_PAGE_DARK', '#181818' );
 }
 
 /**
@@ -238,10 +254,10 @@ function bcal_theme_palette() {
  *
  * @param array $c    { accent, surface, text, muted, border } as hex.
  * @param bool  $dark Dark mode (stronger tints).
- * @param bool  $auto Automatic contrast correction.
- * @return array Token name (without "--bcal-") => value, plus "_report".
+ * @param bool  $auto Contrast correction. Always on since 1.1.3, kept for add-ons.
+ * @return array Token name (without "--bcal-") => value, plus "_report" and "_accent_hex".
  */
-function bcal_mode_tokens( $c, $dark, $auto ) {
+function bcal_mode_tokens( $c, $dark, $auto = true ) {
 	$surface = bcal_normalize_hex( $c['surface'] );
 	$surface = $surface ? $surface : ( $dark ? '#141B26' : '#FFFFFF' );
 	$accent  = bcal_normalize_hex( $c['accent'] );
@@ -290,6 +306,7 @@ function bcal_mode_tokens( $c, $dark, $auto ) {
 		'tint'         => $tint,
 		'strong'       => $text,
 		'on-strong'    => $surface,
+		'_accent_hex'  => $accent,
 		'_report'      => array(
 			'text'   => array( round( bcal_contrast( $text, $surface ), 1 ), $text !== $raw['text'] ),
 			'muted'  => array( round( bcal_contrast( $muted, $surface ), 1 ), $muted !== $raw['muted'] ),
@@ -301,8 +318,8 @@ function bcal_mode_tokens( $c, $dark, $auto ) {
 
 /**
  * Tokens for the "inherit" mode: transparent surface, theme text colour.
- * The accent used as text is pulled towards the theme text colour, which
- * by definition reads well on the theme background.
+ * The accent used as text is the page ink, checked against the page
+ * background like any other text outside cards.
  *
  * @param string $accent_value CSS value of the accent (hex or theme variable).
  * @param string $accent_hex   Hex used for calculations.
@@ -311,9 +328,10 @@ function bcal_mode_tokens( $c, $dark, $auto ) {
 function bcal_inherit_tokens( $accent_value, $accent_hex ) {
 	$on_accent = bcal_contrast_color( $accent_hex );
 	return array(
+		'_accent_hex'  => bcal_normalize_hex( $accent_hex ),
 		'accent'       => $accent_value,
 		'on-accent'    => $on_accent,
-		'accent-ink'   => 'color-mix(in srgb, var(--bcal-accent) 72%, currentColor)',
+		'accent-ink'   => 'var(--bcal-page-ink)',
 		'accent-hover' => bcal_mix( $accent_hex, '#FFFFFF' === $on_accent ? '#000000' : '#FFFFFF', 0.14 ),
 		'accent-edge'  => 'var(--bcal-accent)',
 		'surface'      => 'transparent',
@@ -325,4 +343,140 @@ function bcal_inherit_tokens( $accent_value, $accent_hex ) {
 		'strong'       => 'var(--bcal-accent)',
 		'on-strong'    => $on_accent,
 	);
+}
+
+/**
+ * Accent as text on a page with the given background.
+ *
+ * @param string $accent_hex Accent.
+ * @param bool   $page_dark  Dark page.
+ * @return string
+ */
+function bcal_page_ink( $accent_hex, $page_dark ) {
+	$accent = bcal_normalize_hex( $accent_hex );
+	$accent = $accent ? $accent : '#2A45C4';
+	return bcal_ensure_contrast( $accent, $page_dark ? BCAL_PAGE_DARK : BCAL_PAGE_LIGHT, BCAL_CONTRAST_PAGE );
+}
+
+/**
+ * Selectors on <html> or <body> that mark the dark or the light version of
+ * a site. Covers common theme switches (data-theme, Bootstrap, Tailwind,
+ * Twenty Twenty-One, WP Dark Mode). Anything else is caught by calendar.js,
+ * which measures the real page background.
+ *
+ * @return array { dark: string[], light: string[] }
+ */
+function bcal_mode_markers() {
+	$markers = array(
+		'dark'  => array(
+			'html[data-theme="dark"]',
+			'body[data-theme="dark"]',
+			'html[data-bs-theme="dark"]',
+			'body[data-bs-theme="dark"]',
+			'html[data-color-scheme="dark"]',
+			'html[data-color-mode="dark"]',
+			'html[data-mode="dark"]',
+			'html.dark',
+			'body.dark',
+			'html.dark-mode',
+			'body.dark-mode',
+			'html.theme-dark',
+			'body.theme-dark',
+			'html.is-dark-theme',
+			'body.is-dark-theme',
+			'html.wp-dark-mode-active',
+			'html[data-wp-dark-mode-active]',
+		),
+		'light' => array(
+			'html[data-theme="light"]',
+			'body[data-theme="light"]',
+			'html[data-bs-theme="light"]',
+			'body[data-bs-theme="light"]',
+			'html[data-color-scheme="light"]',
+			'html[data-color-mode="light"]',
+			'html[data-mode="light"]',
+			'html.light',
+			'body.light',
+			'html.light-mode',
+			'body.light-mode',
+			'html.theme-light',
+			'body.theme-light',
+		),
+	);
+
+	/**
+	 * Filters the selectors that mark the dark and light version of the site.
+	 *
+	 * @param array $markers { dark: string[], light: string[] }
+	 */
+	$markers = apply_filters( 'bcal_mode_markers', $markers );
+
+	$out = array(
+		'dark'  => array(),
+		'light' => array(),
+	);
+	foreach ( array( 'dark', 'light' ) as $mode ) {
+		if ( empty( $markers[ $mode ] ) || ! is_array( $markers[ $mode ] ) ) {
+			continue;
+		}
+		foreach ( $markers[ $mode ] as $selector ) {
+			$selector = trim( (string) $selector );
+			// Plain selectors only: nothing that could end the rule or the style tag.
+			if ( '' !== $selector && ! preg_match( '/[{};<@\\\\]|\/\*/', $selector ) ) {
+				$out[ $mode ][] = $selector;
+			}
+		}
+		$out[ $mode ] = array_values( array_unique( $out[ $mode ] ) );
+	}
+	return $out;
+}
+
+/**
+ * Whether the theme switches to dark by the system setting alone, without
+ * a marker on <html>. Flavor Core does (no "data-theme" means "follow the
+ * system"). For other themes calendar.js checks the real background.
+ *
+ * @return bool
+ */
+function bcal_theme_follows_system() {
+	$follows = function_exists( 'fc_dark_mode_early_script' ) || 'flavor-core' === get_template();
+
+	/**
+	 * Filters whether the theme follows the system dark mode on its own.
+	 *
+	 * @param bool $follows Theme follows prefers-color-scheme.
+	 */
+	return (bool) apply_filters( 'bcal_theme_follows_system', $follows );
+}
+
+/**
+ * Whether the site is dark when no switch says otherwise. Read from the
+ * block theme styles or the classic custom background.
+ *
+ * @return bool
+ */
+function bcal_site_base_dark() {
+	$hex = '';
+	if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() && function_exists( 'wp_get_global_styles' ) ) {
+		$bg = wp_get_global_styles( array( 'color', 'background' ) );
+		if ( is_string( $bg ) && '' !== $bg ) {
+			if ( preg_match( '/^var:preset\|color\|([a-z0-9_-]+)$/i', $bg, $m ) || preg_match( '/var\(\s*--wp--preset--color--([a-z0-9_-]+)/i', $bg, $m ) ) {
+				$hex = bcal_theme_color_hex( $m[1] );
+			} else {
+				$hex = bcal_normalize_hex( $bg );
+			}
+		}
+	} elseif ( current_theme_supports( 'custom-background' ) ) {
+		$hex = bcal_normalize_hex( (string) get_background_color() );
+	}
+
+	$dark = '' !== $hex && '#FFFFFF' === bcal_extreme_for( $hex );
+
+	/**
+	 * Filters whether the site is dark by default.
+	 *
+	 * @param bool   $dark Site is dark without any switch.
+	 * @param string $hex  Background found in the theme settings, may be empty.
+	 */
+	return (bool) apply_filters( 'bcal_site_base_dark', $dark, $hex );
 }

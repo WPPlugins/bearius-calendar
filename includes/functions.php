@@ -83,6 +83,7 @@ function bcal_default_settings() {
 		'notice_langs'        => array(),
 		'notice_position'     => 'after_content',
 		'notice_only_ticket'  => 1,
+		'notice_lists'        => 'top',
 		// Advanced.
 		'schema'              => 1,
 		'rss_fields'          => 1,
@@ -423,7 +424,7 @@ function bcal_get_event( $post_id, $fresh = false ) {
 		'end_auto'       => false,
 		'all_day'        => (bool) $meta['all_day'],
 		'rrule'          => (string) $meta['rrule'],
-		'exdates'        => array_values( array_filter( array_map( 'trim', explode( ',', (string) $meta['exdates'] ) ) ) ),
+		'exdates'        => bcal_normalize_exdates( (string) $meta['exdates'] ),
 		'rdates'         => bcal_normalize_rdates( (string) $meta['rdates'], $meta['start'] ? substr( (string) $meta['start'], 11 ) : '00:00:00' ),
 		'exrule'         => (string) $meta['exrule'],
 		'ticket_url'     => (string) $meta['ticket_url'],
@@ -553,17 +554,6 @@ function bcal_first_term( $post_id, $taxonomy ) {
 }
 
 /**
- * Whether the current user may change the source ID of events. Imports
- * find their events by it, so a changed key could hand the updates of an
- * imported event to another post.
- *
- * @return bool
- */
-function bcal_can_edit_source_id() {
-	return current_user_can( 'manage_options' );
-}
-
-/**
  * Event status labels.
  *
  * @return array
@@ -634,6 +624,29 @@ function bcal_price_label( $price, $currency ) {
 
 	/* translators: 1: price, 2: currency symbol */
 	return sprintf( __( 'from %1$s %2$s', 'bearius-calendar' ), number_format_i18n( $number, $decimals ), bcal_currency_symbol( $currency ) );
+}
+
+/**
+ * Whether the current visitor may see an event shown by a shortcode, block
+ * or page builder widget.
+ *
+ * Shortcodes and blocks take any ID, so without this check a draft,
+ * scheduled or private event of another user could be shown in a post.
+ * Published events are shown to everyone; anything else only to users who
+ * can read it anyway (for example in a preview).
+ *
+ * @param int $post_id Event ID.
+ * @return bool
+ */
+function bcal_event_visible( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post || BCAL_PT !== $post->post_type ) {
+		return false;
+	}
+	if ( is_post_publicly_viewable( $post ) ) {
+		return true;
+	}
+	return current_user_can( 'read_post', $post->ID );
 }
 
 /**
@@ -906,6 +919,38 @@ function bcal_notice_html( $event, $place ) {
 	return '<div class="bcal-notice bcal-notice--' . esc_attr( $place ) . '">' . bcal_icon( 'info' ) . '<p>' . nl2br( esc_html( $text ) ) . '</p></div>';
 }
 
+/**
+ * Affiliate notice for an event list (list and tiles views). Shown once per
+ * list, and only when the list shows at least one ticket button.
+ *
+ * @param array  $cards Cards shown on the list.
+ * @param string $where "top" or "bottom", the place being rendered.
+ * @return string
+ */
+function bcal_list_notice_html( $cards, $where ) {
+	if ( (string) bcal_opt( 'notice_lists' ) !== $where ) {
+		return '';
+	}
+
+	$has_ticket = false;
+	foreach ( (array) $cards as $card ) {
+		if ( ! empty( $card['ticket_url'] ) && ( ! isset( $card['status'] ) || 'cancelled' !== $card['status'] ) ) {
+			$has_ticket = true;
+			break;
+		}
+	}
+	if ( ! $has_ticket ) {
+		return '';
+	}
+
+	$text = trim( bcal_notice_text() );
+	if ( '' === $text ) {
+		return '';
+	}
+
+	return '<div class="bcal-notice bcal-notice--list bcal-notice--list-' . esc_attr( $where ) . '">' . bcal_icon( 'info' ) . '<p>' . nl2br( esc_html( $text ) ) . '</p></div>';
+}
+
 /* ==========================================================================
    Templates, views, icons
    ========================================================================== */
@@ -1094,4 +1139,22 @@ function bcal_machine_image_url( $post_id, $size = 'large' ) {
 		$url      = $fallback ? (string) wp_get_attachment_image_url( $fallback, $size ) : '';
 	}
 	return (string) $url;
+}
+
+/**
+ * Whether another post type was converted to calendar events and handed over.
+ *
+ * True once the custom fields import has converted the entries of that
+ * post type and the old type gave up its addresses, so the theme or plugin
+ * that registered it can stop running its own event features. Converting
+ * back through the import history makes it false again.
+ *
+ * @param string $post_type Old post type, for example wydarzenie.
+ * @return bool
+ */
+function bcal_is_converted( $post_type ) {
+	$converted = get_option( 'bcal_cf_converted', array() );
+	$post_type = (string) $post_type;
+
+	return is_array( $converted ) && '' !== $post_type && ! empty( $converted[ $post_type ]['retire'] );
 }

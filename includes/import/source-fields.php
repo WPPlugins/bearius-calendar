@@ -1675,6 +1675,12 @@ class BCal_Import_Fields {
 			$args['query_var']           = false;
 			$args['publicly_queryable']  = false;
 			$args['exclude_from_search'] = true;
+			// Nothing is left in it, so it no longer needs a place in the
+			// admin menu next to the calendar either.
+			$args['show_ui']           = false;
+			$args['show_in_menu']      = false;
+			$args['show_in_nav_menus'] = false;
+			$args['show_in_admin_bar'] = false;
 		}
 		return $args;
 	}
@@ -1701,6 +1707,10 @@ class BCal_Import_Fields {
 				$args['rewrite']            = false;
 				$args['query_var']          = false;
 				$args['publicly_queryable'] = false;
+				$args['show_ui']            = false;
+				$args['show_in_menu']       = false;
+				$args['show_in_nav_menus']  = false;
+				$args['show_admin_column']  = false;
 				break;
 			}
 		}

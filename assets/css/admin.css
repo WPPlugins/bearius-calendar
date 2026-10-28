@@ -245,6 +245,7 @@
 	padding: 16px 20px; border-top: 1px solid var(--ba-line);
 }
 .bcal-field[hidden] { display: none; }
+.bcal-sec[hidden] { display: none; }
 .bcal-sec__panel > .bcal-field:first-child,
 .bcal-sec__panel > .bcal-field[hidden] + .bcal-field.is-first-visible { border-top: 0; }
 .bcal-field.is-first-visible { border-top: 0; }
@@ -359,10 +360,26 @@
 .bcal-mini-seg button .bcal-ai { width: 15px; height: 15px; }
 .bcal-mini-seg button.is-active { background: var(--ba-panel); color: var(--ba-ink); font-weight: 600; box-shadow: 0 1px 2px rgba(16, 24, 40, 0.14); }
 .bcal-mini-seg button[hidden] { display: none; }
-.bcal-preview__stage { padding: 16px; border-radius: 10px; background: #eceef2; transition: background-color 0.2s; }
-.bcal-preview__stage.is-dark { background: #080b10; }
-.bcal-preview__stage.is-theme { background: #fff; color: #23272e; box-shadow: inset 0 0 0 1px var(--ba-line); }
+/* The stage plays the role of the site: a light page or a dark page. */
+.bcal-preview__stage { padding: 16px; border-radius: 10px; background: #f3f4f6; color: #1d2327; box-shadow: inset 0 0 0 1px var(--ba-line); transition: background-color 0.2s, color 0.2s; }
+.bcal-preview__stage.is-dark { background: #141517; color: #e6e8eb; box-shadow: none; }
+.bcal-preview__page { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.bcal-admin .bcal-preview__page-title { margin: 0; padding: 0; font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: inherit; }
+.bcal-preview__page .bcal-s__meta { gap: 4px 14px; font-size: 0.8125rem; }
+.bcal-preview__page .bcal-s__content { font-size: 0.875rem; line-height: 1.55; }
+.bcal-preview__page .bcal-s__content p { margin: 0; }
 .bcal-preview__root { font-size: 14px; }
+/* Admin colour schemes and white label themes (such as Flavor Core) colour
+   every link in #wpbody-content. The preview keeps the calendar colours. */
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal a:not(.bcal-btn) { color: inherit; }
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal .bcal-switcher__item,
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal .bcal-chip,
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal .bcal-date { color: var(--bcal-ctx-text); }
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal .bcal-switcher__item.is-active { color: var(--bcal-on-strong); }
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal .bcal-chip.is-active,
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal .bcal-btn--primary { color: var(--bcal-on-accent); }
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal .bcal-btn--outline,
+#wpbody-content .wrap.bcal-admin .bcal-preview .bcal .bcal-s__content a { color: var(--bcal-ctx-ink); }
 .bcal-preview__root .bcal-toolbar { margin-bottom: 12px; }
 .bcal-preview__root .bcal-filters { margin-bottom: 14px; }
 .bcal-preview__root .bcal-switcher__item { min-height: 34px; padding: 0 12px; }

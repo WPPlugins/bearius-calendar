@@ -109,6 +109,11 @@ function bcal_register_content_types() {
 		} elseif ( in_array( $key, array( 'ticket_url', 'ticket_url_2', 'online_url', 'source_url' ), true ) ) {
 			// Not sanitize_text_field: it strips %XX sequences and breaks affiliate links.
 			$sanitize = 'esc_url_raw';
+		} elseif ( 'exdates' === $key ) {
+			// Date lists keep their strict format also when saved through REST.
+			$sanitize = 'bcal_sanitize_exdates_meta';
+		} elseif ( 'rdates' === $key ) {
+			$sanitize = 'bcal_sanitize_rdates_meta';
 		} else {
 			$sanitize = 'sanitize_text_field';
 		}
@@ -122,9 +127,6 @@ function bcal_register_content_types() {
 				'show_in_rest'      => true,
 				'sanitize_callback' => $sanitize,
 				'auth_callback'     => function ( $allowed, $meta_key, $post_id ) {
-					if ( '_bcal_source_id' === $meta_key && ! bcal_can_edit_source_id() ) {
-						return false;
-					}
 					return current_user_can( 'edit_post', $post_id );
 				},
 			)

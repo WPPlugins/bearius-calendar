@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Bearius Calendar plugin (GPL-2.0-or-later).
 msgid ""
 msgstr ""
-"Project-Id-Version: bearius-calendar 1.1.0\n"
+"Project-Id-Version: bearius-calendar 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bearius-calendar/\n"
-"POT-Creation-Date: 2026-10-15 16:00+0000\n"
-"PO-Revision-Date: 2026-10-15 18:00+0000\n"
+"POT-Creation-Date: 2026-10-27 12:00+0000\n"
+"PO-Revision-Date: 2026-10-27 12:00+0000\n"
 "Last-Translator: Bearius\n"
 "Language: pl\n"
 "Language-Team: Bearius\n"
@@ -26,9 +26,6 @@ msgstr "Link „Wyznacz trasę”"
 
 msgid "\"Share\" button"
 msgstr "Przycisk „Udostępnij”"
-
-msgid "\"Theme\" makes the calendar transparent and uses the theme text colour."
-msgstr "„Motyw” sprawia, że kalendarz jest przezroczysty i używa koloru tekstu z motywu."
 
 msgid "%1$s (%2$s)"
 msgstr "%1$s (%2$s)"
@@ -151,11 +148,19 @@ msgstr "Krótka informacja dla odwiedzających, że linki do biletów mogą przy
 msgid "A small link that helps others find the plugin. It is marked nofollow, so it passes no ranking signals. If several Bearius plugins have this switched on, the link still appears only once."
 msgstr "Mały link, który pomaga innym znaleźć wtyczkę. Ma atrybut nofollow, więc nie przekazuje sygnałów rankingowych. Nawet gdy kilka wtyczek Bearius ma go włączonego, pojawia się tylko raz."
 
+#: includes/admin/settings.php
+msgid "Above the list"
+msgstr "Nad listą"
+
 msgid "Accent"
 msgstr "Akcent"
 
 msgid "Accent from"
 msgstr "Akcent z"
+
+#: includes/admin/admin.php
+msgid "Accent text on the page"
+msgstr "Akcent jako tekst na stronie"
 
 msgid "Accent used as text"
 msgstr "Akcent jako tekst"
@@ -293,6 +298,10 @@ msgstr "Tytuł archiwum"
 msgid "Automatic"
 msgstr "Automatyczny"
 
+#: includes/admin/settings.php
+msgid "Automatic follows the light or dark version of the site: the theme switch, the system setting or the real page background. Light and Dark use one colour set everywhere. Theme makes the calendar transparent and uses the theme colours."
+msgstr "Automatyczny dopasowuje się do jasnej lub ciemnej wersji strony: przełącznika w motywie, ustawienia systemu albo faktycznego tła strony. Jasny i Ciemny używają wszędzie jednego zestawu kolorów. Motyw sprawia, że kalendarz jest przezroczysty i używa kolorów motywu."
+
 msgid "Background"
 msgstr "Tło"
 
@@ -307,6 +316,10 @@ msgstr "Link do Bearius"
 
 msgid "Below the description"
 msgstr "Pod opisem"
+
+#: includes/admin/settings.php
+msgid "Below the list"
+msgstr "Pod listą"
 
 msgid "Both"
 msgstr "W obu miejscach"
@@ -368,6 +381,14 @@ msgstr "Canonical do oryginału"
 msgid "Caption with the source"
 msgstr "Podpis ze źródłem"
 
+#: includes/admin/settings.php
+msgid "Cards, tiles, month cells and the ticket panel in dark mode."
+msgstr "Karty, kafelki, dni w widoku miesiąca i panel biletów w trybie ciemnym."
+
+#: includes/admin/settings.php
+msgid "Cards, tiles, month cells and the ticket panel."
+msgstr "Karty, kafelki, dni w widoku miesiąca i panel biletów."
+
 msgid "Categories"
 msgstr "Kategorie"
 
@@ -416,9 +437,6 @@ msgstr "Sprawdzono %s temu"
 
 msgid "Checked: no new or changed events."
 msgstr "Sprawdzono: brak nowych i zmienionych wydarzeń."
-
-msgid "Checks every colour against its background and darkens or lightens text that would be hard to read (WCAG AA). Your fill colours stay as they are."
-msgstr "Sprawdza każdy kolor na tle, na którym się pojawia, i przyciemnia albo rozjaśnia tekst, który byłby trudny do przeczytania (WCAG AA). Kolory wypełnień zostają bez zmian."
 
 msgid "Choose image"
 msgstr "Wybierz zdjęcie"
@@ -536,8 +554,13 @@ msgstr "Osiągnięto dzienny limit zdjęć, reszta poczeka do jutra"
 msgid "Dark"
 msgstr "Ciemny"
 
-msgid "Dark mode"
-msgstr "Tryb ciemny"
+#: includes/admin/settings.php
+msgid "Dark colours"
+msgstr "Kolory ciemne"
+
+#: includes/admin/settings.php
+msgid "Dark page"
+msgstr "Ciemna strona"
 
 msgid "Data output"
 msgstr "Dane dla innych serwisów"
@@ -905,6 +928,10 @@ msgstr "Mapy Google"
 msgid "Graphite"
 msgstr "Grafit"
 
+#: includes/admin/settings.php
+msgid "Hidden"
+msgstr "Ukryta"
+
 msgid "Hide the notice on events without a ticket link."
 msgstr "Ukryj notkę przy wydarzeniach bez linku do biletów."
 
@@ -922,6 +949,10 @@ msgstr "Pomiń"
 
 msgid "Ignore this category"
 msgstr "Pomijaj tę kategorię"
+
+#: includes/admin/settings.php
+msgid "Ignored when the accent comes from the theme palette."
+msgstr "Pomijany, gdy akcent pochodzi z palety motywu."
 
 msgid "Image"
 msgstr "Zdjęcie"
@@ -1013,9 +1044,6 @@ msgstr "Zachowuj zdjęcia w opisach"
 msgid "Keep lists out of page cache"
 msgstr "Listy poza cache strony"
 
-msgid "Keep text readable"
-msgstr "Pilnuj czytelności tekstu"
-
 msgid "Keep the addresses of The Events Calendar"
 msgstr "Zachowaj adresy z The Events Calendar"
 
@@ -1067,8 +1095,13 @@ msgstr "Zostaw puste, aby użyć tej samej bazy co archiwum."
 msgid "Light"
 msgstr "Jasny"
 
-msgid "Light mode"
-msgstr "Tryb jasny"
+#: includes/admin/settings.php
+msgid "Light colours"
+msgstr "Kolory jasne"
+
+#: includes/admin/settings.php
+msgid "Light page"
+msgstr "Jasna strona"
 
 msgid "Limits for downloading images. Images already in your library are always reused."
 msgstr "Limity pobierania zdjęć. Zdjęcia, które są już w bibliotece, zawsze są używane ponownie."
@@ -1081,6 +1114,10 @@ msgstr "Link"
 
 msgid "Link copied"
 msgstr "Skopiowano link"
+
+#: includes/admin/settings.php
+msgid "Link in the description"
+msgstr "Link w opisie"
 
 msgid "Link to all events"
 msgstr "Link do wszystkich wydarzeń"
@@ -1250,11 +1287,19 @@ msgstr "Na komputerach i szerokich ekranach."
 msgid "On days"
 msgstr "W dni"
 
+#: includes/admin/settings.php
+msgid "On event lists"
+msgstr "Na listach wydarzeń"
+
 msgid "Once a day"
 msgstr "Raz dziennie"
 
 msgid "Once a week"
 msgstr "Raz w tygodniu"
+
+#: includes/admin/settings.php
+msgid "Once per list in the list and tiles views, only when the list has ticket buttons."
+msgstr "Raz na listę w widokach Lista i Kafelki, tylko gdy na liście są przyciski z biletami."
 
 msgid "One host per line, e.g. a CDN or offload bucket. Images from these hosts are matched to files already in the library instead of being downloaded again."
 msgstr "Jeden host w linii, np. CDN albo bucket offloadu. Zdjęcia z tych hostów są dopasowywane do plików, które już są w bibliotece, zamiast pobierać je ponownie."
@@ -1440,9 +1485,6 @@ msgstr "Malina"
 
 msgid "Read more"
 msgstr "Czytaj więcej"
-
-msgid "Readability"
-msgstr "Czytelność"
 
 msgid "Reading the calendar"
 msgstr "Odczyt kalendarza"
@@ -1778,6 +1820,14 @@ msgstr "Tekst dla nowego języka"
 
 msgid "Text on buttons"
 msgstr "Tekst na przyciskach"
+
+#: includes/admin/settings.php
+msgid "Text on the page uses the theme colours."
+msgstr "Tekst na stronie ma kolory motywu."
+
+#: includes/admin/settings.php
+msgid "Text outside the calendar cards, such as the event title, description and headings, always uses the theme text colour. Every colour is checked against its background and corrected when it would be hard to read (WCAG AA)."
+msgstr "Tekst poza kartami kalendarza, np. tytuł wydarzenia, opis i nagłówki, zawsze ma kolor tekstu motywu. Każdy kolor jest sprawdzany względem swojego tła i poprawiany, gdy byłby słabo czytelny (WCAG AA)."
 
 msgid "Text per language"
 msgstr "Tekst dla każdego języka"

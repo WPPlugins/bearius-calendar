@@ -346,7 +346,10 @@ function bcal_render_view_block( $view, $state, $query, $atts, $per_page, $enabl
 	if ( $state['day'] && empty( $state['no_period'] ) ) {
 		$html .= '<p class="bcal-daynote">' . esc_html( bcal_ucfirst( bcal_date( 'l, j F Y', $state['day'] . ' 12:00:00' ) ) ) . ' <a href="' . esc_url( bcal_state_url( $state, array( 'bcal_day' => null ) ) ) . '">' . esc_html__( 'Show all dates', 'bearius-calendar' ) . '</a></p>';
 	}
+	$cards = isset( $data['cards'] ) ? $data['cards'] : array();
+	$html .= bcal_list_notice_html( $cards, 'top' );
 	$html .= bcal_get_template_html( $def['template'], $data );
+	$html .= bcal_list_notice_html( $cards, 'bottom' );
 	if ( empty( $state['no_period'] ) && ! empty( $data['pages'] ) && $data['pages'] > 1 ) {
 		$html .= bcal_pagination_html( $state, (int) $data['pages'] );
 	}
@@ -783,22 +786,6 @@ function bcal_dates_html( $data ) {
 }
 
 /**
- * Whether the current visitor may see an event. Shortcodes and blocks take
- * any event ID, so drafts, private and scheduled events are shown only to
- * those who can read them anyway (their authors, editors).
- *
- * @param int $post_id Event ID.
- * @return bool
- */
-function bcal_can_view_event( $post_id ) {
-	$post = get_post( $post_id );
-	if ( ! $post || BCAL_PT !== $post->post_type ) {
-		return false;
-	}
-	return is_post_publicly_viewable( $post ) || current_user_can( 'read_post', $post->ID );
-}
-
-/**
  * Renders a single event with the chosen layout.
  *
  * @param int    $post_id Event ID.
@@ -809,7 +796,7 @@ function bcal_render_single( $post_id = 0, $layout = '' ) {
 	static $rendering = array();
 
 	$post_id = $post_id ? (int) $post_id : (int) get_the_ID();
-	if ( ! $post_id || isset( $rendering[ $post_id ] ) || ! bcal_can_view_event( $post_id ) ) {
+	if ( ! $post_id || BCAL_PT !== get_post_type( $post_id ) || isset( $rendering[ $post_id ] ) || ! bcal_event_visible( $post_id ) ) {
 		return '';
 	}
 	$rendering[ $post_id ] = true;

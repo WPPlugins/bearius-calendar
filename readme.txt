@@ -4,7 +4,7 @@ Tags: events, event calendar, calendar, recurring events, ics
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -173,6 +173,39 @@ Only if you turn it on. The "Powered by Bearius" link is off by default.
 
 == Changelog ==
 
+= 1.2.0 =
+Brings together everything since 1.1.0:
+* New: import from custom fields (ACF, Meta Box, Pods, JetEngine and others) and regular posts, with field mapping, examples from your posts, URL bases kept, redirects and Undo (1.1.0).
+* New: after a conversion the old post type and its taxonomies leave the admin menu, and bcal_is_converted() tells themes and plugins about it (1.1.1).
+* New: the affiliate notice can also appear on event lists with ticket buttons (1.1.4).
+* Improved: the Automatic colour mode follows the light or dark version of the site, and text outside the calendar cards uses the theme text colour (1.1.3, 1.1.6).
+* Security: stricter handling of imported names, unpublished events in shortcodes, blocks and widgets, and dates saved through the REST API (1.1.2, 1.1.5).
+* New: screenshots of the main screens on the plugin page.
+
+= 1.1.6 =
+* Fixed: category chips and the month arrows keep the calendar text colour. Since 1.1.3 they could take the theme text colour and become hard to read on a dark calendar background.
+* Improved: days of the neighbouring months in the month view are faded less, so they stay readable.
+
+= 1.1.5 =
+* Security: skipped and extra dates of an event keep a strict date format also when they are saved through the REST API, and the event editor escapes quotes in values it builds. A user who may edit events could otherwise store a value that ran script in the editor of another user.
+
+= 1.1.4 =
+* New: the affiliate notice also appears on event lists (list and tiles views) that show ticket buttons - once per list, above or below it. Settings > Affiliate notice > On event lists.
+
+= 1.1.3 =
+* Improved: the Automatic colour mode follows the light or dark version of the site, not only the system setting. Known theme switches (data-theme, Bootstrap, Tailwind, Twenty Twenty-One, WP Dark Mode, Flavor Core) work without delay, and the real page background is checked for any other theme or a dark section on a light page.
+* Improved: text outside the calendar cards (event title, description, headings, upcoming list) uses the theme text colour, so it stays readable whatever colours the cards have. Accent text there is checked against the page background.
+* Improved: the colour mode is now the first setting, followed by the accent and separate light and dark colour sets that show only when the mode uses them.
+* Changed: contrast correction is always on.
+
+= 1.1.2 =
+* Security: names from imported calendars (titles, venues, organizers, addresses) are decoded before tags are removed, so encoded HTML in a feed can no longer turn into markup.
+* Security: the [bearius_event] and [bearius_event_part] shortcodes, the event blocks and the page builder widgets show only published events. Drafts, scheduled and private events appear only to users who may read them.
+
+= 1.1.1 =
+* Improved: after a conversion from custom fields, the old post type and its taxonomies also leave the admin menu, so no empty duplicate menu stays next to the calendar.
+* New: bcal_is_converted() tells themes and plugins that their own event post type was converted and handed over to the calendar.
+
 = 1.1.0 =
 * New: import from custom fields (ACF, Meta Box, Pods, JetEngine and others) with field mapping, examples from your posts, URL bases kept and Undo.
 * New: regular posts can be converted too, with redirects from their old addresses.
@@ -180,12 +213,6 @@ Only if you turn it on. The "Powered by Bearius" link is off by default.
 * New: translations into Polish, German, Spanish and French included.
 * Security: addresses of imported calendars, event pages and images are checked on every redirect; local, private, link-local and reserved networks are refused.
 * Security: password protected events no longer show their text in lists, structured data or calendar files.
-* Security: titles, names and addresses taken from calendars and event pages can no longer carry HTML hidden in encoded characters.
-* Security: IPv6 addresses that point to a local network are refused, and imports connect to exactly the address that was checked.
-* Security: the event shortcodes and blocks show drafts, private and scheduled events only to users who can read them.
-* Security: only administrators can change the source ID that imports use to recognise events.
-* Improved: the calendar feed for apps is cached for 15 minutes and refreshed as soon as events change.
-* Improved: the folder for import work files gets a random name.
 * Improved: import summaries count each venue, organizer and category once.
 * Improved: when several imports are undone, the newest goes first.
 * Improved: lists show at most 200 events per page.

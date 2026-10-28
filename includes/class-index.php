@@ -34,13 +34,6 @@ class BCal_Index {
 	private static $paused = false;
 
 	/**
-	 * True when events changed and the cached calendar feed must go.
-	 *
-	 * @var bool
-	 */
-	private static $feed_dirty = false;
-
-	/**
 	 * Stops queueing syncs (imports sync their events themselves).
 	 */
 	public static function pause() {
@@ -271,19 +264,6 @@ class BCal_Index {
 	 */
 	public static function touch() {
 		wp_cache_set( 'last_changed', microtime(), 'bcal' );
-		// The cached calendar feed is dropped once, at the end of the request.
-		if ( ! self::$feed_dirty ) {
-			self::$feed_dirty = true;
-			add_action( 'shutdown', array( __CLASS__, 'drop_feed_cache' ), 20 );
-		}
-	}
-
-	/**
-	 * Drops the cached calendar feed after events changed.
-	 */
-	public static function drop_feed_cache() {
-		self::$feed_dirty = false;
-		delete_transient( 'bcal_ics_feed' );
 	}
 
 	/**

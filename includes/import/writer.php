@@ -18,19 +18,16 @@ class BCal_Import_Writer {
 	/**
 	 * Cleans a name from a feed.
 	 *
+	 * Entities are decoded before tags are removed. The other way round,
+	 * "&lt;img onerror=...&gt;" would pass the tag filter as plain text and
+	 * turn into a real tag only after decoding.
+	 *
 	 * @param string $name Name.
 	 * @param int    $max  Maximum length.
 	 * @return string
 	 */
 	public static function clean_name( $name, $max = 190 ) {
-		// Entities are decoded first and tags removed after, so "&lt;img&gt;"
-		// in a feed cannot turn into a real tag. A lone "<" (as in "<3") stays
-		// as text, encoded, instead of cutting off the rest of the name.
-		$name = html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' );
-		if ( false !== strpos( $name, '<' ) ) {
-			$name = wp_pre_kses_less_than( $name );
-		}
-		$name = wp_strip_all_tags( $name );
+		$name = wp_strip_all_tags( html_entity_decode( (string) $name, ENT_QUOTES, 'UTF-8' ) );
 		$name = trim( preg_replace( '/\s+/u', ' ', $name ) );
 		if ( function_exists( 'mb_substr' ) && mb_strlen( $name ) > $max ) {
 			$name = trim( mb_substr( $name, 0, $max ) );
@@ -558,7 +555,7 @@ class BCal_Import_Writer {
 	 * @return array { price, currency }
 	 */
 	public static function price( $text ) {
-		$text = trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' ) );
+		$text = trim( wp_strip_all_tags( html_entity_decode( (string) $text, ENT_QUOTES, 'UTF-8' ) ) );
 		$out  = array(
 			'price'    => '',
 			'currency' => '',

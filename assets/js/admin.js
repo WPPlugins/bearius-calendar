@@ -73,10 +73,14 @@
 		};
 	}
 
+	// HTML escape for text and attribute values (quotes included).
 	function esc( text ) {
-		var div = document.createElement( 'div' );
-		div.textContent = null === text || undefined === text ? '' : String( text );
-		return div.innerHTML;
+		return ( null === text || undefined === text ? '' : String( text ) )
+			.replace( /&/g, '&amp;' )
+			.replace( /</g, '&lt;' )
+			.replace( />/g, '&gt;' )
+			.replace( /"/g, '&quot;' )
+			.replace( /'/g, '&#39;' );
 	}
 
 	var ICONS = {
@@ -211,7 +215,7 @@
 		return {
 			accent: accent,
 			'on-accent': onAccent,
-			'accent-ink': 'color-mix(in srgb, var(--bcal-accent) 72%, currentColor)',
+			'accent-ink': 'var(--bcal-page-ink)',
 			'accent-hover': C.mix( accent, '#FFFFFF' === onAccent ? '#000000' : '#FFFFFF', 0.14 ),
 			'accent-edge': 'var(--bcal-accent)',
 			surface: 'transparent',
@@ -296,6 +300,11 @@
 						first = false;
 					}
 				} );
+				// A section with no visible rows is hidden as a whole.
+				var section = panel.closest( '.bcal-sec' );
+				if ( section ) {
+					section.hidden = first;
+				}
 			} );
 		}
 		form.addEventListener( 'change', applyConditions );
@@ -407,6 +416,27 @@
 		var modeButtons = preview ? $$( '[data-bcal-preview-mode]', preview ) : [];
 		var checks = preview ? $( '[data-bcal-checks]', preview ) : null;
 		var previewMode = 'light';
+		// The preview stage stands in for the site: a light or a dark page.
+		var PAGE = {
+			light: { bg: '#F3F4F6', text: '#1D2327', assumed: '#FFFFFF' },
+			dark: { bg: '#141517', text: '#E6E8EB', assumed: '#181818' }
+		};
+
+		// Accent text on the page, the same way the site does it: checked
+		// against a typical page first, then against the real background.
+		function pageInk( accent, page ) {
+			var ink = C.ensure( accent, page.assumed, 5 );
+			if ( C.contrast( ink, page.bg ) >= 4.5 ) {
+				return ink;
+			}
+			for ( var step = 1; step <= 20; step++ ) {
+				var candidate = C.mix( ink, page.text, step / 20 );
+				if ( C.contrast( candidate, page.bg ) >= 4.5 ) {
+					return candidate;
+				}
+			}
+			return C.ensure( page.text, page.bg, 4.5 );
+		}
 
 		function colors( prefix ) {
 			return {
@@ -445,7 +475,7 @@
 		}
 
 		function refresh() {
-			var auto = '1' === valueOf( 'auto_contrast' );
+			var auto = true;
 			var mode = valueOf( 'color_mode' ) || 'auto';
 			var accent = accentHex();
 			var light = modeTokens( { accent: accent, surface: valueOf( 'surface' ), text: valueOf( 'text' ), muted: valueOf( 'muted' ), border: valueOf( 'border' ) }, false, auto );
@@ -477,40 +507,45 @@
 				return;
 			}
 
-			// Which preview modes make sense for the chosen colour mode.
-			var available = 'auto' === mode ? [ 'light', 'dark' ] : ( 'inherit' === mode ? [] : [ mode ] );
+			// The preview always offers a light and a dark page. The calendar
+			// colours on it depend on the colour mode.
 			modeButtons.forEach( function ( btn ) {
-				btn.hidden = available.indexOf( btn.getAttribute( 'data-bcal-preview-mode' ) ) < 0 || available.length < 2;
+				var active = btn.getAttribute( 'data-bcal-preview-mode' ) === previewMode;
+				btn.hidden = false;
+				btn.classList.toggle( 'is-active', active );
+				btn.setAttribute( 'aria-pressed', active ? 'true' : 'false' );
 			} );
-			var current = 'inherit' === mode ? 'inherit' : ( available.indexOf( previewMode ) >= 0 ? previewMode : available[ 0 ] );
-			modeButtons.forEach( function ( btn ) {
-				btn.classList.toggle( 'is-active', btn.getAttribute( 'data-bcal-preview-mode' ) === current );
-			} );
+			var page = PAGE[ previewMode ] || PAGE.light;
+			var set = 'inherit' === mode ? 'inherit' : ( 'auto' === mode ? previewMode : mode );
+			var tokens = 'inherit' === set ? inheritTokens( accent ) : ( 'dark' === set ? dark : light );
+			var inkBase = 'dark' === set ? dark.accent : accent;
+			var ink = pageInk( inkBase, page );
 
-			var tokens = 'inherit' === current ? inheritTokens( accent ) : ( 'dark' === current ? dark : light );
 			Object.keys( tokens ).forEach( function ( key ) {
 				if ( '_' !== key.charAt( 0 ) ) {
 					root.style.setProperty( '--bcal-' + key, tokens[ key ] );
 				}
 			} );
+			root.style.setProperty( '--bcal-page-ink', ink );
 			var radius = parseInt( valueOf( 'radius' ) || '12', 10 );
 			root.style.setProperty( '--bcal-radius', radius + 'px' );
 			root.style.setProperty( '--bcal-radius-sm', Math.max( 0, radius - 4 ) + 'px' );
-			root.style.colorScheme = 'dark' === current ? 'dark' : 'light';
-			stage.classList.toggle( 'is-dark', 'dark' === current );
-			stage.classList.toggle( 'is-theme', 'inherit' === current );
+			root.style.colorScheme = 'inherit' === set ? '' : ( 'dark' === set ? 'dark' : 'light' );
+			stage.classList.toggle( 'is-dark', 'dark' === previewMode );
 
 			if ( checks ) {
-				if ( ! tokens._report ) {
-					checks.innerHTML = '';
-					return;
+				var rows = [];
+				if ( tokens._report ) {
+					rows.push(
+						[ i18n.checkText, tokens._report.text ],
+						[ i18n.checkMuted, tokens._report.muted ],
+						[ i18n.checkAccent, tokens._report.accent ],
+						[ i18n.checkButton, tokens._report.button ]
+					);
+				} else {
+					rows.push( [ i18n.checkButton, [ C.contrast( C.onFill( accent ), accent ), false ] ] );
 				}
-				var rows = [
-					[ i18n.checkText, tokens._report.text ],
-					[ i18n.checkMuted, tokens._report.muted ],
-					[ i18n.checkAccent, tokens._report.accent ],
-					[ i18n.checkButton, tokens._report.button ]
-				];
+				rows.push( [ i18n.checkPage, [ C.contrast( ink, page.bg ), ink !== C.norm( inkBase ) ] ] );
 				checks.innerHTML = rows.map( function ( row ) {
 					var ratio = row[ 1 ][ 0 ];
 					var state = row[ 1 ][ 1 ] ? 'is-fixed' : ( ratio >= 4.5 ? 'is-ok' : 'is-low' );

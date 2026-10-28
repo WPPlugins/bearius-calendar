@@ -498,6 +498,56 @@ function bcal_rrule_walk( DateTimeImmutable $first, $p, DateTimeImmutable $limit
 }
 
 /**
+ * Normalizes a list of skipped dates: only valid "Y-m-d" values, sorted
+ * and unique. Anything else (also from REST or old data) is dropped.
+ *
+ * @param array|string $dates Dates.
+ * @return array
+ */
+function bcal_normalize_exdates( $dates ) {
+	$items = is_array( $dates ) ? $dates : preg_split( '/[\s,]+/', (string) $dates );
+	$out   = array();
+	foreach ( (array) $items as $item ) {
+		$item = trim( (string) $item );
+		if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $item ) ) {
+			$out[] = $item;
+		}
+	}
+	$out = array_values( array_unique( $out ) );
+	sort( $out );
+	return $out;
+}
+
+/**
+ * Sanitizes the stored list of skipped dates (meta, REST): only "Y-m-d"
+ * values survive.
+ *
+ * @param mixed $value Raw value.
+ * @return string Comma separated dates.
+ */
+function bcal_sanitize_exdates_meta( $value ) {
+	return implode( ',', bcal_normalize_exdates( is_scalar( $value ) ? (string) $value : '' ) );
+}
+
+/**
+ * Sanitizes the stored list of extra dates (meta, REST): only "Y-m-d" and
+ * "Y-m-d H:i(:s)" values survive, the format is kept.
+ *
+ * @param mixed $value Raw value.
+ * @return string Comma separated dates.
+ */
+function bcal_sanitize_rdates_meta( $value ) {
+	$out = array();
+	foreach ( explode( ',', is_scalar( $value ) ? (string) $value : '' ) as $item ) {
+		$item = trim( $item );
+		if ( preg_match( '/^\d{4}-\d{2}-\d{2}( \d{2}:\d{2}(:\d{2})?)?$/', $item ) ) {
+			$out[] = $item;
+		}
+	}
+	return implode( ',', array_values( array_unique( $out ) ) );
+}
+
+/**
  * Normalizes a list of extra dates to local "Y-m-d H:i:s" values.
  * A date without time gets the time of the first occurrence.
  *

@@ -133,6 +133,7 @@ add_action(
 					'checkMuted'  => __( 'Secondary text', 'bearius-calendar' ),
 					'checkAccent' => __( 'Accent used as text', 'bearius-calendar' ),
 					'checkButton' => __( 'Text on buttons', 'bearius-calendar' ),
+					'checkPage'   => __( 'Accent text on the page', 'bearius-calendar' ),
 					/* translators: 1: time, 2: duration such as "45 min" */
 					'autoEnd'     => __( 'Ends automatically at %1$s (%2$s)', 'bearius-calendar' ),
 					/* translators: %s: duration such as "45 min" */

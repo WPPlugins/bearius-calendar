@@ -551,23 +551,13 @@ class BCal_Import {
 	 * @return bool
 	 */
 	public static function public_url( $url ) {
-		return null !== self::public_ips( $url );
-	}
-
-	/**
-	 * Addresses a public URL resolves to, all of them checked.
-	 *
-	 * @param string $url Address.
-	 * @return array|null IP addresses, or null when the address is not allowed.
-	 */
-	private static function public_ips( $url ) {
 		$url = (string) $url;
 		if ( ! preg_match( '#^https?://#i', $url ) || ! wp_http_validate_url( $url ) ) {
-			return null;
+			return false;
 		}
 		$host = strtolower( trim( (string) wp_parse_url( $url, PHP_URL_HOST ), '[]' ) );
 		if ( '' === $host ) {
-			return null;
+			return false;
 		}
 
 		if ( filter_var( $host, FILTER_VALIDATE_IP ) ) {
@@ -585,11 +575,16 @@ class BCal_Import {
 			}
 		}
 		if ( ! $ips ) {
-			return null;
+			return false;
 		}
 
 		foreach ( $ips as $ip ) {
-			if ( ! self::public_ip( $ip ) ) {
+			$public = (bool) filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
+			// Shared address space (100.64.0.0/10), not covered by the flags above.
+			if ( $public && preg_match( '/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./', $ip ) ) {
+				$public = false;
+			}
+			if ( ! $public ) {
 				/**
 				 * Allows imports from local or private addresses, for example
 				 * a calendar server in the company network.
@@ -597,82 +592,10 @@ class BCal_Import {
 				 * @param bool   $allow Whether to allow the address.
 				 * @param string $url   Address.
 				 */
-				return apply_filters( 'bcal_allow_private_url', false, $url ) ? $ips : null;
+				return (bool) apply_filters( 'bcal_allow_private_url', false, $url );
 			}
 		}
-		return $ips;
-	}
-
-	/**
-	 * Whether one IP address is public.
-	 *
-	 * IPv6 addresses that carry an IPv4 address (IPv4-mapped ::ffff:0:0/96,
-	 * IPv4-compatible ::/96 and NAT64 64:ff9b::/96) are checked as that IPv4
-	 * address: PHP treats "::ffff:127.0.0.1" as public, but a connection to
-	 * it ends up on the local machine.
-	 *
-	 * @param string $ip IP address.
-	 * @return bool
-	 */
-	public static function public_ip( $ip ) {
-		$ip  = (string) $ip;
-		$bin = filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ? inet_pton( $ip ) : false;
-		if ( is_string( $bin ) && 16 === strlen( $bin ) ) {
-			$prefix = substr( $bin, 0, 12 );
-			if ( str_repeat( "\0", 10 ) . "\xff\xff" === $prefix || str_repeat( "\0", 12 ) === $prefix || "\x00\x64\xff\x9b" . str_repeat( "\0", 8 ) === $prefix ) {
-				$v4 = inet_ntop( substr( $bin, 12 ) );
-				if ( false === $v4 ) {
-					return false;
-				}
-				$ip = $v4;
-			}
-		}
-
-		if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE ) ) {
-			return false;
-		}
-		// Shared address space (100.64.0.0/10), not covered by the flags above.
-		return ! preg_match( '/^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./', $ip );
-	}
-
-	/**
-	 * Makes cURL connect to an address that was checked, so a host cannot
-	 * answer with a public address for the check and a local one for the
-	 * connection (DNS rebinding). Other HTTP transports resolve on their own.
-	 *
-	 * @param string $url Address.
-	 * @param array  $ips Checked addresses.
-	 * @return callable|null Hook to remove after the request.
-	 */
-	private static function pin_address( $url, $ips ) {
-		$host = strtolower( trim( (string) wp_parse_url( $url, PHP_URL_HOST ), '[]' ) );
-		if ( '' === $host || filter_var( $host, FILTER_VALIDATE_IP ) || ! defined( 'CURLOPT_RESOLVE' ) ) {
-			return null;
-		}
-		$ip = '';
-		foreach ( $ips as $candidate ) {
-			if ( filter_var( $candidate, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
-				$ip = $candidate;
-				break;
-			}
-		}
-		if ( '' === $ip ) {
-			// Without brackets: understood by old and new versions of libcurl.
-			$ip = (string) $ips[0];
-		}
-		$port = (int) wp_parse_url( $url, PHP_URL_PORT );
-		if ( ! $port ) {
-			$port = 0 === stripos( $url, 'https://' ) ? 443 : 80;
-		}
-		$entry = $host . ':' . $port . ':' . $ip;
-
-		$hook = static function ( $handle, $args, $request_url ) use ( $url, $entry ) {
-			if ( (string) $request_url === $url ) {
-				curl_setopt( $handle, CURLOPT_RESOLVE, array( $entry ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.curl_curl_setopt -- Pins the checked address on the handle WordPress created.
-			}
-		};
-		add_action( 'http_api_curl', $hook, 10, 3 );
-		return $hook;
+		return true;
 	}
 
 	/**
@@ -689,15 +612,10 @@ class BCal_Import {
 		$url                 = (string) $url;
 
 		for ( $hop = 0; $hop <= $hops; $hop++ ) {
-			$ips = self::public_ips( $url );
-			if ( null === $ips ) {
+			if ( ! self::public_url( $url ) ) {
 				return new WP_Error( 'bcal_unsafe_url', __( 'This address is not allowed (for example a local network).', 'bearius-calendar' ) );
 			}
-			$pin      = self::pin_address( $url, $ips );
 			$response = wp_safe_remote_get( $url, $args );
-			if ( $pin ) {
-				remove_action( 'http_api_curl', $pin, 10 );
-			}
 			if ( is_wp_error( $response ) ) {
 				return $response;
 			}
@@ -1067,10 +985,6 @@ class BCal_Import {
 	/**
 	 * Private working directory for downloaded and parsed files.
 	 *
-	 * The folder has a random name: .htaccess protects it on Apache, but
-	 * servers that deliver files without Apache (nginx) ignore it, and a name
-	 * nobody knows cannot be requested there.
-	 *
 	 * @return string Path with trailing slash, or empty string.
 	 */
 	public static function work_dir() {
@@ -1078,33 +992,13 @@ class BCal_Import {
 		if ( ! empty( $uploads['error'] ) ) {
 			return '';
 		}
-		$base    = trailingslashit( $uploads['basedir'] );
-		$name    = (string) get_option( 'bcal_work_dir', '' );
-		$created = false;
-		if ( ! preg_match( '/^bcal-import-[a-z0-9]{20}$/', $name ) ) {
-			$name = 'bcal-import-' . strtolower( wp_generate_password( 20, false, false ) );
-			if ( add_option( 'bcal_work_dir', $name, '', false ) ) {
-				$created = true;
-				// The folder of an earlier version moves along with its files.
-				if ( is_dir( $base . 'bcal-import' ) && ! file_exists( $base . $name ) ) {
-					@rename( $base . 'bcal-import', $base . $name ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- A failed move only leaves an empty old folder.
-				}
-			} else {
-				// Another request picked the name at the same moment.
-				wp_cache_delete( 'bcal_work_dir', 'options' );
-				$name = (string) get_option( 'bcal_work_dir', '' );
-				if ( ! preg_match( '/^bcal-import-[a-z0-9]{20}$/', $name ) ) {
-					return '';
-				}
-			}
-		}
-		$dir = $base . $name . '/';
+		$dir = trailingslashit( $uploads['basedir'] ) . 'bcal-import/';
 		if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
 			return '';
 		}
-		if ( $created || ! file_exists( $dir . 'index.php' ) ) {
+		if ( ! file_exists( $dir . 'index.php' ) ) {
 			file_put_contents( $dir . 'index.php', "<?php\n// Silence is golden.\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-			file_put_contents( $dir . '.htaccess', "<IfModule mod_authz_core.c>\n\tRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n\tOrder deny,allow\n\tDeny from all\n</IfModule>\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			file_put_contents( $dir . '.htaccess', "Require all denied\nDeny from all\n" ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		}
 		return $dir;
 	}
