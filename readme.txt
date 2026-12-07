@@ -2,9 +2,9 @@
 Contributors: bearius
 Tags: events, event calendar, calendar, recurring events, ics
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,6 +70,15 @@ Bearius Calendar is an events calendar for sites that publish a lot of events: c
 * Native Elementor widgets, and shortcodes for any other page builder.
 * Polylang and WPML for texts in several languages.
 * Template files you can copy to your theme and change.
+
+= AI assistants and MCP =
+
+* Abilities API support (WordPress 6.9 and newer), so AI assistants and automation tools can work with the calendar through the MCP Adapter plugin or any other client of the Abilities API.
+* Five abilities: calendar status (events, upcoming dates, imports and subscriptions), settings, changing settings, events in a date range and the details of one event, including the next dates of a recurring event.
+* Settings are changed with the same checks as on the settings screen, and a dry run shows what would change before anything is saved.
+* Every ability checks the permissions of the signed in user: settings need an administrator, events need a user who can edit posts.
+* Abilities that only read are offered to MCP clients. Changing settings stays hidden from them until you allow it with the bcal_ability_public filter.
+* The abilities only answer requests made to your own site and send nothing anywhere.
 
 = Languages =
 
@@ -162,6 +171,14 @@ Your events always stay. Settings and the date index stay too, unless you switch
 
 Only if you turn it on. The "Powered by Bearius" link is off by default.
 
+= Can an AI assistant work with the calendar (MCP)? =
+
+Yes, on WordPress 6.9 and newer. Install the MCP Adapter plugin, connect your AI assistant to your site as a user with the right permissions, and it can read the calendar status, the settings and your events. Each request runs as that user, with the same permissions as the matching admin screens.
+
+Changing settings is not offered to MCP clients by default. To allow it, add this to a small plugin or your theme:
+
+`add_filter( 'bcal_ability_public', function ( $public, $name ) { return $public || 'bearius-calendar/update-settings' === $name; }, 10, 2 );`
+
 == Screenshots ==
 
 1. Calendar views: a list grouped by day, a month grid and tiles, with category filters.
@@ -172,6 +189,10 @@ Only if you turn it on. The "Powered by Bearius" link is off by default.
 6. Imports and subscriptions with progress, a summary and Undo.
 
 == Changelog ==
+
+= 1.3.0 =
+* New: Abilities API support (WordPress 6.9 and newer). AI assistants and MCP servers can read the calendar status (events, upcoming dates, import and subscriptions), read and change the settings with the same checks as the settings screen (with a dry run), list events in a date range and read the details of an event. Every ability checks the user's permissions; abilities that change data are not public unless the bcal_ability_public filter says so.
+* Tested with WordPress 7.2.
 
 = 1.2.0 =
 Brings together everything since 1.1.0:
@@ -219,3 +240,8 @@ Brings together everything since 1.1.0:
 
 = 1.0.0 =
 * First public release.
+
+== Upgrade Notice ==
+
+= 1.3.0 =
+AI assistants can read the calendar status, settings and events through the WordPress Abilities API and MCP (WordPress 6.9 and newer). Nothing changes on your pages.

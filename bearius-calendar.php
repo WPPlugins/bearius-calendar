@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Bearius Calendar
  * Description:       A fast, good-looking events calendar for sites with many events. Recurring events, .ics feeds, The Events Calendar import and Event schema.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Bearius
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BCAL_VERSION', '1.2.0' );
+define( 'BCAL_VERSION', '1.3.0' );
 define( 'BCAL_DB_VERSION', '2' );
 define( 'BCAL_FILE', __FILE__ );
 define( 'BCAL_DIR', plugin_dir_path( __FILE__ ) );
@@ -55,6 +55,7 @@ require_once BCAL_DIR . 'includes/import/source-fields.php';
 require_once BCAL_DIR . 'includes/import/feeds.php';
 require_once BCAL_DIR . 'includes/import/redirects.php';
 require_once BCAL_DIR . 'includes/import/seo.php';
+require_once BCAL_DIR . 'includes/abilities.php';
 
 if ( is_admin() ) {
 	require_once BCAL_DIR . 'includes/admin/admin.php';
@@ -256,3 +257,4 @@ add_action( 'plugins_loaded', array( 'BCal_Install', 'maybe_upgrade' ) );
 add_action( 'init', array( 'BCal_Install', 'maybe_migrate_settings' ), 5 );
 BCal_Index::init();
 BCal_Import::init();
+BCal_Abilities::register();
