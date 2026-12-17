@@ -4,7 +4,7 @@ Tags: events, event calendar, calendar, recurring events, ics
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -190,6 +190,16 @@ Changing settings is not offered to MCP clients by default. To allow it, add thi
 
 == Changelog ==
 
+= 1.4.0 =
+* Fixed: the month navigation ends at the first and the last month with events, separately for the whole calendar and for every venue, city, category and organizer. Crawlers could follow the arrows through the centuries and load a new page for every month. The current month is always available, also when it is empty.
+* New: months outside that range, wrong dates, unknown views and page numbers past the end answer with a short 404 page before any event is loaded. The bcal_short_not_found filter brings back the 404 page of the theme.
+* New: setting "Past months visitors can browse" (General > Lists). 0 means back to the first event.
+* Improved: list and tiles addresses no longer carry the month, which they never used. Old addresses of this kind redirect to the address without it.
+* Improved: calendar pages opened with a view, month, day, page or filter in the address are marked noindex, follow through the robots tag of WordPress, so it is never printed twice. Event pages are not affected.
+* Improved: rel="nofollow" also on the view switcher, category chips, pagination and the links that clear a filter.
+* Improved: the date ranges are kept in a small table. New events open their months at once; everything else is recounted in the background, once per import.
+* For developers: add-ons with their own address parameters can register them with the bcal_request_params filter, and views can declare uses_month.
+
 = 1.3.0 =
 * New: Abilities API support (WordPress 6.9 and newer). AI assistants and MCP servers can read the calendar status (events, upcoming dates, import and subscriptions), read and change the settings with the same checks as the settings screen (with a dry run), list events in a date range and read the details of an event. Every ability checks the user's permissions; abilities that change data are not public unless the bcal_ability_public filter says so.
 * Tested with WordPress 7.2.
@@ -242,6 +252,9 @@ Brings together everything since 1.1.0:
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.4.0 =
+Stops crawlers from loading endless empty months. Recommended for every site. If you use Bearius Calendar Pro, update it to 1.3.0 as well, after this plugin.
 
 = 1.3.0 =
 AI assistants can read the calendar status, settings and events through the WordPress Abilities API and MCP (WordPress 6.9 and newer). Nothing changes on your pages.

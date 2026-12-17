@@ -139,6 +139,7 @@
 	background: var(--bcal-surface);
 	color: var(--bcal-ctx-text);
 }
+.bcal .bcal-iconbtn--off { visibility: hidden; }
 
 /* Toolbar and switcher */
 :where(.bcal-toolbar) {

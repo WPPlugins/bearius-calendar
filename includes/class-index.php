@@ -144,7 +144,7 @@ class BCal_Index {
 		self::$syncing = true;
 
 		$table = BCal_Install::table();
-		$wpdb->delete( $table, array( 'event_id' => $post_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$removed = (int) $wpdb->delete( $table, array( 'event_id' => $post_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
 		$post    = get_post( $post_id );
 		$written = 0;
@@ -213,11 +213,22 @@ class BCal_Index {
 					$wpdb->insert( $table, $row, $formats ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 					++$written;
 				}
+
+				if ( $items && ! $base['hidden'] ) {
+					$ends = array();
+					foreach ( $items as $item ) {
+						$ends[] = substr( max( $item[0], $item[1] ), 0, 10 );
+					}
+					BCal_Ranges::widen( $post_id, $base['city_id'], $base['venue_id'], substr( min( array_column( $items, 0 ) ), 0, 10 ), max( $ends ), count( $items ) );
+				}
 			}
 		}
 
 		self::$syncing = false;
 		self::touch();
+		if ( $removed || $written ) {
+			BCal_Ranges::mark_dirty();
+		}
 
 		do_action( 'bcal_event_synced', $post_id, $written );
 
@@ -231,7 +242,9 @@ class BCal_Index {
 	 */
 	public static function delete_event( $post_id ) {
 		global $wpdb;
-		$wpdb->delete( BCal_Install::table(), array( 'event_id' => (int) $post_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( $wpdb->delete( BCal_Install::table(), array( 'event_id' => (int) $post_id ), array( '%d' ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			BCal_Ranges::mark_dirty();
+		}
 		self::touch();
 	}
 
@@ -257,6 +270,9 @@ class BCal_Index {
 			$wpdb->query( $wpdb->prepare( 'UPDATE %i SET %i = %d WHERE event_id = %d', $table, $column, (int) $value, $post_id ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		}
 		self::touch();
+		if ( 'hidden' === $column ) {
+			BCal_Ranges::mark_dirty();
+		}
 	}
 
 	/**
@@ -288,6 +304,9 @@ class BCal_Index {
 		}
 
 		$next = (int) $offset + count( $ids );
+		if ( $next >= $total || ! $ids ) {
+			BCal_Ranges::rebuild();
+		}
 
 		return array(
 			'done'  => $next >= $total || ! $ids,

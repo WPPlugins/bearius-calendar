@@ -63,6 +63,11 @@ function bcal_state_url( $state, $args ) {
 	foreach ( $args as $key => $value ) {
 		$query[ $key ] = $value;
 	}
+	// A month in the address of a list would only multiply addresses.
+	$view = '' !== (string) $query['bcal_view'] ? (string) $query['bcal_view'] : (string) $state['view'];
+	if ( ! bcal_view_uses_month( $view ) ) {
+		$query['bcal_month'] = null;
+	}
 	$query = array_filter(
 		$query,
 		function ( $value ) {
@@ -181,8 +186,8 @@ function bcal_render_calendar( $atts = array() ) {
 		'cat'        => $show_filters ? sanitize_title( bcal_request( 'bcal_cat' ) ) : '',
 		'city'       => $show_filters ? sanitize_title( bcal_request( 'bcal_city' ) ) : '',
 		'period'     => $show_filters ? sanitize_key( bcal_request( 'bcal_period' ) ) : '',
-		'day'        => bcal_request( 'bcal_day', '/^\d{4}-\d{2}-\d{2}$/' ),
-		'month'      => bcal_request( 'bcal_month', '/^\d{4}-\d{2}$/' ),
+		'day'        => bcal_request( 'bcal_day' ),
+		'month'      => bcal_request( 'bcal_month' ),
 		'page'       => max( 1, absint( bcal_request( 'bcal_page' ) ) ),
 		'locked'     => array(),
 	);
@@ -235,6 +240,27 @@ function bcal_render_calendar( $atts = array() ) {
 		if ( $term ) {
 			$query['city'] = (int) $term->term_id;
 		}
+	}
+
+	// Months this calendar can show, never more than the page allows.
+	$range          = BCal_Ranges::get( $query );
+	$page_range     = bcal_page_range();
+	$state['range'] = array(
+		'first' => max( $range['first'], $page_range['first'] ),
+		'last'  => min( $range['last'], $page_range['last'] ),
+	);
+	$state['scope'] = array(
+		'city'       => $query['city'],
+		'venue'      => $query['venue'],
+		'organizers' => $query['organizers'],
+	);
+	if ( ! bcal_is_day( $state['day'] ) || ! bcal_in_range( $state['day'], $page_range ) ) {
+		$state['day'] = '';
+	}
+	if ( ! bcal_is_month( $state['month'] ) ) {
+		$state['month'] = '';
+	} elseif ( ! bcal_in_range( $state['month'], $state['range'] ) ) {
+		$state['month'] = $state['month'] < $state['range']['first'] ? $state['range']['first'] : $state['range']['last'];
 	}
 
 	list( $query['from'], $query['to'] ) = bcal_period_range( $state['period'] );
@@ -338,13 +364,23 @@ function bcal_render_view_block( $view, $state, $query, $atts, $per_page, $enabl
 		$data['total'] = $total;
 	}
 
+	// A page number past the end: an empty list, and "not found" when the
+	// page is a calendar archive and nothing was sent yet.
+	if ( empty( $state['no_period'] ) && $state['page'] > 1 && isset( $data['pages'] ) && $state['page'] > (int) $data['pages'] ) {
+		$data['pages'] = 0;
+		if ( 'archive' === $atts['context'] && ! headers_sent() ) {
+			status_header( 404 );
+			nocache_headers();
+		}
+	}
+
 	$html  = '<div class="bcal bcal--' . esc_attr( $view ) . '">';
 	$html .= bcal_toolbar_html( $atts, $state, $enabled, $show_switcher, $views );
 	if ( $show_filters ) {
 		$html .= bcal_filters_html( $state );
 	}
 	if ( $state['day'] && empty( $state['no_period'] ) ) {
-		$html .= '<p class="bcal-daynote">' . esc_html( bcal_ucfirst( bcal_date( 'l, j F Y', $state['day'] . ' 12:00:00' ) ) ) . ' <a href="' . esc_url( bcal_state_url( $state, array( 'bcal_day' => null ) ) ) . '">' . esc_html__( 'Show all dates', 'bearius-calendar' ) . '</a></p>';
+		$html .= '<p class="bcal-daynote">' . esc_html( bcal_ucfirst( bcal_date( 'l, j F Y', $state['day'] . ' 12:00:00' ) ) ) . ' <a href="' . esc_url( bcal_state_url( $state, array( 'bcal_day' => null ) ) ) . '" rel="nofollow">' . esc_html__( 'Show all dates', 'bearius-calendar' ) . '</a></p>';
 	}
 	$cards = isset( $data['cards'] ) ? $data['cards'] : array();
 	$html .= bcal_list_notice_html( $cards, 'top' );
@@ -384,7 +420,7 @@ function bcal_toolbar_html( $atts, $state, $enabled, $show_switcher, $views ) {
 		$html .= '<nav class="bcal-switcher" aria-label="' . esc_attr__( 'Calendar view', 'bearius-calendar' ) . '">';
 		foreach ( $enabled as $key ) {
 			$current = $key === $state['view'];
-			$html   .= '<a class="bcal-switcher__item' . ( $current ? ' is-active' : '' ) . '" href="' . esc_url( bcal_state_url( $state, array( 'bcal_view' => $key, 'bcal_day' => null ) ) ) . '"' . ( $current ? ' aria-current="page"' : '' ) . '>' . esc_html( $views[ $key ]['label'] ) . '</a>';
+			$html   .= '<a class="bcal-switcher__item' . ( $current ? ' is-active' : '' ) . '" href="' . esc_url( bcal_state_url( $state, array( 'bcal_view' => $key, 'bcal_day' => null ) ) ) . '" rel="nofollow"' . ( $current ? ' aria-current="page"' : '' ) . '>' . esc_html( $views[ $key ]['label'] ) . '</a>';
 		}
 		$html .= '</nav>';
 	}
@@ -415,10 +451,20 @@ function bcal_filters_html( $state ) {
 		);
 		if ( ! is_wp_error( $cats ) && $cats ) {
 			$html .= '<nav class="bcal-chips" aria-label="' . esc_attr__( 'Categories', 'bearius-calendar' ) . '">';
-			$html .= '<a class="bcal-chip' . ( '' === $state['cat'] ? ' is-active' : '' ) . '" href="' . esc_url( bcal_state_url( $state, array( 'bcal_cat' => null ) ) ) . '">' . esc_html__( 'All', 'bearius-calendar' ) . '</a>';
+			$html .= '<a class="bcal-chip' . ( '' === $state['cat'] ? ' is-active' : '' ) . '" href="' . esc_url( bcal_state_url( $state, array( 'bcal_cat' => null ) ) ) . '" rel="nofollow">' . esc_html__( 'All', 'bearius-calendar' ) . '</a>';
 			foreach ( $cats as $cat ) {
 				$active = $cat->slug === $state['cat'];
-				$html  .= '<a class="bcal-chip' . ( $active ? ' is-active' : '' ) . '" href="' . esc_url( bcal_state_url( $state, array( 'bcal_cat' => $cat->slug ) ) ) . '"' . ( $active ? ' aria-current="true"' : '' ) . '>' . esc_html( $cat->name ) . '</a>';
+				$change = array( 'bcal_cat' => $cat->slug );
+				// Keep the month or day only when the category has events then.
+				if ( ! $active && ( '' !== $state['month'] || '' !== $state['day'] ) ) {
+					$range = BCal_Ranges::get( array_merge( $state['scope'], array( 'categories' => array( (int) $cat->term_id ) ) ) );
+					foreach ( array( 'month', 'day' ) as $key ) {
+						if ( '' !== $state[ $key ] && ! bcal_in_range( $state[ $key ], $range ) ) {
+							$change[ 'bcal_' . $key ] = null;
+						}
+					}
+				}
+				$html  .= '<a class="bcal-chip' . ( $active ? ' is-active' : '' ) . '" href="' . esc_url( bcal_state_url( $state, $change ) ) . '" rel="nofollow"' . ( $active ? ' aria-current="true"' : '' ) . '>' . esc_html( $cat->name ) . '</a>';
 			}
 			$html .= '</nav>';
 		}
@@ -469,7 +515,7 @@ function bcal_filters_html( $state ) {
 			$html .= '<option value="' . esc_attr( $key ) . '"' . selected( $key, $state['period'], false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		$html .= '</select>';
-	} elseif ( '' !== $state['month'] ) {
+	} elseif ( '' !== $state['month'] && bcal_view_uses_month( $state['view'] ) ) {
 		$html .= '<input type="hidden" name="bcal_month" value="' . esc_attr( $state['month'] ) . '">';
 	}
 
@@ -495,12 +541,12 @@ function bcal_pagination_html( $state, $pages ) {
 
 	$html = '<nav class="bcal-pagination" aria-label="' . esc_attr__( 'Pages', 'bearius-calendar' ) . '">';
 	if ( $page > 1 ) {
-		$html .= '<a class="bcal-btn bcal-btn--ghost" rel="prev" href="' . esc_url( $url( $page - 1 ) ) . '">' . bcal_icon( 'left' ) . esc_html__( 'Previous', 'bearius-calendar' ) . '</a>';
+		$html .= '<a class="bcal-btn bcal-btn--ghost" rel="prev nofollow" href="' . esc_url( $url( $page - 1 ) ) . '">' . bcal_icon( 'left' ) . esc_html__( 'Previous', 'bearius-calendar' ) . '</a>';
 	}
 	/* translators: 1: current page, 2: total pages */
 	$html .= '<span class="bcal-pagination__info">' . esc_html( sprintf( __( 'Page %1$d of %2$d', 'bearius-calendar' ), $page, $pages ) ) . '</span>';
 	if ( $page < $pages ) {
-		$html .= '<a class="bcal-btn bcal-btn--ghost" rel="next" href="' . esc_url( $url( $page + 1 ) ) . '">' . esc_html__( 'Next', 'bearius-calendar' ) . bcal_icon( 'right' ) . '</a>';
+		$html .= '<a class="bcal-btn bcal-btn--ghost" rel="next nofollow" href="' . esc_url( $url( $page + 1 ) ) . '">' . esc_html__( 'Next', 'bearius-calendar' ) . bcal_icon( 'right' ) . '</a>';
 	}
 	$html .= '</nav>';
 
@@ -548,6 +594,7 @@ function bcal_month_data( $query, $state ) {
 		}
 	}
 
+	$range   = isset( $state['range'] ) ? $state['range'] : bcal_page_range();
 	$days    = array();
 	$cursor  = $grid_start;
 	$current = $first->format( 'Y-m' );
@@ -555,8 +602,10 @@ function bcal_month_data( $query, $state ) {
 
 	while ( $cursor <= $grid_end ) {
 		$key    = $cursor->format( 'Y-m-d' );
-		$items  = isset( $by_day[ $key ] ) ? $by_day[ $key ]['items'] : array();
-		$count  = isset( $by_day[ $key ] ) ? $by_day[ $key ]['count'] : 0;
+		// Days of a neighbouring month visitors cannot open stay empty.
+		$open   = isset( $by_day[ $key ] ) && bcal_in_range( $key, $range );
+		$items  = $open ? $by_day[ $key ]['items'] : array();
+		$count  = $open ? $by_day[ $key ]['count'] : 0;
 		$chips  = array();
 		foreach ( $items as $row ) {
 			$chips[] = array(
@@ -592,10 +641,13 @@ function bcal_month_data( $query, $state ) {
 		$weekdays[] = wp_date( 'D', $monday->modify( '+' . $i . ' days' )->getTimestamp() );
 	}
 
+	$prev = $first->modify( '-1 month' )->format( 'Y-m' );
+	$next = $first->modify( '+1 month' )->format( 'Y-m' );
+
 	return array(
 		'month_label' => bcal_ucfirst( wp_date( 'F Y', $first->modify( '+14 days' )->getTimestamp() ) ),
-		'prev_url'    => bcal_state_url( $state, array( 'bcal_month' => $first->modify( '-1 month' )->format( 'Y-m' ), 'bcal_view' => 'month' ) ),
-		'next_url'    => bcal_state_url( $state, array( 'bcal_month' => $first->modify( '+1 month' )->format( 'Y-m' ), 'bcal_view' => 'month' ) ),
+		'prev_url'    => bcal_in_range( $prev, $range ) ? bcal_state_url( $state, array( 'bcal_month' => $prev, 'bcal_view' => 'month', 'bcal_day' => null ) ) : '',
+		'next_url'    => bcal_in_range( $next, $range ) ? bcal_state_url( $state, array( 'bcal_month' => $next, 'bcal_view' => 'month', 'bcal_day' => null ) ) : '',
 		'weekdays'    => $weekdays,
 		'days'        => $days,
 	);

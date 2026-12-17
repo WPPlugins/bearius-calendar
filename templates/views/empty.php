@@ -16,6 +16,6 @@ $bcal_filtered = $bcal_state['cat'] || $bcal_state['city'] || $bcal_state['perio
 <div class="bcal-empty">
 	<p><?php esc_html_e( 'No events found.', 'bearius-calendar' ); ?></p>
 	<?php if ( $bcal_filtered ) : ?>
-		<a class="bcal-btn bcal-btn--outline" href="<?php echo esc_url( remove_query_arg( array( 'bcal_cat', 'bcal_city', 'bcal_period', 'bcal_day', 'bcal_page' ), bcal_state_url( $bcal_state, array() ) ) ); ?>"><?php esc_html_e( 'Clear filters', 'bearius-calendar' ); ?></a>
+		<a class="bcal-btn bcal-btn--outline" href="<?php echo esc_url( remove_query_arg( array( 'bcal_cat', 'bcal_city', 'bcal_period', 'bcal_day', 'bcal_page' ), bcal_state_url( $bcal_state, array() ) ) ); ?>" rel="nofollow"><?php esc_html_e( 'Clear filters', 'bearius-calendar' ); ?></a>
 	<?php endif; ?>
 </div>

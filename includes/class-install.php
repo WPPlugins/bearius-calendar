@@ -64,6 +64,7 @@ class BCal_Install {
 		wp_clear_scheduled_hook( 'bcal_daily' );
 		wp_clear_scheduled_hook( 'bcal_feeds_check' );
 		wp_clear_scheduled_hook( 'bcal_import_tick' );
+		wp_clear_scheduled_hook( BCal_Ranges::HOOK );
 		flush_rewrite_rules();
 	}
 
@@ -152,6 +153,19 @@ class BCal_Install {
   KEY city_start (city_id,start_dt),
   KEY venue_start (venue_id,start_dt),
   KEY start_date (start_date)
+) {$charset};";
+
+		dbDelta( $sql );
+
+		$ranges = BCal_Ranges::table();
+		$sql    = "CREATE TABLE {$ranges} (
+  scope varchar(10) NOT NULL,
+  object_id bigint(20) unsigned NOT NULL DEFAULT 0,
+  first_day date NOT NULL,
+  last_day date NOT NULL,
+  dates int(10) unsigned NOT NULL DEFAULT 0,
+  rev int(10) unsigned NOT NULL DEFAULT 0,
+  PRIMARY KEY  (scope,object_id)
 ) {$charset};";
 
 		dbDelta( $sql );

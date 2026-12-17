@@ -2,21 +2,20 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Bearius Calendar 1.2.0\n"
+"Project-Id-Version: Bearius Calendar 1.4.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/bearius-calendar/\n"
+"POT-Creation-Date: 2026-10-27T12:02:47+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-27T12:02:47+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: bearius-calendar\n"
+"X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: bearius-calendar.php
-#: includes/integrations/elementor.php:28
+#: bearius-calendar.php includes/integrations/elementor.php:28
 msgid "Bearius Calendar"
 msgstr ""
 
@@ -63,8 +62,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of events
-#: includes/admin/admin.php:119
-#: templates/views/month.php:51
+#: includes/admin/admin.php:119 templates/views/month.php:51
 #, php-format
 msgid "%d event"
 msgid_plural "%d events"
@@ -85,8 +83,7 @@ msgstr ""
 msgid "Done. The index is up to date."
 msgstr ""
 
-#: includes/admin/admin.php:126
-#: includes/import/source-ics.php:1136
+#: includes/admin/admin.php:126 includes/import/source-ics.php:1136
 msgid "Something went wrong. Try again."
 msgstr ""
 
@@ -110,16 +107,11 @@ msgstr ""
 msgid "Low contrast"
 msgstr ""
 
-#: includes/admin/admin.php:132
-#: includes/admin/settings.php:109
-#: includes/admin/settings.php:114
-#: includes/admin/settings.php:186
+#: includes/admin/admin.php:132 includes/admin/settings.php:109 includes/admin/settings.php:114 includes/admin/settings.php:186
 msgid "Text"
 msgstr ""
 
-#: includes/admin/admin.php:133
-#: includes/admin/settings.php:110
-#: includes/admin/settings.php:115
+#: includes/admin/admin.php:133 includes/admin/settings.php:110 includes/admin/settings.php:115
 msgid "Secondary text"
 msgstr ""
 
@@ -142,21 +134,17 @@ msgid "Ends automatically at %1$s (%2$s)"
 msgstr ""
 
 #. translators: %s: duration such as "45 min"
-#: includes/admin/admin.php:140
-#: includes/admin/meta-box.php:202
+#: includes/admin/admin.php:140 includes/admin/meta-box.php:202
 #, php-format
 msgid "Ends automatically %s after the start"
 msgstr ""
 
-#: includes/admin/admin.php:141
-#: includes/admin/meta-box.php:40
-#: includes/admin/settings.php:75
+#: includes/admin/admin.php:141 includes/admin/meta-box.php:40 includes/admin/settings.php:75
 msgctxt "minutes, short"
 msgid "min"
 msgstr ""
 
-#: includes/admin/admin.php:142
-#: includes/admin/meta-box.php:37
+#: includes/admin/admin.php:142 includes/admin/meta-box.php:37
 msgctxt "hours, short"
 msgid "h"
 msgstr ""
@@ -189,8 +177,7 @@ msgstr ""
 msgid "Single date"
 msgstr ""
 
-#: includes/admin/admin.php:152
-#: includes/admin/meta-box.php:314
+#: includes/admin/admin.php:152 includes/admin/meta-box.php:314
 msgid "Remove date"
 msgstr ""
 
@@ -216,8 +203,7 @@ msgstr ""
 msgid "Saving…"
 msgstr ""
 
-#: includes/admin/admin.php:159
-#: includes/admin/pickers.php:165
+#: includes/admin/admin.php:159 includes/admin/pickers.php:165
 msgid "Enter a name."
 msgstr ""
 
@@ -226,8 +212,7 @@ msgid "Already in the list, selected it."
 msgstr ""
 
 #. translators: %d: day of the month
-#: includes/admin/admin.php:162
-#: includes/admin/meta-box.php:101
+#: includes/admin/admin.php:162 includes/admin/meta-box.php:101
 #, php-format
 msgid "Day %d of the month"
 msgstr ""
@@ -260,14 +245,11 @@ msgstr ""
 msgid "Event date"
 msgstr ""
 
-#: includes/admin/columns.php:21
-#: includes/admin/meta-box.php:344
+#: includes/admin/columns.php:21 includes/admin/meta-box.php:344
 msgid "Place"
 msgstr ""
 
-#: includes/admin/columns.php:24
-#: includes/admin/meta-box.php:413
-#: includes/import/source-fields.php:70
+#: includes/admin/columns.php:24 includes/admin/meta-box.php:413 includes/import/source-fields.php:70
 msgid "Status"
 msgstr ""
 
@@ -279,10 +261,7 @@ msgstr ""
 msgid "No date"
 msgstr ""
 
-#: includes/admin/columns.php:42
-#: includes/import/source-fields.php:56
-#: templates/views/list.php:44
-#: templates/views/list.php:49
+#: includes/admin/columns.php:42 includes/import/source-fields.php:56 templates/views/list.php:44 templates/views/list.php:49
 msgid "All day"
 msgstr ""
 
@@ -290,19 +269,15 @@ msgstr ""
 msgid "Repeats"
 msgstr ""
 
-#: includes/admin/columns.php:54
-#: includes/import/source-fields.php:71
+#: includes/admin/columns.php:54 includes/import/source-fields.php:71
 msgid "Featured"
 msgstr ""
 
-#: includes/admin/columns.php:65
-#: includes/functions.php:691
+#: includes/admin/columns.php:65 includes/functions.php:691
 msgid "Online"
 msgstr ""
 
-#: includes/admin/columns.php:103
-#: includes/frontend/render.php:476
-#: includes/integrations/elementor-widgets.php:346
+#: includes/admin/columns.php:103 includes/frontend/render.php:476 includes/integrations/elementor-widgets.php:346
 msgid "Show"
 msgstr ""
 
@@ -354,8 +329,7 @@ msgstr ""
 msgid "Only future events within the dates the source still covers are affected."
 msgstr ""
 
-#: includes/admin/import.php:120
-#: includes/admin/import.php:624
+#: includes/admin/import.php:120 includes/admin/import.php:624
 msgid "Default category"
 msgstr ""
 
@@ -363,10 +337,7 @@ msgstr ""
 msgid "For events without a category in the source."
 msgstr ""
 
-#: includes/admin/import.php:121
-#: includes/admin/import.php:125
-#: includes/admin/import.php:625
-#: includes/admin/term-fields.php:114
+#: includes/admin/import.php:121 includes/admin/import.php:125 includes/admin/import.php:625 includes/admin/term-fields.php:114
 msgid "(none)"
 msgstr ""
 
@@ -524,8 +495,7 @@ msgstr ""
 msgid "Done."
 msgstr ""
 
-#: includes/admin/import.php:246
-#: includes/admin/import.php:514
+#: includes/admin/import.php:246 includes/admin/import.php:514
 msgid "These posts were not found."
 msgstr ""
 
@@ -558,11 +528,7 @@ msgstr[1] ""
 msgid "No data from The Events Calendar was found on this site."
 msgstr ""
 
-#: includes/admin/import.php:323
-#: includes/admin/settings.php:55
-#: includes/admin/settings.php:84
-#: includes/import/class-import.php:1095
-#: includes/post-types.php:20
+#: includes/admin/import.php:323 includes/admin/settings.php:55 includes/admin/settings.php:84 includes/import/class-import.php:1095 includes/post-types.php:20
 msgid "Events"
 msgstr ""
 
@@ -570,31 +536,19 @@ msgstr ""
 msgid "Recurring or series dates"
 msgstr ""
 
-#: includes/admin/import.php:325
-#: includes/admin/import.php:466
+#: includes/admin/import.php:325 includes/admin/import.php:466
 msgid "With an image"
 msgstr ""
 
-#: includes/admin/import.php:326
-#: includes/admin/import.php:467
-#: includes/import/class-import.php:1092
-#: includes/import/source-fields.php:85
-#: includes/post-types.php:65
+#: includes/admin/import.php:326 includes/admin/import.php:467 includes/import/class-import.php:1092 includes/import/source-fields.php:85 includes/post-types.php:65
 msgid "Venues"
 msgstr ""
 
-#: includes/admin/import.php:327
-#: includes/import/class-import.php:1093
-#: includes/import/source-fields.php:86
-#: includes/post-types.php:73
+#: includes/admin/import.php:327 includes/import/class-import.php:1093 includes/import/source-fields.php:86 includes/post-types.php:73
 msgid "Organizers"
 msgstr ""
 
-#: includes/admin/import.php:328
-#: includes/frontend/render.php:417
-#: includes/import/class-import.php:1094
-#: includes/import/source-fields.php:83
-#: includes/post-types.php:50
+#: includes/admin/import.php:328 includes/frontend/render.php:417 includes/import/class-import.php:1094 includes/import/source-fields.php:83 includes/post-types.php:50
 msgid "Categories"
 msgstr ""
 
@@ -626,9 +580,7 @@ msgid_plural "%d events were already converted earlier."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/import.php:359
-#: includes/admin/import.php:455
-#: includes/admin/import.php:570
+#: includes/admin/import.php:359 includes/admin/import.php:455 includes/admin/import.php:570
 msgid "Start the conversion? It runs in the background and can be undone afterwards."
 msgstr ""
 
@@ -640,26 +592,15 @@ msgstr ""
 msgid "Sets the calendar URL bases so event links stay the same. Pages of venues, organizers, categories and calendar views redirect to their new addresses."
 msgstr ""
 
-#: includes/admin/import.php:364
-#: includes/admin/import.php:384
-#: includes/admin/settings.php:86
-#: includes/import/class-import.php:1098
+#: includes/admin/import.php:364 includes/admin/import.php:384 includes/admin/settings.php:86 includes/import/class-import.php:1098
 msgid "Addresses"
 msgstr ""
 
-#: includes/admin/import.php:366
-#: includes/admin/import.php:386
-#: includes/admin/tools.php:65
-#: includes/integrations/elementor-widgets.php:176
-#: assets/js/blocks.js:60
+#: includes/admin/import.php:366 includes/admin/import.php:386 includes/admin/tools.php:65 includes/integrations/elementor-widgets.php:176 assets/js/blocks.js:60
 msgid "Calendar"
 msgstr ""
 
-#: includes/admin/import.php:367
-#: includes/admin/import.php:387
-#: includes/admin/settings.php:56
-#: includes/admin/tools.php:67
-#: includes/frontend/templates.php:109
+#: includes/admin/import.php:367 includes/admin/import.php:387 includes/admin/settings.php:56 includes/admin/tools.php:67 includes/frontend/templates.php:109
 msgid "Single event"
 msgstr ""
 
@@ -672,8 +613,7 @@ msgid "The Events Calendar has one \"Event website\" field; it is usually the ti
 msgstr ""
 
 #. translators: %s: number of events
-#: includes/admin/import.php:371
-#: includes/admin/import.php:491
+#: includes/admin/import.php:371 includes/admin/import.php:491
 #, php-format
 msgid "Convert %s event"
 msgid_plural "Convert %s events"
@@ -688,10 +628,7 @@ msgstr ""
 msgid "Sets the calendar URL bases so links to events and cities stay the same."
 msgstr ""
 
-#: includes/admin/import.php:389
-#: includes/admin/import.php:468
-#: includes/import/source-fields.php:84
-#: includes/post-types.php:57
+#: includes/admin/import.php:389 includes/admin/import.php:468 includes/import/source-fields.php:84 includes/post-types.php:57
 msgid "Cities"
 msgstr ""
 
@@ -745,33 +682,27 @@ msgstr ""
 msgid "Date, venue with its address, city, price, currency and both ticket links are mapped. Cities keep their names and addresses. Events without a date stay as they are."
 msgstr ""
 
-#: includes/admin/import.php:481
-#: includes/admin/import.php:627
+#: includes/admin/import.php:481 includes/admin/import.php:627
 msgid "Remove the number at the end of titles"
 msgstr ""
 
-#: includes/admin/import.php:481
-#: includes/admin/import.php:627
+#: includes/admin/import.php:481 includes/admin/import.php:627
 msgid "For example \"Concert (123)\" becomes \"Concert\". The address stays the same."
 msgstr ""
 
-#: includes/admin/import.php:483
-#: includes/admin/import.php:629
+#: includes/admin/import.php:483 includes/admin/import.php:629
 msgid "Take over the affiliate notice"
 msgstr ""
 
-#: includes/admin/import.php:483
-#: includes/admin/import.php:629
+#: includes/admin/import.php:483 includes/admin/import.php:629
 msgid "The notice text from the theme settings, when the calendar has no notice yet."
 msgstr ""
 
-#: includes/admin/import.php:486
-#: includes/admin/import.php:632
+#: includes/admin/import.php:486 includes/admin/import.php:632
 msgid "Take over the default event image"
 msgstr ""
 
-#: includes/admin/import.php:486
-#: includes/admin/import.php:632
+#: includes/admin/import.php:486 includes/admin/import.php:632
 msgid "Used for search engines and link previews of events without an image."
 msgstr ""
 
@@ -779,8 +710,7 @@ msgstr ""
 msgid "Change the mapping"
 msgstr ""
 
-#: includes/admin/import.php:510
-#: includes/admin/import.php:745
+#: includes/admin/import.php:510 includes/admin/import.php:745
 msgid "All import options"
 msgstr ""
 
@@ -868,8 +798,7 @@ msgstr ""
 msgid "A calendar file or address, imported once. Running the same calendar again updates events instead of adding them twice."
 msgstr ""
 
-#: includes/admin/import.php:665
-#: includes/admin/import.php:755
+#: includes/admin/import.php:665 includes/admin/import.php:755
 msgid "Calendar address"
 msgstr ""
 
@@ -897,8 +826,7 @@ msgstr ""
 msgid "Import options"
 msgstr ""
 
-#: includes/admin/import.php:678
-#: includes/admin/settings.php:191
+#: includes/admin/import.php:678 includes/admin/settings.php:191
 msgid "Import"
 msgstr ""
 
@@ -914,8 +842,7 @@ msgstr ""
 msgid "No subscriptions yet."
 msgstr ""
 
-#: includes/admin/import.php:708
-#: includes/import/class-import.php:1072
+#: includes/admin/import.php:708 includes/import/class-import.php:1072
 msgid "Paused"
 msgstr ""
 
@@ -937,8 +864,7 @@ msgstr ""
 msgid "Check now"
 msgstr ""
 
-#: includes/admin/import.php:723
-#: includes/admin/settings.php:269
+#: includes/admin/import.php:723 includes/admin/settings.php:269
 msgid "Settings"
 msgstr ""
 
@@ -962,9 +888,7 @@ msgstr ""
 msgid "Paste the calendar address (.ics or webcal). The first import starts when you save."
 msgstr ""
 
-#: includes/admin/import.php:754
-#: includes/admin/meta-box.php:478
-#: includes/admin/meta-box.php:506
+#: includes/admin/import.php:754 includes/admin/meta-box.php:478 includes/admin/meta-box.php:506
 msgid "Name"
 msgstr ""
 
@@ -998,8 +922,7 @@ msgstr ""
 msgid "\"Automatic\" matches by name and aliases, or adds the category when allowed above."
 msgstr ""
 
-#: includes/admin/import.php:788
-#: includes/admin/settings.php:98
+#: includes/admin/import.php:788 includes/admin/settings.php:98
 msgid "Automatic"
 msgstr ""
 
@@ -1113,10 +1036,7 @@ msgstr ""
 msgid "%s (custom fields)"
 msgstr ""
 
-#: includes/admin/meta-box.php:13
-#: includes/frontend/blocks.php:173
-#: assets/js/blocks.js:150
-#: assets/js/blocks.js:154
+#: includes/admin/meta-box.php:13 includes/frontend/blocks.php:173 assets/js/blocks.js:150 assets/js/blocks.js:154
 msgid "Event details"
 msgstr ""
 
@@ -1218,28 +1138,23 @@ msgstr ""
 msgid "Starts"
 msgstr ""
 
-#: includes/admin/meta-box.php:183
-#: includes/import/source-fields.php:52
+#: includes/admin/meta-box.php:183 includes/import/source-fields.php:52
 msgid "Start date"
 msgstr ""
 
-#: includes/admin/meta-box.php:184
-#: includes/import/source-fields.php:53
+#: includes/admin/meta-box.php:184 includes/import/source-fields.php:53
 msgid "Start time"
 msgstr ""
 
-#: includes/admin/meta-box.php:189
-#: includes/admin/meta-box.php:296
+#: includes/admin/meta-box.php:189 includes/admin/meta-box.php:296
 msgid "Ends"
 msgstr ""
 
-#: includes/admin/meta-box.php:191
-#: includes/import/source-fields.php:54
+#: includes/admin/meta-box.php:191 includes/import/source-fields.php:54
 msgid "End date"
 msgstr ""
 
-#: includes/admin/meta-box.php:192
-#: includes/import/source-fields.php:55
+#: includes/admin/meta-box.php:192 includes/import/source-fields.php:55
 msgid "End time"
 msgstr ""
 
@@ -1355,10 +1270,7 @@ msgstr ""
 msgid "Add date"
 msgstr ""
 
-#: includes/admin/meta-box.php:353
-#: includes/admin/settings.php:59
-#: includes/frontend/templates.php:129
-#: includes/post-types.php:66
+#: includes/admin/meta-box.php:353 includes/admin/settings.php:59 includes/frontend/templates.php:129 includes/post-types.php:66
 msgid "Venue"
 msgstr ""
 
@@ -1366,14 +1278,7 @@ msgstr ""
 msgid "Search venues or add a new one"
 msgstr ""
 
-#: includes/admin/meta-box.php:366
-#: includes/admin/meta-box.php:482
-#: includes/admin/settings.php:58
-#: includes/admin/term-fields.php:39
-#: includes/frontend/render.php:456
-#: includes/import/source-fields.php:60
-#: includes/integrations/wpallimport.php:43
-#: includes/post-types.php:58
+#: includes/admin/meta-box.php:366 includes/admin/meta-box.php:482 includes/admin/settings.php:58 includes/admin/term-fields.php:39 includes/frontend/render.php:456 includes/import/source-fields.php:60 includes/integrations/wpallimport.php:43 includes/post-types.php:58
 msgid "City"
 msgstr ""
 
@@ -1381,12 +1286,7 @@ msgstr ""
 msgid "Search cities"
 msgstr ""
 
-#: includes/admin/meta-box.php:375
-#: includes/admin/settings.php:60
-#: includes/frontend/templates.php:130
-#: includes/import/source-fields.php:68
-#: includes/integrations/wpallimport.php:45
-#: includes/post-types.php:74
+#: includes/admin/meta-box.php:375 includes/admin/settings.php:60 includes/frontend/templates.php:130 includes/import/source-fields.php:68 includes/integrations/wpallimport.php:45 includes/post-types.php:74
 msgid "Organizer"
 msgstr ""
 
@@ -1402,15 +1302,11 @@ msgstr ""
 msgid "Stream or meeting link"
 msgstr ""
 
-#: includes/admin/meta-box.php:397
-#: includes/frontend/widgets.php:138
-#: templates/single/classic.php:99
-#: templates/single/parts/sticky.php:19
+#: includes/admin/meta-box.php:397 includes/frontend/widgets.php:138 templates/single/classic.php:99 templates/single/parts/sticky.php:19
 msgid "Tickets"
 msgstr ""
 
-#: includes/admin/meta-box.php:400
-#: includes/import/source-fields.php:66
+#: includes/admin/meta-box.php:400 includes/import/source-fields.php:66
 msgid "Ticket link"
 msgstr ""
 
@@ -1418,8 +1314,7 @@ msgstr ""
 msgid "Price from"
 msgstr ""
 
-#: includes/admin/meta-box.php:408
-#: includes/import/source-fields.php:65
+#: includes/admin/meta-box.php:408 includes/import/source-fields.php:65
 msgid "Currency"
 msgstr ""
 
@@ -1439,8 +1334,7 @@ msgstr ""
 msgid "Button label"
 msgstr ""
 
-#: includes/admin/meta-box.php:430
-#: includes/frontend/render.php:848
+#: includes/admin/meta-box.php:430 includes/frontend/render.php:848
 msgid "Buy from another seller"
 msgstr ""
 
@@ -1468,15 +1362,11 @@ msgstr ""
 msgid "New venue"
 msgstr ""
 
-#: includes/admin/meta-box.php:479
-#: includes/admin/term-fields.php:27
-#: includes/import/source-fields.php:58
+#: includes/admin/meta-box.php:479 includes/admin/term-fields.php:27 includes/import/source-fields.php:58
 msgid "Street address"
 msgstr ""
 
-#: includes/admin/meta-box.php:481
-#: includes/admin/term-fields.php:33
-#: includes/import/source-fields.php:59
+#: includes/admin/meta-box.php:481 includes/admin/term-fields.php:33 includes/import/source-fields.php:59
 msgid "Postal code"
 msgstr ""
 
@@ -1484,15 +1374,11 @@ msgstr ""
 msgid "Coordinates (optional)"
 msgstr ""
 
-#: includes/admin/meta-box.php:492
-#: includes/admin/term-fields.php:45
-#: includes/import/source-fields.php:62
+#: includes/admin/meta-box.php:492 includes/admin/term-fields.php:45 includes/import/source-fields.php:62
 msgid "Latitude"
 msgstr ""
 
-#: includes/admin/meta-box.php:493
-#: includes/admin/term-fields.php:51
-#: includes/import/source-fields.php:63
+#: includes/admin/meta-box.php:493 includes/admin/term-fields.php:51 includes/import/source-fields.php:63
 msgid "Longitude"
 msgstr ""
 
@@ -1500,8 +1386,7 @@ msgstr ""
 msgid "Makes directions links exact. Copy them from any map app."
 msgstr ""
 
-#: includes/admin/meta-box.php:499
-#: includes/admin/meta-box.php:510
+#: includes/admin/meta-box.php:499 includes/admin/meta-box.php:510
 msgid "Cancel"
 msgstr ""
 
@@ -1513,8 +1398,7 @@ msgstr ""
 msgid "New organizer"
 msgstr ""
 
-#: includes/admin/meta-box.php:507
-#: includes/admin/term-fields.php:60
+#: includes/admin/meta-box.php:507 includes/admin/term-fields.php:60
 msgid "Website"
 msgstr ""
 
@@ -1526,8 +1410,7 @@ msgstr ""
 msgid "Edit details"
 msgstr ""
 
-#: includes/admin/pickers.php:285
-#: includes/admin/settings.php:560
+#: includes/admin/pickers.php:285 includes/admin/settings.php:560
 msgid "Remove"
 msgstr ""
 
@@ -1547,8 +1430,7 @@ msgstr ""
 msgid "Theme palette"
 msgstr ""
 
-#: includes/admin/settings.php:47
-#: includes/integrations/elementor-widgets.php:192
+#: includes/admin/settings.php:47 includes/integrations/elementor-widgets.php:192
 msgid "Same as on computers"
 msgstr ""
 
@@ -1572,8 +1454,7 @@ msgstr ""
 msgid "Leave empty to use the same base as the archive."
 msgstr ""
 
-#: includes/admin/settings.php:57
-#: includes/post-types.php:51
+#: includes/admin/settings.php:57 includes/post-types.php:51
 msgid "Category"
 msgstr ""
 
@@ -1613,8 +1494,7 @@ msgstr ""
 msgid "Screens up to 640 px. A view picked by the visitor always wins."
 msgstr ""
 
-#: includes/admin/settings.php:65
-#: includes/integrations/elementor-widgets.php:201
+#: includes/admin/settings.php:65 includes/integrations/elementor-widgets.php:201
 msgid "Same as on tablets"
 msgstr ""
 
@@ -1702,8 +1582,7 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
-#: includes/admin/settings.php:95
-#: includes/admin/settings.php:124
+#: includes/admin/settings.php:95 includes/admin/settings.php:124
 msgid "Colour mode"
 msgstr ""
 
@@ -1743,10 +1622,7 @@ msgstr ""
 msgid "Follows the theme when its palette changes. The accent below is the fallback."
 msgstr ""
 
-#: includes/admin/settings.php:107
-#: includes/admin/settings.php:112
-#: includes/admin/settings.php:126
-#: includes/integrations/elementor-widgets.php:74
+#: includes/admin/settings.php:107 includes/admin/settings.php:112 includes/admin/settings.php:126 includes/integrations/elementor-widgets.php:74
 msgid "Accent"
 msgstr ""
 
@@ -1754,13 +1630,11 @@ msgstr ""
 msgid "Buttons, day numbers and active filters."
 msgstr ""
 
-#: includes/admin/settings.php:108
-#: includes/admin/settings.php:113
+#: includes/admin/settings.php:108 includes/admin/settings.php:113
 msgid "Background"
 msgstr ""
 
-#: includes/admin/settings.php:111
-#: includes/admin/settings.php:116
+#: includes/admin/settings.php:111 includes/admin/settings.php:116
 msgid "Lines"
 msgstr ""
 
@@ -1768,8 +1642,7 @@ msgstr ""
 msgid "Ignored when the accent comes from the theme palette."
 msgstr ""
 
-#: includes/admin/settings.php:117
-#: includes/integrations/elementor-widgets.php:85
+#: includes/admin/settings.php:117 includes/integrations/elementor-widgets.php:85
 msgid "Corner radius"
 msgstr ""
 
@@ -1789,8 +1662,7 @@ msgstr ""
 msgid "Shows the category on an accent tile when an event has no image."
 msgstr ""
 
-#: includes/admin/settings.php:120
-#: includes/admin/settings.php:559
+#: includes/admin/settings.php:120 includes/admin/settings.php:559
 msgid "Fallback image"
 msgstr ""
 
@@ -2058,8 +1930,7 @@ msgstr ""
 msgid "Language of my profile"
 msgstr ""
 
-#: includes/admin/settings.php:268
-#: includes/admin/settings.php:816
+#: includes/admin/settings.php:268 includes/admin/settings.php:816
 msgid "Calendar settings"
 msgstr ""
 
@@ -2101,8 +1972,7 @@ msgstr ""
 msgid "More options"
 msgstr ""
 
-#: includes/admin/settings.php:721
-#: includes/admin/settings.php:723
+#: includes/admin/settings.php:721 includes/admin/settings.php:723
 msgid "Preview"
 msgstr ""
 
@@ -2118,13 +1988,11 @@ msgstr ""
 msgid "Dark page"
 msgstr ""
 
-#: includes/admin/settings.php:732
-#: includes/admin/settings.php:761
+#: includes/admin/settings.php:732 includes/admin/settings.php:761
 msgid "Evening jazz concert"
 msgstr ""
 
-#: includes/admin/settings.php:733
-#: includes/admin/settings.php:762
+#: includes/admin/settings.php:733 includes/admin/settings.php:762
 msgid "Main Hall"
 msgstr ""
 
@@ -2136,28 +2004,23 @@ msgstr ""
 msgid "Link in the description"
 msgstr ""
 
-#: includes/admin/settings.php:738
-#: includes/functions.php:968
+#: includes/admin/settings.php:738 includes/functions.php:968
 msgid "List"
 msgstr ""
 
-#: includes/admin/settings.php:739
-#: includes/functions.php:972
+#: includes/admin/settings.php:739 includes/functions.php:972
 msgid "Month"
 msgstr ""
 
-#: includes/admin/settings.php:740
-#: includes/functions.php:976
+#: includes/admin/settings.php:740 includes/functions.php:976
 msgid "Tiles"
 msgstr ""
 
-#: includes/admin/settings.php:745
-#: includes/frontend/render.php:418
+#: includes/admin/settings.php:745 includes/frontend/render.php:418
 msgid "All"
 msgstr ""
 
-#: includes/admin/settings.php:746
-#: includes/admin/settings.php:762
+#: includes/admin/settings.php:746 includes/admin/settings.php:762
 msgid "Concerts"
 msgstr ""
 
@@ -2165,16 +2028,11 @@ msgstr ""
 msgid "Theatre"
 msgstr ""
 
-#: includes/admin/settings.php:766
-#: includes/frontend/render.php:844
-#: includes/functions.php:717
-#: templates/single/parts/sticky.php:26
+#: includes/admin/settings.php:766 includes/frontend/render.php:844 includes/functions.php:717 templates/single/parts/sticky.php:26
 msgid "Buy tickets"
 msgstr ""
 
-#: includes/admin/settings.php:767
-#: includes/functions.php:717
-#: templates/views/list.php:68
+#: includes/admin/settings.php:767 includes/functions.php:717 templates/views/list.php:68
 msgid "Details"
 msgstr ""
 
@@ -2242,8 +2100,7 @@ msgstr ""
 msgid "Dates in the index"
 msgstr ""
 
-#: includes/admin/tools.php:36
-#: includes/frontend/render.php:769
+#: includes/admin/tools.php:36 includes/frontend/render.php:769
 msgid "Upcoming dates"
 msgstr ""
 
@@ -2273,24 +2130,15 @@ msgstr ""
 msgid "Templates can be overridden by copying files from the plugin \"templates\" folder to \"your-theme/bearius-calendar/\". Colours can be changed from a theme through the --bcal-* CSS custom properties."
 msgstr ""
 
-#: includes/frontend/blocks.php:73
-#: includes/frontend/templates.php:41
-#: includes/integrations/elementor-widgets.php:169
-#: assets/js/blocks.js:49
+#: includes/frontend/blocks.php:73 includes/frontend/templates.php:41 includes/integrations/elementor-widgets.php:169 assets/js/blocks.js:49
 msgid "Events calendar"
 msgstr ""
 
-#: includes/frontend/blocks.php:111
-#: includes/integrations/elementor-widgets.php:266
-#: includes/integrations/elementor-widgets.php:273
-#: assets/js/blocks.js:83
-#: assets/js/blocks.js:92
+#: includes/frontend/blocks.php:111 includes/integrations/elementor-widgets.php:266 includes/integrations/elementor-widgets.php:273 assets/js/blocks.js:83 assets/js/blocks.js:92
 msgid "Upcoming events"
 msgstr ""
 
-#: includes/frontend/blocks.php:145
-#: assets/js/blocks.js:109
-#: assets/js/blocks.js:118
+#: includes/frontend/blocks.php:145 assets/js/blocks.js:109 assets/js/blocks.js:118
 msgid "Featured events"
 msgstr ""
 
@@ -2300,10 +2148,7 @@ msgstr ""
 msgid "Event: %s"
 msgstr ""
 
-#: includes/frontend/blocks.php:204
-#: includes/frontend/templates.php:120
-#: assets/js/blocks.js:160
-#: assets/js/blocks.js:163
+#: includes/frontend/blocks.php:204 includes/frontend/templates.php:120 assets/js/blocks.js:160 assets/js/blocks.js:163
 msgid "Events archive"
 msgstr ""
 
@@ -2419,29 +2264,23 @@ msgstr ""
 msgid "Displays events filtered by this term."
 msgstr ""
 
-#: includes/frontend/widgets.php:74
-#: assets/js/blocks.js:129
+#: includes/frontend/widgets.php:74 assets/js/blocks.js:129
 msgid "Date and time"
 msgstr ""
 
-#: includes/frontend/widgets.php:75
-#: assets/js/blocks.js:130
+#: includes/frontend/widgets.php:75 assets/js/blocks.js:130
 msgid "Venue and address"
 msgstr ""
 
-#: includes/frontend/widgets.php:76
-#: assets/js/blocks.js:131
+#: includes/frontend/widgets.php:76 assets/js/blocks.js:131
 msgid "Ticket buttons"
 msgstr ""
 
-#: includes/frontend/widgets.php:77
-#: assets/js/blocks.js:132
+#: includes/frontend/widgets.php:77 assets/js/blocks.js:132
 msgid "Directions link"
 msgstr ""
 
-#: includes/frontend/widgets.php:78
-#: includes/import/source-fields.php:64
-#: assets/js/blocks.js:133
+#: includes/frontend/widgets.php:78 includes/import/source-fields.php:64 assets/js/blocks.js:133
 msgid "Price"
 msgstr ""
 
@@ -2801,8 +2640,7 @@ msgstr ""
 msgid "Without this field, events without a time are all-day events."
 msgstr ""
 
-#: includes/import/source-fields.php:57
-#: includes/integrations/wpallimport.php:38
+#: includes/import/source-fields.php:57 includes/integrations/wpallimport.php:38
 msgid "Venue name"
 msgstr ""
 
@@ -2854,11 +2692,7 @@ msgstr ""
 msgid "Leave empty to use the calendar settings."
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:177
-#: includes/integrations/elementor-widgets.php:274
-#: assets/js/blocks.js:61
-#: assets/js/blocks.js:93
-#: assets/js/blocks.js:119
+#: includes/integrations/elementor-widgets.php:177 includes/integrations/elementor-widgets.php:274 assets/js/blocks.js:61 assets/js/blocks.js:93 assets/js/blocks.js:119
 msgid "Title"
 msgstr ""
 
@@ -2866,8 +2700,7 @@ msgstr ""
 msgid "View on computers"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:183
-#: assets/js/blocks.js:55
+#: includes/integrations/elementor-widgets.php:183 assets/js/blocks.js:55
 msgid "Default from settings"
 msgstr ""
 
@@ -2879,65 +2712,47 @@ msgstr ""
 msgid "View on phones"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:208
-#: assets/js/blocks.js:62
+#: includes/integrations/elementor-widgets.php:208 assets/js/blocks.js:62
 msgid "Events per page (0 = settings)"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:215
-#: includes/integrations/elementor-widgets.php:285
-#: assets/js/blocks.js:63
-#: assets/js/blocks.js:95
+#: includes/integrations/elementor-widgets.php:215 includes/integrations/elementor-widgets.php:285 assets/js/blocks.js:63 assets/js/blocks.js:95
 msgid "Category slugs (comma separated)"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:216
-#: includes/integrations/elementor-widgets.php:286
-#: assets/js/blocks.js:64
-#: assets/js/blocks.js:96
+#: includes/integrations/elementor-widgets.php:216 includes/integrations/elementor-widgets.php:286 assets/js/blocks.js:64 assets/js/blocks.js:96
 msgid "City slug"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:217
-#: includes/integrations/elementor-widgets.php:287
-#: assets/js/blocks.js:65
-#: assets/js/blocks.js:97
+#: includes/integrations/elementor-widgets.php:217 includes/integrations/elementor-widgets.php:287 assets/js/blocks.js:65 assets/js/blocks.js:97
 msgid "Featured events only"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:218
-#: assets/js/blocks.js:66
+#: includes/integrations/elementor-widgets.php:218 assets/js/blocks.js:66
 msgid "Show filters"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:219
-#: assets/js/blocks.js:67
+#: includes/integrations/elementor-widgets.php:219 assets/js/blocks.js:67
 msgid "Show view switcher"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:278
-#: assets/js/blocks.js:94
-#: assets/js/blocks.js:121
+#: includes/integrations/elementor-widgets.php:278 assets/js/blocks.js:94 assets/js/blocks.js:121
 msgid "Number of events"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:288
-#: assets/js/blocks.js:98
+#: includes/integrations/elementor-widgets.php:288 assets/js/blocks.js:98
 msgid "Show time"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:289
-#: assets/js/blocks.js:99
+#: includes/integrations/elementor-widgets.php:289 assets/js/blocks.js:99
 msgid "Show place"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:290
-#: assets/js/blocks.js:100
+#: includes/integrations/elementor-widgets.php:290 assets/js/blocks.js:100
 msgid "Link to all events"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:335
-#: includes/integrations/elementor-widgets.php:342
+#: includes/integrations/elementor-widgets.php:335 includes/integrations/elementor-widgets.php:342
 msgid "Event details part"
 msgstr ""
 
@@ -2945,8 +2760,7 @@ msgstr ""
 msgid "Whole event page"
 msgstr ""
 
-#: includes/integrations/elementor-widgets.php:369
-#: assets/js/blocks.js:143
+#: includes/integrations/elementor-widgets.php:369 assets/js/blocks.js:143
 msgid "Shows this part of the current event. Use it in the event template or in a query loop of events."
 msgstr ""
 
@@ -3058,8 +2872,7 @@ msgstr ""
 msgid "No events in trash"
 msgstr ""
 
-#: includes/post-types.php:30
-#: templates/views/upcoming.php:46
+#: includes/post-types.php:30 templates/views/upcoming.php:46
 msgid "All events"
 msgstr ""
 
@@ -3147,4 +2960,20 @@ msgstr ""
 
 #: assets/js/blocks.js:163
 msgid "Shows the archive title and the calendar, filtered by the current category, city, venue or organizer."
+msgstr ""
+
+#: includes/admin/settings.php:69
+msgid "Past months visitors can browse"
+msgstr ""
+
+#: includes/admin/settings.php:69
+msgid "0 = back to the first event. The last month with events always ends the calendar."
+msgstr ""
+
+#: includes/frontend/request.php:263
+msgid "There are no events at this address."
+msgstr ""
+
+#: includes/frontend/request.php:264
+msgid "Page not found"
 msgstr ""

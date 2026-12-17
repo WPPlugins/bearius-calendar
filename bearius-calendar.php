@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Bearius Calendar
  * Description:       A fast, good-looking events calendar for sites with many events. Recurring events, .ics feeds, The Events Calendar import and Event schema.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Author:            Bearius
@@ -16,8 +16,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'BCAL_VERSION', '1.3.0' );
-define( 'BCAL_DB_VERSION', '2' );
+define( 'BCAL_VERSION', '1.4.0' );
+define( 'BCAL_DB_VERSION', '3' );
 define( 'BCAL_FILE', __FILE__ );
 define( 'BCAL_DIR', plugin_dir_path( __FILE__ ) );
 define( 'BCAL_URL', plugin_dir_url( __FILE__ ) );
@@ -31,9 +31,11 @@ require_once BCAL_DIR . 'includes/class-install.php';
 require_once BCAL_DIR . 'includes/post-types.php';
 require_once BCAL_DIR . 'includes/terms.php';
 require_once BCAL_DIR . 'includes/class-index.php';
+require_once BCAL_DIR . 'includes/class-ranges.php';
 require_once BCAL_DIR . 'includes/class-query.php';
 require_once BCAL_DIR . 'includes/frontend/assets.php';
 require_once BCAL_DIR . 'includes/frontend/render.php';
+require_once BCAL_DIR . 'includes/frontend/request.php';
 require_once BCAL_DIR . 'includes/frontend/templates.php';
 require_once BCAL_DIR . 'includes/frontend/shortcodes.php';
 require_once BCAL_DIR . 'includes/frontend/blocks.php';
@@ -256,5 +258,6 @@ function bcal_translation_locales() {
 add_action( 'plugins_loaded', array( 'BCal_Install', 'maybe_upgrade' ) );
 add_action( 'init', array( 'BCal_Install', 'maybe_migrate_settings' ), 5 );
 BCal_Index::init();
+BCal_Ranges::init();
 BCal_Import::init();
 BCal_Abilities::register();

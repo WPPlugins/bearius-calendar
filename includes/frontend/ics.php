@@ -319,7 +319,7 @@ function bcal_serve_ics() {
 		// One date of a recurring event: export just that occurrence.
 		$date = isset( $_GET['bcal_date'] ) ? sanitize_text_field( wp_unslash( $_GET['bcal_date'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$one  = null;
-		if ( bcal_is_recurring( $event ) && preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
+		if ( bcal_is_recurring( $event ) && bcal_is_day( $date ) ) {
 			$found = BCal_Query::get(
 				array(
 					'event'          => $id,

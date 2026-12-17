@@ -66,6 +66,7 @@ function bcal_settings_schema() {
 				'enabled_views'    => array( 'multicheck', __( 'Views visitors can switch to', 'bearius-calendar' ), '', $views ),
 				'show_switcher'    => array( 'checkbox', __( 'View switcher', 'bearius-calendar' ), __( 'Buttons for changing the view above the calendar.', 'bearius-calendar' ) ),
 				'show_filters'     => array( 'checkbox', __( 'Filters', 'bearius-calendar' ), __( 'Category chips plus city and period menus.', 'bearius-calendar' ) ),
+				'months_back'      => array( 'number', __( 'Past months visitors can browse', 'bearius-calendar' ), __( '0 = back to the first event. The last month with events always ends the calendar.', 'bearius-calendar' ), 0, 600, 'suffix' => __( 'months', 'bearius-calendar' ) ),
 				'default_duration' => array(
 					'duration',
 					__( 'Default duration', 'bearius-calendar' ),
@@ -82,7 +83,7 @@ function bcal_settings_schema() {
 			'sections' => array(
 				'language' => array( __( 'Language', 'bearius-calendar' ), '', array( 'admin_language' ) ),
 				'events'  => array( __( 'Events', 'bearius-calendar' ), __( 'Defaults for new and imported events.', 'bearius-calendar' ), array( 'default_duration', 'currency', 'window_months' ) ),
-				'lists'   => array( __( 'Lists', 'bearius-calendar' ), __( 'What visitors see on the calendar pages.', 'bearius-calendar' ), array( 'default_view', 'default_view_tablet', 'default_view_phone', 'enabled_views', 'per_page', 'show_switcher', 'show_filters' ) ),
+				'lists'   => array( __( 'Lists', 'bearius-calendar' ), __( 'What visitors see on the calendar pages.', 'bearius-calendar' ), array( 'default_view', 'default_view_tablet', 'default_view_phone', 'enabled_views', 'per_page', 'months_back', 'show_switcher', 'show_filters' ) ),
 				'urls'    => array( __( 'Addresses', 'bearius-calendar' ), __( 'URL bases for events and their archives.', 'bearius-calendar' ), array( 'slug', 'slug_single', 'slug_category', 'slug_city', 'slug_venue', 'slug_organizer', 'archive_title' ) ),
 				'caching' => array( __( 'Caching', 'bearius-calendar' ), '', array( 'no_cache_lists' ) ),
 			),

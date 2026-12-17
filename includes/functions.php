@@ -44,6 +44,7 @@ function bcal_default_settings() {
 		'enabled_views'       => array( 'list', 'month', 'tiles' ),
 		'show_switcher'       => 1,
 		'show_filters'        => 1,
+		'months_back'         => 0,
 		'currency'            => $pl ? 'PLN' : 'EUR',
 		'window_months'       => 24,
 		'no_cache_lists'      => 1,
@@ -516,7 +517,7 @@ function bcal_requested_date( $post_id ) {
 		return '';
 	}
 	$date = sanitize_text_field( wp_unslash( $_GET['bcal_date'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $date ) ) {
+	if ( ! bcal_is_day( $date ) ) {
 		return '';
 	}
 	$event = bcal_get_event( $post_id );
@@ -969,8 +970,9 @@ function bcal_views() {
 				'template' => 'views/list',
 			),
 			'month' => array(
-				'label'    => __( 'Month', 'bearius-calendar' ),
-				'template' => 'views/month',
+				'label'      => __( 'Month', 'bearius-calendar' ),
+				'template'   => 'views/month',
+				'uses_month' => true,
 			),
 			'tiles' => array(
 				'label'    => __( 'Tiles', 'bearius-calendar' ),

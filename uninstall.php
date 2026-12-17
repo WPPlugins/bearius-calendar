@@ -28,7 +28,8 @@ if ( is_array( $bcal_settings ) && ! empty( $bcal_settings['delete_on_uninstall'
 	global $wpdb;
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}bcal_occurrences" ); // phpcs:ignore WordPress.DB
 	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}bcal_import_log" ); // phpcs:ignore WordPress.DB
-	foreach ( array( 'bcal_settings', 'bcal_db_version', 'bcal_flush_rewrite', 'bcal_settings_version', 'bcal_resync', 'bcal_import_sessions', 'bcal_feeds', 'bcal_import_lock', 'bcal_tec_converted', 'bcal_cf_converted' ) as $bcal_option ) {
+	$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}bcal_ranges" ); // phpcs:ignore WordPress.DB
+	foreach ( array( 'bcal_settings', 'bcal_db_version', 'bcal_flush_rewrite', 'bcal_settings_version', 'bcal_resync', 'bcal_import_sessions', 'bcal_feeds', 'bcal_import_lock', 'bcal_tec_converted', 'bcal_cf_converted', 'bcal_ranges_rev' ) as $bcal_option ) {
 		delete_option( $bcal_option );
 	}
 	// Cached event pages read by imports.
@@ -37,6 +38,6 @@ if ( is_array( $bcal_settings ) && ! empty( $bcal_settings['delete_on_uninstall'
 	$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '\\_bcalimp\\_%'" ); // phpcs:ignore WordPress.DB
 }
 
-foreach ( array( 'bcal_daily', 'bcal_resync_step', 'bcal_feeds_check', 'bcal_import_tick' ) as $bcal_hook ) {
+foreach ( array( 'bcal_daily', 'bcal_resync_step', 'bcal_feeds_check', 'bcal_import_tick', 'bcal_ranges_rebuild' ) as $bcal_hook ) {
 	wp_clear_scheduled_hook( $bcal_hook );
 }

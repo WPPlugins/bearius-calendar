@@ -8,8 +8,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// Rendered before the header: the status of the page can still change.
+$bcal_archive = bcal_render_archive();
+
 get_header();
 
-echo '<main id="primary" class="bcal-main">' . bcal_render_archive() . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Full archive markup from the plugin templates, which escape every value.
+echo '<main id="primary" class="bcal-main">' . $bcal_archive . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Full archive markup from the plugin templates, which escape every value.
 
 get_footer();

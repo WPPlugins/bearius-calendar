@@ -7,15 +7,24 @@
  * @package BeariusCalendar
  *
  * @var array $args { month_label, prev_url, next_url, weekdays, days, state }
+ *           prev_url and next_url are empty at the ends of the calendar.
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="bcal-month">
 	<div class="bcal-month__nav">
-		<a class="bcal-iconbtn" href="<?php echo esc_url( $args['prev_url'] ); ?>" rel="nofollow"><?php echo wp_kses( bcal_icon( 'left' ), bcal_kses_svg() ); ?><span class="screen-reader-text"><?php esc_html_e( 'Previous month', 'bearius-calendar' ); ?></span></a>
+		<?php if ( $args['prev_url'] ) : ?>
+			<a class="bcal-iconbtn" href="<?php echo esc_url( $args['prev_url'] ); ?>" rel="nofollow"><?php echo wp_kses( bcal_icon( 'left' ), bcal_kses_svg() ); ?><span class="screen-reader-text"><?php esc_html_e( 'Previous month', 'bearius-calendar' ); ?></span></a>
+		<?php else : ?>
+			<span class="bcal-iconbtn bcal-iconbtn--off" aria-hidden="true"></span>
+		<?php endif; ?>
 		<h3 class="bcal-month__title"><?php echo esc_html( $args['month_label'] ); ?></h3>
-		<a class="bcal-iconbtn" href="<?php echo esc_url( $args['next_url'] ); ?>" rel="nofollow"><?php echo wp_kses( bcal_icon( 'right' ), bcal_kses_svg() ); ?><span class="screen-reader-text"><?php esc_html_e( 'Next month', 'bearius-calendar' ); ?></span></a>
+		<?php if ( $args['next_url'] ) : ?>
+			<a class="bcal-iconbtn" href="<?php echo esc_url( $args['next_url'] ); ?>" rel="nofollow"><?php echo wp_kses( bcal_icon( 'right' ), bcal_kses_svg() ); ?><span class="screen-reader-text"><?php esc_html_e( 'Next month', 'bearius-calendar' ); ?></span></a>
+		<?php else : ?>
+			<span class="bcal-iconbtn bcal-iconbtn--off" aria-hidden="true"></span>
+		<?php endif; ?>
 	</div>
 	<div class="bcal-month__grid" role="grid" aria-label="<?php echo esc_attr( $args['month_label'] ); ?>">
 		<div class="bcal-month__row bcal-month__row--head" role="row">
